@@ -1,529 +1,765 @@
 {
-  "media": {
-    "hero": "1490481651871-ab68de25d43d.jpg",
-    "manifesto": "1556905055-8f358a7a47b2.jpg",
-    "drop": "1483985988355-763728e1935b.jpg"
+ "media": {
+  "hero": "1490481651871-ab68de25d43d.jpg",
+  "manifesto": "1556905055-8f358a7a47b2.jpg",
+  "drop": "1483985988355-763728e1935b.jpg"
+ },
+ "categories": [
+  {
+   "name": "Vestidos",
+   "img": "1572804013309-59a88b7e92f1.jpg",
+   "cut": "vestido-cantuta.webp"
   },
-  "categories": [
-    {
-      "name": "Vestidos",
-      "img": "1572804013309-59a88b7e92f1.jpg"
-    },
-    {
-      "name": "Tejidos",
-      "img": "1576566588028-4147f3842f27.jpg"
-    },
-    {
-      "name": "Abrigos",
-      "img": "1539533018447-63fcce2678e3.jpg"
-    },
-    {
-      "name": "Pantalones",
-      "img": "1594633312681-425c7b97ccd1.jpg"
-    }
-  ],
-  "lookbook": [
-    {
-      "img": "1485462537746-965f33f7f6a7.jpg",
-      "t": "El uniforme",
-      "s": "Look 01"
-    },
-    {
-      "img": "1496747611176-843222e1e57c.jpg",
-      "t": "Capas suaves",
-      "s": "Look 02"
-    },
-    {
-      "img": "1515886657613-9f3515b0c78f.jpg",
-      "t": "Noche en Barranco",
-      "s": "Look 03"
-    },
-    {
-      "img": "1483985988355-763728e1935b.jpg",
-      "t": "Domingo lento",
-      "s": "Look 04"
-    },
-    {
-      "img": "1539008835657-9e8e9680c956.jpg",
-      "t": "Tonos tierra",
-      "s": "Look 05"
-    }
-  ],
-  "instagram": [
-    "1485462537746-965f33f7f6a7.jpg",
-    "1539533018447-63fcce2678e3.jpg",
-    "1576566588028-4147f3842f27.jpg",
+  {
+   "name": "Abrigos",
+   "img": "1548624313-0396c75e4b1a.jpg",
+   "cut": "casaca-inti.webp"
+  },
+  {
+   "name": "Tops",
+   "img": "1469334031218-e382a71b716b.jpg",
+   "cut": "top-marea.webp"
+  },
+  {
+   "name": "Pantalones",
+   "img": "1509631179647-0177331693ae.jpg",
+   "cut": "pantalon-litoral.webp"
+  },
+  {
+   "name": "Faldas",
+   "img": "1582142306909-195724d33ffc.jpg",
+   "cut": "falda-quebrada.webp"
+  },
+  {
+   "name": "Accesorios",
+   "img": "1594223274512-ad4803739b7c.jpg",
+   "cut": "bolso-puna.webp"
+  }
+ ],
+ "lookbook": [
+  {
+   "img": "1485462537746-965f33f7f6a7.jpg",
+   "t": "El uniforme",
+   "s": "Look 01"
+  },
+  {
+   "img": "1496747611176-843222e1e57c.jpg",
+   "t": "Capas suaves",
+   "s": "Look 02"
+  },
+  {
+   "img": "1515886657613-9f3515b0c78f.jpg",
+   "t": "Noche en Barranco",
+   "s": "Look 03"
+  },
+  {
+   "img": "1483985988355-763728e1935b.jpg",
+   "t": "Domingo lento",
+   "s": "Look 04"
+  },
+  {
+   "img": "1539008835657-9e8e9680c956.jpg",
+   "t": "Tonos tierra",
+   "s": "Look 05"
+  }
+ ],
+ "instagram": [
+  "1485462537746-965f33f7f6a7.jpg",
+  "1539533018447-63fcce2678e3.jpg",
+  "1576566588028-4147f3842f27.jpg",
+  "1572804013309-59a88b7e92f1.jpg",
+  "1515886657613-9f3515b0c78f.jpg",
+  "1496747611176-843222e1e57c.jpg"
+ ],
+ "products": [
+  {
+   "id": 1,
+   "slug": "vestido-salar",
+   "name": "Vestido Salar",
+   "cat": "Vestidos",
+   "price": 189,
+   "old": 0,
+   "badge": "new",
+   "colors": [
+    "#F4F1EC"
+   ],
+   "colorName": "Blanco",
+   "stage": "#B9CBD6",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Verano",
+    "Casual"
+   ],
+   "img": [
+    "1515372039744-b8f02a3ae446.jpg",
+    "det-vestido-salar.jpg"
+   ],
+   "cut": "vestido-salar.webp",
+   "lookCut": "vestido-salar.webp",
+   "desc": "Hombros descubiertos, cintura fruncida y falda corta con volante. Liviano para el calor de febrero.",
+   "zone": "dress"
+  },
+  {
+   "id": 2,
+   "slug": "vestido-garua",
+   "name": "Vestido Garúa",
+   "cat": "Vestidos",
+   "price": 235,
+   "old": 0,
+   "badge": "new",
+   "colors": [
+    "#A9BFD3"
+   ],
+   "colorName": "Celeste",
+   "stage": "#DCCBAE",
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Verano",
+    "Noche"
+   ],
+   "img": [
+    "1539008835657-9e8e9680c956.jpg",
+    "det-vestido-garua.jpg"
+   ],
+   "cut": "vestido-garua.webp",
+   "lookCut": "vestido-garua.webp",
+   "desc": "Largo y cruzado, con abertura al frente y tiras que se amarran a la cintura. Se mueve con el viento.",
+   "zone": "dress"
+  },
+  {
+   "id": 3,
+   "slug": "vestido-cantuta",
+   "name": "Vestido Cantuta",
+   "cat": "Vestidos",
+   "price": 215,
+   "old": 269,
+   "badge": "sale",
+   "colors": [
+    "#C8102E"
+   ],
+   "colorName": "Rojo",
+   "stage": "#E9A94B",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Casual",
+    "Fin de semana"
+   ],
+   "img": [
     "1572804013309-59a88b7e92f1.jpg",
+    "det-vestido-cantuta.jpg"
+   ],
+   "cut": "vestido-cantuta.webp",
+   "lookCut": "vestido-cantuta.webp",
+   "desc": "Estampado menudo, falda amplia y cinturón ancho con hebilla. El rojo de la flor de la cantuta.",
+   "zone": "dress"
+  },
+  {
+   "id": 4,
+   "slug": "vestido-jacaranda",
+   "name": "Vestido Jacarandá",
+   "cat": "Vestidos",
+   "price": 259,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#3B2A7A"
+   ],
+   "colorName": "Violeta",
+   "stage": "#C9C2E4",
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Noche",
+    "Especial"
+   ],
+   "img": [
+    "1551803091-e20673f15770.jpg",
+    "det-vestido-jacaranda.jpg"
+   ],
+   "cut": "vestido-jacaranda.webp",
+   "lookCut": "vestido-jacaranda.webp",
+   "desc": "Encaje de manga larga con aberturas en la cintura. Para la noche que ya tienes en agenda.",
+   "zone": "dress"
+  },
+  {
+   "id": 5,
+   "slug": "vestido-retama",
+   "name": "Vestido Retama",
+   "cat": "Vestidos",
+   "price": 199,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#F4F1EC"
+   ],
+   "colorName": "Blanco",
+   "stage": "#E8B9A8",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Verano",
+    "Fin de semana"
+   ],
+   "img": [
+    "1496747611176-843222e1e57c.jpg",
+    "det-vestido-retama.jpg"
+   ],
+   "cut": "vestido-retama.webp",
+   "lookCut": "vestido-retama.webp",
+   "desc": "Cruzado, de flores grandes sobre fondo claro. Cae suave y se abre al caminar.",
+   "zone": "dress"
+  },
+  {
+   "id": 6,
+   "slug": "vestido-amapola",
+   "name": "Vestido Amapola",
+   "cat": "Vestidos",
+   "price": 179,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#C8102E"
+   ],
+   "colorName": "Rojo",
+   "stage": "#E7D3B4",
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Casual",
+    "Verano"
+   ],
+   "img": [
+    "1502716119720-b23a93e5fe1b.jpg",
+    "det-vestido-amapola.jpg"
+   ],
+   "cut": "vestido-amapola.webp",
+   "lookCut": "vestido-amapola.webp",
+   "desc": "Lunares blancos sobre rojo, falda asimétrica con vuelo. Imposible pasar desapercibida.",
+   "zone": "dress"
+  },
+  {
+   "id": 7,
+   "slug": "bomber-sillar",
+   "name": "Bomber Sillar",
+   "cat": "Abrigos",
+   "price": 229,
+   "old": 0,
+   "badge": "new",
+   "colors": [
+    "#B5654A"
+   ],
+   "colorName": "Terracota",
+   "stage": "#E3D2C4",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Casual",
+    "Diario"
+   ],
+   "img": [
+    "1591047139829-d91aecb6caea.jpg",
+    "det-bomber-sillar.jpg"
+   ],
+   "cut": "bomber-sillar.webp",
+   "lookCut": "bomber-sillar.webp",
+   "desc": "Bomber ligera con cierre al frente y puños elásticos. Va con todo lo que ya tienes.",
+   "zone": "layer"
+  },
+  {
+   "id": 8,
+   "slug": "trench-malecon",
+   "name": "Trench Malecón",
+   "cat": "Abrigos",
+   "price": 289,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#B98B57"
+   ],
+   "colorName": "Camel",
+   "stage": "#CFC8C0",
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Oficina",
+    "Diario"
+   ],
+   "img": [
+    "1539533018447-63fcce2678e3.jpg",
+    "det-trench-malecon.jpg"
+   ],
+   "cut": "trench-malecon.webp",
+   "lookCut": "look-trench-malecon.webp",
+   "desc": "Solapa ancha y lazo a la cintura. La capa para caminar el malecón en agosto.",
+   "zone": "layer"
+  },
+  {
+   "id": 9,
+   "slug": "casaca-inti",
+   "name": "Casaca Inti",
+   "cat": "Abrigos",
+   "price": 329,
+   "old": 0,
+   "badge": "new",
+   "colors": [
+    "#F2C20C"
+   ],
+   "colorName": "Amarillo",
+   "stage": "#4B4A57",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Diario",
+    "Fin de semana"
+   ],
+   "img": [
+    "1548624313-0396c75e4b1a.jpg",
+    "det-casaca-inti.jpg"
+   ],
+   "cut": "casaca-inti.webp",
+   "lookCut": "casaca-inti.webp",
+   "desc": "Acolchada, corta y de cuello alto. Amarillo sol para el cielo gris.",
+   "zone": "layer"
+  },
+  {
+   "id": 10,
+   "slug": "abrigo-bugambilia",
+   "name": "Abrigo Bugambilia",
+   "cat": "Abrigos",
+   "price": 349,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#C99BA3"
+   ],
+   "colorName": "Rosa",
+   "stage": "#6A5D7B",
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Oficina",
+    "Noche"
+   ],
+   "img": [
+    "1485462537746-965f33f7f6a7.jpg",
+    "det-abrigo-bugambilia.jpg"
+   ],
+   "cut": "abrigo-bugambilia.webp",
+   "lookCut": "look-abrigo-bugambilia.webp",
+   "desc": "Largo a la rodilla, de corte recto y dos tonos de rosa. Abriga sin pesar.",
+   "zone": "layer"
+  },
+  {
+   "id": 11,
+   "slug": "abrigo-costanera",
+   "name": "Abrigo Costanera",
+   "cat": "Abrigos",
+   "price": 319,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#1D2E40"
+   ],
+   "colorName": "Azul noche",
+   "stage": "#C4B7B0",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Oficina",
+    "Diario"
+   ],
+   "img": [
+    "1485968579580-b6d095142e6e.jpg",
+    "det-abrigo-costanera.jpg"
+   ],
+   "cut": "abrigo-costanera.webp",
+   "lookCut": "abrigo-costanera.webp",
+   "desc": "Cuadros discretos sobre azul noche, corte amplio y bolsillos profundos.",
+   "zone": "layer"
+  },
+  {
+   "id": 12,
+   "slug": "poncho-telar",
+   "name": "Poncho Telar",
+   "cat": "Abrigos",
+   "price": 165,
+   "old": 219,
+   "badge": "sale",
+   "colors": [
+    "#E8DFCF"
+   ],
+   "colorName": "Crudo",
+   "stage": "#A98467",
+   "sizes": [
+    "Única"
+   ],
+   "tags": [
+    "Casual",
+    "Fin de semana"
+   ],
+   "img": [
+    "1434389677669-e08b4cac3105.jpg",
+    "det-poncho-telar.jpg"
+   ],
+   "cut": "poncho-telar.webp",
+   "lookCut": "poncho-telar.webp",
+   "desc": "Tejido abierto con flecos en todo el borde. Una sola pieza y el look está hecho.",
+   "zone": "layer"
+  },
+  {
+   "id": 13,
+   "slug": "polo-brisa",
+   "name": "Polo Brisa",
+   "cat": "Tops",
+   "price": 79,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#F4F1EC"
+   ],
+   "colorName": "Blanco",
+   "stage": "#8FA79A",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Diario",
+    "Casual"
+   ],
+   "img": [
+    "1521572163474-6864f9cf17ab.jpg",
+    "det-polo-brisa.jpg"
+   ],
+   "cut": "polo-brisa.webp",
+   "lookCut": "polo-brisa.webp",
+   "desc": "El polo blanco de cuello redondo que usas tres veces por semana. Algodón pima, corte recto.",
+   "zone": "top"
+  },
+  {
+   "id": 14,
+   "slug": "blusa-neblina",
+   "name": "Blusa Neblina",
+   "cat": "Tops",
+   "price": 139,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#F4F1EC"
+   ],
+   "colorName": "Blanco",
+   "stage": "#B7C48F",
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Casual",
+    "Fin de semana"
+   ],
+   "img": [
+    "1564257631407-4deb1f99d992.jpg",
+    "det-blusa-neblina.jpg"
+   ],
+   "cut": "blusa-neblina.webp",
+   "lookCut": "blusa-neblina.webp",
+   "desc": "Camisa corta con flores bordadas y nudo al frente. Cada flor, en su lugar.",
+   "zone": "top"
+  },
+  {
+   "id": 15,
+   "slug": "camisa-bruma",
+   "name": "Camisa Bruma",
+   "cat": "Tops",
+   "price": 119,
+   "old": 159,
+   "badge": "sale",
+   "colors": [
+    "#26242B"
+   ],
+   "colorName": "Negro",
+   "stage": "#E4B7B2",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Oficina",
+    "Diario"
+   ],
+   "img": [
+    "1583496661160-fb5886a0aaaa.jpg",
+    "det-camisa-bruma.jpg"
+   ],
+   "cut": "camisa-bruma.webp",
+   "lookCut": "look-camisa-bruma.webp",
+   "desc": "Rayas finas en blanco y negro, cuello clásico y manga larga. De la oficina a la cena.",
+   "zone": "top"
+  },
+  {
+   "id": 16,
+   "slug": "top-marea",
+   "name": "Top Marea",
+   "cat": "Tops",
+   "price": 89,
+   "old": 0,
+   "badge": "new",
+   "colors": [
+    "#0E7C6B"
+   ],
+   "colorName": "Verde",
+   "stage": "#F0C64A",
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Verano",
+    "Noche"
+   ],
+   "img": [
+    "1469334031218-e382a71b716b.jpg",
+    "det-top-marea.jpg"
+   ],
+   "cut": "top-marea.webp",
+   "lookCut": "top-marea.webp",
+   "desc": "Top de encaje verde con tiras finas. Para noches que empiezan en la playa.",
+   "zone": "top"
+  },
+  {
+   "id": 17,
+   "slug": "blusa-arena",
+   "name": "Blusa Arena",
+   "cat": "Tops",
+   "price": 99,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#F4F1EC"
+   ],
+   "colorName": "Blanco",
+   "stage": "#A9BBD0",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Oficina",
+    "Diario"
+   ],
+   "img": [
+    "1598554747436-c9293d6a588f.jpg",
+    "det-blusa-arena.jpg"
+   ],
+   "cut": "blusa-arena.webp",
+   "lookCut": "look-blusa-arena.webp",
+   "desc": "Sin mangas, de cuello alto y hombro marcado. Fresca y seria a la vez.",
+   "zone": "top"
+  },
+  {
+   "id": 18,
+   "slug": "pantalon-cauce",
+   "name": "Pantalón Cauce",
+   "cat": "Pantalones",
+   "price": 175,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#C99BA3"
+   ],
+   "colorName": "Rosa",
+   "stage": "#DDE0D2",
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Casual",
+    "Noche"
+   ],
+   "img": [
+    "1594633312681-425c7b97ccd1.jpg",
+    "det-pantalon-cauce.jpg"
+   ],
+   "cut": "pantalon-cauce.webp",
+   "lookCut": "pantalon-cauce.webp",
+   "desc": "Cintura elástica, bolsillos con tapa y puño al tobillo. Cómodo de verdad.",
+   "zone": "bottom"
+  },
+  {
+   "id": 19,
+   "slug": "pantalon-litoral",
+   "name": "Pantalón Litoral",
+   "cat": "Pantalones",
+   "price": 159,
+   "old": 0,
+   "badge": "new",
+   "colors": [
+    "#26242B"
+   ],
+   "colorName": "Negro",
+   "stage": "#19B28C",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Noche",
+    "Especial"
+   ],
+   "img": [
+    "1509631179647-0177331693ae.jpg",
+    "det-pantalon-litoral.jpg"
+   ],
+   "cut": "pantalon-litoral.webp",
+   "lookCut": "look-pantalon-litoral.webp",
+   "desc": "Palazo a rayas de tiro alto. Da un paso y se nota.",
+   "zone": "bottom"
+  },
+  {
+   "id": 20,
+   "slug": "conjunto-solar",
+   "name": "Conjunto Solar",
+   "cat": "Pantalones",
+   "price": 245,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#F2C20C"
+   ],
+   "colorName": "Amarillo",
+   "stage": "#8CC7D1",
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Casual",
+    "Fin de semana"
+   ],
+   "img": [
     "1515886657613-9f3515b0c78f.jpg",
-    "1496747611176-843222e1e57c.jpg"
-  ],
-  "products": [
-    {
-      "id": 1,
-      "slug": "vestido-lucuma",
-      "name": "Vestido Lúcuma",
-      "cat": "Vestidos",
-      "price": 189,
-      "old": 0,
-      "badge": "new",
-      "colors": [
-        "#B4849F",
-        "#36202F",
-        "#E2D8CC"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Diario",
-        "Fin de semana"
-      ],
-      "img": [
-        "1515372039744-b8f02a3ae446.jpg",
-        "1539008835657-9e8e9680c956.jpg"
-      ],
-      "desc": "Vestido midi en pima ligero, corte fluido y manga francesa. Cae suave, ideal para media estación.",
-      "zone": "dress"
-    },
-    {
-      "id": 2,
-      "slug": "abrigo-sillar",
-      "name": "Abrigo Sillar",
-      "cat": "Abrigos",
-      "price": 329,
-      "old": 0,
-      "badge": "new",
-      "colors": [
-        "#E2D8CC",
-        "#36202F"
-      ],
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Noche",
-        "Abrigo"
-      ],
-      "img": [
-        "1591047139829-d91aecb6caea.jpg",
-        "1548624313-0396c75e4b1a.jpg"
-      ],
-      "desc": "Abrigo largo de paño con forro de algodón. Estructura limpia y abrigo real para las noches limeñas.",
-      "zone": "layer"
-    },
-    {
-      "id": 3,
-      "slug": "chompa-telar",
-      "name": "Chompa Telar",
-      "cat": "Tejidos",
-      "price": 165,
-      "old": 219,
-      "badge": "sale",
-      "colors": [
-        "#8B5A77",
-        "#E2D8CC",
-        "#17121B"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Diario",
-        "Fin de semana"
-      ],
-      "img": [
-        "1576566588028-4147f3842f27.jpg",
-        "1434389677669-e08b4cac3105.jpg"
-      ],
-      "desc": "Tejido grueso en punto trenzado, cuello redondo. Hilado noble que no pica.",
-      "zone": "layer"
-    },
-    {
-      "id": 4,
-      "slug": "pantalon-cauce",
-      "name": "Pantalón Cauce",
-      "cat": "Pantalones",
-      "price": 175,
-      "old": 0,
-      "badge": "",
-      "colors": [
-        "#17121B",
-        "#E2D8CC"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Oficina",
-        "Diario"
-      ],
-      "img": [
-        "1594633312681-425c7b97ccd1.jpg",
-        "1551803091-e20673f15770.jpg"
-      ],
-      "desc": "Pantalón sastre de pierna recta y tiro alto. Pinzas que estilizan, caída impecable.",
-      "zone": "bottom"
-    },
-    {
-      "id": 5,
-      "slug": "blusa-neblina",
-      "name": "Blusa Neblina",
-      "cat": "Vestidos",
-      "price": 139,
-      "old": 0,
-      "badge": "new",
-      "colors": [
-        "#EBDCE4",
-        "#E2D8CC",
-        "#B4849F"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Oficina",
-        "Diario"
-      ],
-      "img": [
-        "1564257631407-4deb1f99d992.jpg",
-        "1485968579580-b6d095142e6e.jpg"
-      ],
-      "desc": "Blusa de manga abullonada en pima sedoso. Romántica sin esfuerzo.",
-      "zone": "top"
-    },
-    {
-      "id": 6,
-      "slug": "cardigan-costa",
-      "name": "Cárdigan Costa",
-      "cat": "Tejidos",
-      "price": 198,
-      "old": 0,
-      "badge": "",
-      "colors": [
-        "#E2D8CC",
-        "#8B5A77"
-      ],
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Diario",
-        "Abrigo"
-      ],
-      "img": [
-        "1582142306909-195724d33ffc.jpg",
-        "1515886657613-9f3515b0c78f.jpg"
-      ],
-      "desc": "Cárdigan abierto de punto medio con botones de coco. La capa que va con todo.",
-      "zone": "layer"
-    },
-    {
-      "id": 7,
-      "slug": "vestido-garua",
-      "name": "Vestido Garúa",
-      "cat": "Vestidos",
-      "price": 215,
-      "old": 269,
-      "badge": "sale",
-      "colors": [
-        "#36202F",
-        "#B4849F"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M"
-      ],
-      "tags": [
-        "Oficina",
-        "Diario"
-      ],
-      "img": [
-        "1572804013309-59a88b7e92f1.jpg",
-        "1496747611176-843222e1e57c.jpg"
-      ],
-      "desc": "Vestido camisero en pima lavado, cinturón al tono. Elegancia de diario.",
-      "zone": "dress"
-    },
-    {
-      "id": 8,
-      "slug": "trench-malecon",
-      "name": "Trench Malecón",
-      "cat": "Abrigos",
-      "price": 289,
-      "old": 0,
-      "badge": "new",
-      "colors": [
-        "#E2D8CC",
-        "#17121B"
-      ],
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Abrigo",
-        "Diario"
-      ],
-      "img": [
-        "1539533018447-63fcce2678e3.jpg",
-        "1483985988355-763728e1935b.jpg"
-      ],
-      "desc": "Gabardina clásica con cinturón. Impermeable ligera para la garúa de Lima.",
-      "zone": "layer"
-    },
-    {
-      "id": 9,
-      "slug": "polo-brisa",
-      "name": "Polo Brisa",
-      "cat": "Básicos",
-      "price": 79,
-      "old": 0,
-      "badge": "",
-      "colors": [
-        "#EBDCE4",
-        "#E2D8CC",
-        "#17121B",
-        "#B4849F"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Diario",
-        "Fin de semana"
-      ],
-      "img": [
-        "1521572163474-6864f9cf17ab.jpg",
-        "1503342217505-b0a15ec3261c.jpg"
-      ],
-      "desc": "Polo esencial de pima peso medio. El básico que vas a querer en cada color.",
-      "zone": "top"
-    },
-    {
-      "id": 10,
-      "slug": "falda-quebrada",
-      "name": "Falda Quebrada",
-      "cat": "Pantalones",
-      "price": 149,
-      "old": 0,
-      "badge": "",
-      "colors": [
-        "#17121B",
-        "#8B5A77"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Noche",
-        "Oficina"
-      ],
-      "img": [
-        "1594223274512-ad4803739b7c.jpg",
-        "1583496661160-fb5886a0aaaa.jpg"
-      ],
-      "desc": "Falda midi plisada con caída fluida. Movimiento en cada paso.",
-      "zone": "bottom"
-    },
-    {
-      "id": 11,
-      "slug": "sueter-andino",
-      "name": "Suéter Andino",
-      "cat": "Tejidos",
-      "price": 179,
-      "old": 0,
-      "badge": "new",
-      "colors": [
-        "#B4849F",
-        "#E2D8CC"
-      ],
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Diario",
-        "Abrigo"
-      ],
-      "img": [
-        "1611601322175-ef8ec8c85f01.jpg",
-        "1434389677669-e08b4cac3105.jpg"
-      ],
-      "desc": "Suéter de cuello alto en punto fino. Abrigo discreto bajo cualquier abrigo.",
-      "zone": "layer"
-    },
-    {
-      "id": 12,
-      "slug": "vestido-faro",
-      "name": "Vestido Faro",
-      "cat": "Vestidos",
-      "price": 235,
-      "old": 0,
-      "badge": "",
-      "colors": [
-        "#36202F",
-        "#B4849F",
-        "#E2D8CC"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Noche",
-        "Especial"
-      ],
-      "img": [
-        "1469334031218-e382a71b716b.jpg",
-        "1496747611176-843222e1e57c.jpg"
-      ],
-      "desc": "Vestido largo de tirantes con espalda descubierta. Para las noches que valen la pena.",
-      "zone": "dress"
-    },
-    {
-      "id": 13,
-      "slug": "camisa-bruma",
-      "name": "Camisa Bruma",
-      "cat": "Básicos",
-      "price": 119,
-      "old": 159,
-      "badge": "sale",
-      "colors": [
-        "#E2D8CC",
-        "#EBDCE4",
-        "#17121B"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Oficina",
-        "Diario"
-      ],
-      "img": [
-        "1598554747436-c9293d6a588f.jpg",
-        "1485968579580-b6d095142e6e.jpg"
-      ],
-      "desc": "Camisa oversize en pima estructurado. La que robas del clóset y ya no devuelves.",
-      "zone": "top"
-    },
-    {
-      "id": 14,
-      "slug": "pantalon-litoral",
-      "name": "Pantalón Litoral",
-      "cat": "Pantalones",
-      "price": 159,
-      "old": 0,
-      "badge": "",
-      "colors": [
-        "#E2D8CC",
-        "#8B5A77",
-        "#17121B"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Fin de semana",
-        "Diario"
-      ],
-      "img": [
-        "1509631179647-0177331693ae.jpg",
-        "1551803091-e20673f15770.jpg"
-      ],
-      "desc": "Pantalón palazzo de lino-pima, fresco y con vuelo. Comodidad que se ve bien.",
-      "zone": "bottom"
-    },
-    {
-      "id": 15,
-      "slug": "chaleco-pampa",
-      "name": "Chaleco Pampa",
-      "cat": "Abrigos",
-      "price": 145,
-      "old": 0,
-      "badge": "new",
-      "colors": [
-        "#36202F",
-        "#E2D8CC"
-      ],
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Abrigo",
-        "Fin de semana"
-      ],
-      "img": [
-        "1434389677669-e08b4cac3105.jpg",
-        "1576566588028-4147f3842f27.jpg"
-      ],
-      "desc": "Chaleco acolchado ligero, perfecto para capas. La transición a otoño en una pieza.",
-      "zone": "layer"
-    },
-    {
-      "id": 16,
-      "slug": "top-marea",
-      "name": "Top Marea",
-      "cat": "Básicos",
-      "price": 89,
-      "old": 0,
-      "badge": "",
-      "colors": [
-        "#B4849F",
-        "#17121B",
-        "#EBDCE4"
-      ],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "tags": [
-        "Noche",
-        "Fin de semana"
-      ],
-      "img": [
-        "1502716119720-b23a93e5fe1b.jpg",
-        "1503342217505-b0a15ec3261c.jpg"
-      ],
-      "desc": "Top de tirante fino en pima rib. Base perfecta para todo lookbook.",
-      "zone": "top"
-    }
-  ]
+    "det-conjunto-solar.jpg"
+   ],
+   "cut": "conjunto-solar.webp",
+   "lookCut": "conjunto-solar.webp",
+   "desc": "Dos piezas: polera corta y jogger de algodón grueso. Se vende junto porque se usa junto.",
+   "zone": "dress"
+  },
+  {
+   "id": 21,
+   "slug": "falda-quebrada",
+   "name": "Falda Quebrada",
+   "cat": "Faldas",
+   "price": 149,
+   "old": 0,
+   "badge": null,
+   "colors": [
+    "#F4F1EC"
+   ],
+   "colorName": "Blanco",
+   "stage": "#93A7C4",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "tags": [
+    "Verano",
+    "Diario"
+   ],
+   "img": [
+    "1582142306909-195724d33ffc.jpg",
+    "det-falda-quebrada.jpg"
+   ],
+   "cut": "falda-quebrada.webp",
+   "lookCut": "look-falda-quebrada.webp",
+   "desc": "Tablas marcadas y tiro alto. Con zapatillas o con botas, funciona igual.",
+   "zone": "bottom"
+  },
+  {
+   "id": 22,
+   "slug": "bolso-puna",
+   "name": "Bolso Puna",
+   "cat": "Accesorios",
+   "price": 259,
+   "old": 0,
+   "badge": "new",
+   "colors": [
+    "#0E7C6B"
+   ],
+   "colorName": "Verde",
+   "stage": "#E9DFD0",
+   "sizes": [
+    "Única"
+   ],
+   "tags": [
+    "Oficina",
+    "Especial"
+   ],
+   "img": [
+    "1594223274512-ad4803739b7c.jpg",
+    "det-bolso-puna.jpg"
+   ],
+   "cut": "bolso-puna.webp",
+   "lookCut": "bolso-puna.webp",
+   "desc": "Asa corta, tapa frontal y broche dorado. Entra lo del día y sobra sitio.",
+   "zone": "accessory"
+  }
+ ]
 }

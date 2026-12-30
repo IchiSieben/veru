@@ -1,7 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import { products, media } from '../lib/products.js';
-import { img } from '../lib/images.js';
+import { img, cut } from '../lib/images.js';
 import { SITE } from '../config.js';
 import '../styles/global.css';
 
@@ -36,11 +36,13 @@ const GRID_SIZES = '(max-width:560px) 50vw, (max-width:1080px) 33vw, 25vw';
 // Datos para el cliente con imágenes optimizadas (incluye srcset responsivo).
 const clientProducts = await Promise.all(
   products.map(async (p) => {
-    const [main, alt, thumb, zoom] = await Promise.all([
+    const [main, alt, thumb, zoom, cutImg, lookImg] = await Promise.all([
       getImage({ src: img(p.img[0]), widths: GRID_WIDTHS, sizes: GRID_SIZES }),
       getImage({ src: img(p.img[1]), widths: GRID_WIDTHS, sizes: GRID_SIZES }),
       getImage({ src: img(p.img[0]), width: 200 }),
       getImage({ src: img(p.img[0]), width: 1000 }),
+      getImage({ src: cut(p.cut), width: 560 }),
+      getImage({ src: cut(p.lookCut), width: 480 }),
     ]);
     return {
       id: p.id, slug: p.slug, name: p.name, cat: p.cat,
@@ -50,6 +52,7 @@ const clientProducts = await Promise.all(
       srcset: [main.srcSet.attribute, alt.srcSet.attribute],
       sizesAttr: GRID_SIZES,
       thumb: thumb.src, zoom: zoom.src,
+      cut: cutImg.src, lookCut: lookImg.src, stage: p.stage, colorName: p.colorName,
     };
   })
 );
@@ -92,11 +95,7 @@ const orgLd = {
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
 
-  <!-- Fuentes: Bodoni Moda (display/logo) + Manrope (UI/cuerpo) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
+  <!-- Fuentes autoalojadas: @font-face en src/styles/tokens.css, archivos en public/fonts -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
   <slot name="head" />
@@ -115,47 +114,6 @@ const orgLd = {
   <script type="application/json" id="veru-data" set:html={dataJSON}></script>
   <script>
     import '../scripts/main.js';
-  </script>
-  <!-- Tutorial de apertura (compartido, upstream en Portfolio/shared/tutorial/).
-       Solo en la portada: en checkout estorba. -->
-  <link rel="stylesheet" href="/tutorial/tutorial.css" />
-  <script type="module">
-    if (location.pathname === '/' || location.pathname === '/index.html') {
-      const { createTutorial } = await import('/tutorial/tutorial.js');
-      createTutorial({
-        id: 'veru-tienda',
-        steps: [
-          {
-            title: 'verú',
-            body: 'Una tienda de ropa completa y <b>totalmente estática</b>: catálogo, producto, carrito y checkout, sin backend y sin costo por venta.',
-          },
-          {
-            target: '#cats',
-            title: 'El catálogo',
-            body: 'Filtrá por categoría. Los 17 productos y sus fotos se generan en build: no hay consulta a ninguna base de datos.',
-            placement: 'bottom',
-          },
-          {
-            target: '#grid',
-            title: 'La ficha',
-            body: 'Cada producto tiene su <b>URL propia</b> (<code>/producto/…</code>), así que se puede compartir e indexar como cualquier tienda con servidor.',
-            placement: 'top',
-          },
-          {
-            target: '#cartBtn',
-            title: 'El carrito',
-            body: 'El estado vive en <code>localStorage</code>: sobrevive al refresh y al cierre del navegador, sin sesión ni cuenta.',
-            placement: 'left',
-          },
-          {
-            target: '#cartBtn',
-            title: 'El checkout',
-            body: 'Termina en <b>Yape, Plin o transferencia</b>, que es como se paga de verdad en Perú. El pedido se arma y se envía por WhatsApp.',
-            placement: 'left',
-          },
-        ],
-      });
-    }
   </script>
 </body>
 </html>
