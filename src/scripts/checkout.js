@@ -37,7 +37,7 @@ function renderSummary() {
     .map((i) => {
       const p = byId(i.id);
       return `<div class="co-line">
-      <div class="co-line__img"><img src="${p.thumb}" alt="${p.name}" onerror="this.onerror=null;this.src=fb(this,'${p.name}',['#36202F','#17121B'])"></div>
+      <div class="co-line__img"><img src="${p.cut || p.thumb}" style="background:${p.stage}" alt="${p.name}" onerror="this.onerror=null;this.src=fb(this,'${p.name}',['#36202F','#17121B'])"></div>
       <div>
         <div class="co-line__name">${p.name}</div>
         <div class="co-line__meta">Talla ${i.size} · ${p.cat}</div>
@@ -95,13 +95,15 @@ function validate(form) {
   let firstBad = null;
   form.querySelectorAll('.field').forEach((f) => f.classList.remove('invalid'));
   form.querySelectorAll('.field .err').forEach((e) => (e.textContent = ''));
+  form.querySelectorAll('[aria-invalid]').forEach((i) => i.removeAttribute('aria-invalid'));
 
   form.querySelectorAll('.field[data-req]').forEach((f) => {
     const input = f.querySelector('input, select, textarea');
     if (!input.value.trim()) {
       f.classList.add('invalid');
+      input.setAttribute('aria-invalid', 'true');
       const err = f.querySelector('.err');
-      if (err) err.textContent = 'Campo obligatorio';
+      if (err) err.textContent = 'Completa este dato';
       if (!firstBad) firstBad = input;
     }
   });
@@ -110,8 +112,20 @@ function validate(form) {
   if (email && email.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) {
     const f = email.closest('.field');
     f.classList.add('invalid');
-    f.querySelector('.err').textContent = 'Correo no válido';
+    email.setAttribute('aria-invalid', 'true');
+    f.querySelector('.err').textContent = 'Revisa el correo: falta algo como @gmail.com';
     if (!firstBad) firstBad = email;
+  }
+
+  // Celular peruano: 9 dígitos que empiezan en 9, con o sin +51.
+  const phone = form.querySelector('#co-phone');
+  const digits = phone ? phone.value.replace(/\D/g, '').replace(/^51(?=9\d{8}$)/, '') : '';
+  if (phone && phone.value.trim() && !/^9\d{8}$/.test(digits)) {
+    const f = phone.closest('.field');
+    f.classList.add('invalid');
+    phone.setAttribute('aria-invalid', 'true');
+    f.querySelector('.err').textContent = 'Escribe un celular de 9 dígitos, como 987 654 321';
+    if (!firstBad || firstBad === email) firstBad = phone;
   }
 
   if (firstBad) {
@@ -195,11 +209,10 @@ export function initCheckout() {
       /* sin almacenamiento: el pedido igual va por WhatsApp */
     }
 
-    // Abrir WhatsApp con el detalle y vaciar el carrito.
-    const waUrl = waLink(buildMessage(order));
+    // En la tienda real se abre WhatsApp con el detalle; en la demo solo se muestra el mensaje.
+    if (!SITE.demo) window.open(waLink(buildMessage(order)), '_blank');
     clearCart();
     updateBadges();
-    window.open(waUrl, '_blank');
     window.location.href = '/pedido-confirmado';
   });
 }

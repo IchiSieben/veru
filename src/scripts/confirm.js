@@ -4,7 +4,13 @@ import { LAST_ORDER_KEY } from './store.js';
 import { SITE, waLink } from './../config.js';
 import { buildMessage } from './checkout.js';
 
+// Los datos del formulario se insertan como HTML: se escapan antes.
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 function payInstructions(order) {
+  if (SITE.demo) {
+    return `En una tienda real, aquí verías a dónde pagar <b>${money(order.total)}</b> con <b>${order.method}</b>. Esta es una demostración: no pagues nada.`;
+  }
   switch (order.method) {
     case 'Yape':
       return `Yapea <b>${money(order.total)}</b> a <b>${SITE.yape.number}</b> (${SITE.yape.name}) y envíanos la captura por WhatsApp.`;
@@ -32,7 +38,7 @@ export function initConfirm() {
 
   if (!order) {
     $('#okIntro').textContent = 'No encontramos un pedido reciente en este dispositivo.';
-    ['#okCode', '#okBox', '#okPay', '#okWa'].forEach((s) => {
+    ['#okCode', '#okBox', '#okPay', '#okWa', '#okPreview'].forEach((s) => {
       const el = $(s);
       if (el) el.style.display = 'none';
     });
@@ -40,8 +46,11 @@ export function initConfirm() {
   }
 
   $('#okCode').textContent = order.code;
-  $('#okIntro').textContent =
-    'Te abrimos WhatsApp con el detalle. Coordina el pago y te confirmamos el envío. ✶';
+  $('#okIntro').textContent = SITE.demo
+    ? 'Así terminaría una compra: este mensaje le llega a la tienda por WhatsApp, listo para coordinar pago y envío.'
+    : 'Te abrimos WhatsApp con el detalle. Coordina el pago y te confirmamos el envío.';
+  const bubble = $('#okBubble');
+  if (bubble) bubble.textContent = buildMessage(order).replace(/\*/g, '');
 
   const itemsHtml = order.items
     .map(
@@ -56,7 +65,7 @@ export function initConfirm() {
     <div class="row"><span>Envío</span><b>${order.shipping === 0 ? 'Gratis' : money(order.shipping)}</b></div>
     <div class="row" style="margin-top:.4rem;padding-top:.6rem;border-top:1px solid var(--sand)"><span>Total</span><b>${money(order.total)}</b></div>
     <div class="row"><span>Pago</span><b>${order.method}</b></div>
-    <div class="row"><span>Entrega</span><b>${order.customer.district}, ${order.customer.dep}</b></div>`;
+    <div class="row"><span>Entrega</span><b>${esc(order.customer.district)}, ${esc(order.customer.dep)}</b></div>`;
 
   $('#okPay').innerHTML = payInstructions(order);
 

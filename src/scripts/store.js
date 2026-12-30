@@ -1,5 +1,5 @@
 // Estado de carrito y favoritos con persistencia en localStorage (Fase 2).
-import { $ } from './data.js';
+import { $, byId } from './data.js';
 
 export const CART_KEY = 'veru.cart';
 export const FAVS_KEY = 'veru.favs';
@@ -16,6 +16,9 @@ export function load() {
     state.cart = [];
     state.favs = [];
   }
+  // Si el catálogo cambió, un producto guardado puede ya no existir: se descarta.
+  state.cart = state.cart.filter((i) => byId(i.id));
+  state.favs = state.favs.filter((id) => byId(id));
 }
 
 export function persist() {

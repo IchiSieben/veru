@@ -2,17 +2,17 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config.js';
 ---
-<Base title="Checkout — VERÚ" description="Finaliza tu compra en VERÚ." noindex onDark={false}>
+<Base title="Finalizar compra · verú" description="Finaliza tu compra en verú." noindex onDark={false}>
 
   <div class="wrap">
     <nav class="crumbs" aria-label="Migas de pan">
-      <a href="/">Inicio</a><i>/</i><span>Checkout</span>
+      <a href="/">Inicio</a><i>/</i><span>Finalizar compra</span>
     </nav>
   </div>
 
   <!-- Estado: carrito vacío -->
   <section class="wrap co-empty" id="coEmpty" style="display:none">
-    <p>Tu carrito está vacío.</p>
+    <h1>Tu carrito está vacío</h1>
     <p><a href="/#prendas">Ver la colección →</a></p>
   </section>
 
@@ -20,7 +20,7 @@ import { SITE } from '../config.js';
     <div class="co__main">
       <div class="co__head">
         <h1>Finalizar compra</h1>
-        <p>Confirmas tu pedido por WhatsApp y pagas con Yape, Plin o transferencia. Te respondemos al toque.</p>
+        <p>Confirmas tu pedido por WhatsApp y pagas con Yape, Plin o transferencia. </p>
       </div>
 
       <div class="co__section">
@@ -28,18 +28,18 @@ import { SITE } from '../config.js';
         <div class="field" data-req>
           <label for="co-name">Nombre completo</label>
           <input id="co-name" name="name" autocomplete="name" />
-          <div class="err"></div>
+          <div class="err" role="alert"></div>
         </div>
         <div class="field-row">
           <div class="field" data-req>
             <label for="co-phone">Teléfono / WhatsApp</label>
             <input id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="9XX XXX XXX" />
-            <div class="err"></div>
+            <div class="err" role="alert"></div>
           </div>
           <div class="field">
             <label for="co-email">Correo (opcional)</label>
             <input id="co-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" />
-            <div class="err"></div>
+            <div class="err" role="alert"></div>
           </div>
         </div>
       </div>
@@ -50,18 +50,18 @@ import { SITE } from '../config.js';
           <div class="field" data-req>
             <label for="co-district">Distrito / Ciudad</label>
             <input id="co-district" name="district" autocomplete="address-level2" placeholder="Ej. Miraflores" />
-            <div class="err"></div>
+            <div class="err" role="alert"></div>
           </div>
           <div class="field">
             <label for="co-dep">Departamento</label>
             <input id="co-dep" name="dep" value="Lima" autocomplete="address-level1" />
-            <div class="err"></div>
+            <div class="err" role="alert"></div>
           </div>
         </div>
         <div class="field" data-req>
           <label for="co-address">Dirección</label>
           <input id="co-address" name="address" autocomplete="street-address" placeholder="Calle, número, dpto." />
-          <div class="err"></div>
+          <div class="err" role="alert"></div>
         </div>
         <div class="field">
           <label for="co-ref">Referencia (opcional)</label>
@@ -90,12 +90,18 @@ import { SITE } from '../config.js';
           </label>
         </div>
 
-        <div class="pay-detail" data-pay="Yape">Yapea a <b>{SITE.yape.number}</b> ({SITE.yape.name}) y envíanos la captura por WhatsApp al confirmar.</div>
-        <div class="pay-detail" data-pay="Plin" style="display:none">Plinea a <b>{SITE.plin.number}</b> ({SITE.plin.name}) y envíanos la captura por WhatsApp al confirmar.</div>
-        <div class="pay-detail" data-pay="Transferencia" style="display:none">
-          <b>{SITE.bank.name}</b> · Cuenta <b>{SITE.bank.account}</b> · CCI <b>{SITE.bank.cci}</b> · Titular <b>{SITE.bank.holder}</b>. Envía el voucher por WhatsApp al confirmar.
-        </div>
-        <div class="pay-detail" data-pay="Contra entrega" style="display:none">Pagas en efectivo o Yape al recibir tu pedido (solo Lima Metropolitana).</div>
+        {SITE.demo ? (
+          <p class="demo-note">Tienda de demostración: puedes terminar el pedido con datos inventados. No se cobra ni se envía nada, y lo que escribas queda solo en tu navegador.</p>
+        ) : (
+          <>
+            <div class="pay-detail" data-pay="Yape">Yapea a <b>{SITE.yape.number}</b> ({SITE.yape.name}) y envíanos la captura por WhatsApp al confirmar.</div>
+            <div class="pay-detail" data-pay="Plin" style="display:none">Plinea a <b>{SITE.plin.number}</b> ({SITE.plin.name}) y envíanos la captura por WhatsApp al confirmar.</div>
+            <div class="pay-detail" data-pay="Transferencia" style="display:none">
+              <b>{SITE.bank.name}</b> · Cuenta <b>{SITE.bank.account}</b> · CCI <b>{SITE.bank.cci}</b> · Titular <b>{SITE.bank.holder}</b>. Envía el voucher por WhatsApp al confirmar.
+            </div>
+            <div class="pay-detail" data-pay="Contra entrega" style="display:none">Pagas en efectivo o Yape al recibir tu pedido (solo Lima Metropolitana).</div>
+          </>
+        )}
       </div>
 
       <div class="field">
@@ -114,9 +120,9 @@ import { SITE } from '../config.js';
         <div class="grand"><span>Total</span><b id="coTotal">S/0</b></div>
       </div>
       <button type="submit" class="btn btn--mauve co__submit" id="coSubmit">
-        Confirmar pedido por WhatsApp <span class="arr">→</span>
+        Confirmar pedido
       </button>
-      <p class="co__note">Al confirmar se abre WhatsApp con el detalle de tu pedido. El stock se reserva al recibir tu pago.</p>
+      <p class="co__note">{SITE.demo ? 'Al confirmar verás el mensaje que recibiría la tienda por WhatsApp.' : 'Al confirmar se abre WhatsApp con el detalle de tu pedido. El stock se reserva al recibir tu pago.'}</p>
     </aside>
   </form>
 </Base>
