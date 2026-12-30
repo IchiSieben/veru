@@ -61,7 +61,8 @@ const dataJSON = JSON.stringify(clientProducts);
 
 // SEO / OpenGraph
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogDefault = await getImage({ src: img(media.hero), width: 1200 });
+// Imagen al compartir la portada (1200x630, JPG para que WhatsApp la muestre).
+const ogDefault = { src: '/compartir.jpg' };
 const ogImage = new URL(image || ogDefault.src, Astro.site).href;
 
 const orgLd = {
