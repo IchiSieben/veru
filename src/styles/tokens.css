@@ -1,38 +1,57 @@
-/* ============================================================
-   1. TOKENS  — paleta "malva": malva = el color de la marca
-   ============================================================ */
-:root{
-  /* superficies */
-  --paper:#FBF9F6;        /* base más clara (no blanco puro) */
-  --bone:#F1EBE3;         /* hueso cálido */
-  --sand:#E2D8CC;         /* arena / reglas suaves */
+/* Tokens de verú: dos familias autoalojadas, tinta casi negra sobre papel blanco
+   y el color lo ponen los escenarios de cada prenda (--stage / --ink-s). */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Respaldos con métricas ajustadas para que el cambio de fuente no mueva el texto. */
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Arial Black'), local('Arial Bold'), local('Arial');
+  size-adjust: 88%;
+  ascent-override: 106%;
+  descent-override: 26%;
+}
+@font-face {
+  font-family: 'Instrument Fallback';
+  src: local('Arial');
+  size-adjust: 99%;
+  ascent-override: 98%;
+  descent-override: 25%;
+}
 
-  /* tintas oscuras (negro con fondo ciruela, no neutro) */
-  --ink:#17121B;          /* casi negro aciruelado */
-  --aubergine:#36202F;    /* berenjena, secciones dramáticas */
-  --aubergine-2:#492C3F;
+:root {
+  --ink: #141312;
+  --paper: #ffffff;
+  --mist: #f3f2ee;      /* superficies secundarias */
+  --line: #dddbd4;      /* bordes suaves */
+  --sand: #dddbd4;      /* alias que usan checkout/confirmación */
+  --mute: #5d5a55;      /* texto secundario (7:1 sobre papel) */
+  --go: #0b6b53;        /* verde de éxito / envío gratis */
+  --alert: #b3261e;
 
-  /* malva — el acento de marca */
-  --mauve:#B4849F;        /* malva polvo */
-  --mauve-deep:#8B5A77;   /* malva profundo (hover/activo) */
-  --mauve-soft:#EBDCE4;   /* malva muy claro (fondos sutiles) */
+  /* Escenario por defecto: cada prenda redefine estas dos. */
+  --stage: var(--mist);
+  --ink-s: var(--ink);
 
-  /* texto */
-  --on-light:#231A22;
-  --on-light-soft:#6B5E66;
-  --on-dark:#F3ECE6;
-  --on-dark-soft:#C9B6C1;
+  --display: 'Bricolage Grotesque', 'Bricolage Fallback', 'Arial Black', sans-serif;
+  --sans: 'Instrument Sans', 'Instrument Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 
-  /* fuentes */
-  --display:"Bodoni Moda", Georgia, serif;
-  --ui:"Manrope", system-ui, sans-serif;
-
-  /* medidas */
-  --maxw:1320px;
-  --gut:clamp(18px,4vw,52px);
-  --r:3px;                /* radio mínimo, editorial */
-  --r-pill:999px;
-
-  --ease:cubic-bezier(.22,.61,.36,1);
-  --ease-out:cubic-bezier(.16,1,.3,1);
+  --header-h: 60px;
+  --pad: clamp(16px, 4vw, 56px);
+  --maxw: 1680px;
+  /* Margen lateral que coincide con .wrap aun en pantallas más anchas que --maxw. */
+  --gutter: max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }

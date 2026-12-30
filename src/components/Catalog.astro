@@ -1,116 +1,108 @@
 ---
+// Catálogo: la grilla sale lista del servidor; catalog.js solo oculta, muestra y reordena.
+import ProductCard from './ProductCard.astro';
+import Cut from './Cut.astro';
+import Icon from './Icon.astro';
 import { products, categories } from '../lib/products.js';
-import { COLOR_NAMES } from '../config.js';
 
-// Datos de facetas calculados en build.
-const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL'];
+const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'Única'];
 const sizesAll = [...new Set(products.flatMap((p) => p.sizes))].sort(
   (a, b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b)
 );
-const colorsAll = [...new Set(products.flatMap((p) => p.colors))];
+// Un color por nombre (el hex real de la prenda sirve de muestra).
+const colorsAll = [...new Map(products.map((p) => [p.colorName, p.colors[0]])).entries()];
 const tagsAll = [...new Set(products.flatMap((p) => p.tags || []))];
 const prices = products.map((p) => p.price);
 const priceMin = Math.min(...prices);
 const priceMax = Math.max(...prices);
+const count = (cat) => products.filter((p) => p.cat === cat).length;
+const stageOf = (file) => products.find((p) => p.cut === file)?.stage;
 ---
-<section class="section wrap" id="prendas">
-  <div class="sec-head r-up">
-    <div>
-      <p class="eyebrow" style="margin-bottom:.8rem">La colección</p>
-      <h2>Prendas de <span class="it">temporada</span></h2>
-    </div>
-    <p style="max-width:30ch">Piezas pensadas para el día a día limeño: capas ligeras, tejidos cálidos y básicos que no fallan.</p>
+<section class="catalog" id="prendas" aria-labelledby="prendasTitle">
+  <div class="wrap catalog__head">
+    <h2 id="prendasTitle">Todo el perchero</h2>
+    <p class="catalog__count" id="resultCount" role="status" aria-live="polite">{products.length} prendas</p>
   </div>
 
-  <!-- Barra: botón Filtrar (móvil), conteo y orden -->
-  <div class="cat-toolbar r-up">
-    <button class="filter-btn" id="filterBtn" aria-controls="filterPanel" aria-expanded="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>
-      Filtrar<span class="filter-btn__count" id="filterCount" hidden></span>
+  <nav class="cats wrap" id="cats" aria-label="Categorías">
+    <a class="cat" href="/#prendas" data-cat="" aria-current="true">
+      <span class="cat__name">Todo</span><span class="cat__n">{products.length}</span>
+    </a>
+    {categories.map((c) => (
+      <a class="cat" href={`/?cat=${encodeURIComponent(c.name)}#prendas`} data-cat={c.name}>
+        <span class="cat__dot" style={`--stage:${stageOf(c.cut)}`}><Cut file={c.cut} widths={[80]} sizes="36px" /></span>
+        <span class="cat__name">{c.name}</span><span class="cat__n">{count(c.name)}</span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="wrap catalog__bar">
+    <button class="pill" id="filterBtn" type="button" data-open="#filterDialog" aria-haspopup="dialog">
+      <Icon name="filter" size={18} /> Filtros <span class="pill__n" id="filterCount" hidden></span>
     </button>
-    <p class="result-count" id="resultCount"></p>
-    <div class="sortwrap">
-      <span>Ordenar</span>
-      <select id="sort" aria-label="Ordenar productos">
-        <option value="rel">Relevancia</option>
-        <option value="new">Novedades</option>
-        <option value="low">Precio: menor a mayor</option>
-        <option value="high">Precio: mayor a menor</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- Chips de filtros activos -->
-  <div class="active-row" id="activeRow" hidden>
     <div class="chips" id="activeChips"></div>
-    <button class="clear-filters" id="clearFilters">Limpiar filtros</button>
+    <label class="sort">
+      <span>Ordenar</span>
+      <select id="sort">
+        <option value="">Recomendadas</option>
+        <option value="nuevo">Lo nuevo primero</option>
+        <option value="menor">Precio: de menor a mayor</option>
+        <option value="mayor">Precio: de mayor a menor</option>
+      </select>
+    </label>
   </div>
 
-  <!-- Panel de filtros: inline en desktop, drawer en móvil -->
-  <aside class="filter-panel drawer" id="filterPanel" aria-label="Filtros">
-    <div class="filter-panel__head">
-      <h3>Filtros</h3>
-      <button class="drawer__close" data-filter-close aria-label="Cerrar filtros">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
+  <div class="grid" id="grid">
+    {products.map((p, i) => <ProductCard product={p} index={i} />)}
+  </div>
+
+  <div class="wrap catalog__empty" id="gridEmpty" hidden>
+    <p>No encontramos prendas con esos filtros.</p>
+    <button class="btn btn--ghost" type="button" data-filter-clear>Quitar filtros</button>
+  </div>
+</section>
+
+<!-- Filtros: hoja lateral con casillas reales -->
+<dialog class="drawer" id="filterDialog" aria-labelledby="filterTitle">
+  <form class="drawer__inner" id="filterForm" method="dialog">
+    <div class="drawer__head">
+      <h2 id="filterTitle">Filtros</h2>
+      <button class="iconbtn" type="button" data-close aria-label="Cerrar filtros"><Icon name="close" /></button>
     </div>
-
-    <div class="filter-panel__body">
-      <div class="facet">
-        <h4>Categoría</h4>
-        <div class="chips">
-          {categories.map((c) => (
-            <button class="chip" data-facet="cat" data-val={c.name}>{c.name}</button>
-          ))}
-        </div>
-      </div>
-
-      <div class="facet">
-        <h4>Color</h4>
-        <div class="swatch-filter">
-          {colorsAll.map((hex) => (
-            <button class="swf" data-facet="color" data-val={hex} title={COLOR_NAMES[hex] || hex} aria-label={COLOR_NAMES[hex] || hex}>
-              <span style={`background:${hex}`}></span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div class="facet">
-        <h4>Talla</h4>
+    <div class="drawer__body">
+      <fieldset class="facet">
+        <legend>Talla</legend>
         <div class="chips">
           {sizesAll.map((s) => (
-            <button class="chip chip--sq" data-facet="size" data-val={s}>{s}</button>
+            <label class="check"><input type="checkbox" name="talla" value={s} /><span>{s}</span></label>
           ))}
         </div>
-      </div>
-
-      <div class="facet">
-        <h4>Ocasión</h4>
+      </fieldset>
+      <fieldset class="facet">
+        <legend>Color</legend>
+        <div class="chips">
+          {colorsAll.map(([name, hex]) => (
+            <label class="check check--color"><input type="checkbox" name="color" value={name} /><span><i style={`background:${hex}`}></i>{name}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="facet">
+        <legend>Ocasión</legend>
         <div class="chips">
           {tagsAll.map((t) => (
-            <button class="chip" data-facet="occasion" data-val={t}>{t}</button>
+            <label class="check"><input type="checkbox" name="ocasion" value={t} /><span>{t}</span></label>
           ))}
         </div>
+      </fieldset>
+      <div class="facet">
+        <label for="priceMax" class="facet__label">Precio hasta <output id="priceOut" for="priceMax">S/{priceMax}</output></label>
+        <input type="range" id="priceMax" name="max" min={priceMin} max={priceMax} value={priceMax} step="10" data-default={priceMax} />
       </div>
-
-      <div class="facet facet--price">
-        <h4>Precio</h4>
-        <div class="range" id="priceRange" data-min={priceMin} data-max={priceMax}>
-          <div class="range__track"><div class="range__fill" id="prFill"></div></div>
-          <input type="range" id="prMin" min={priceMin} max={priceMax} value={priceMin} step="1" aria-label="Precio mínimo" />
-          <input type="range" id="prMax" min={priceMin} max={priceMax} value={priceMax} step="1" aria-label="Precio máximo" />
-        </div>
-        <div class="range__labels"><span id="prMinL">S/{priceMin}</span><span id="prMaxL">S/{priceMax}</span></div>
-      </div>
+      <label class="check check--row"><input type="checkbox" name="oferta" value="1" /><span>Solo ofertas</span></label>
     </div>
-
-    <div class="filter-panel__foot">
-      <button class="btn btn--ghost" data-filter-clear>Limpiar</button>
-      <button class="btn btn--solid" data-filter-close>Ver resultados</button>
+    <div class="drawer__foot drawer__foot--row">
+      <button class="btn btn--ghost" type="button" data-filter-clear>Limpiar</button>
+      <button class="btn btn--solid" type="button" data-close id="filterApply">Ver prendas</button>
     </div>
-  </aside>
-
-  <div class="grid" id="grid"></div>
-  <div class="loadmore"><button class="btn btn--ghost" id="loadMore">Cargar más <span class="arr">↓</span></button></div>
-</section>
+  </form>
+</dialog>

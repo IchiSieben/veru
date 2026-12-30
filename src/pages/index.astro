@@ -1,21 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import CategoryMosaic from '../components/CategoryMosaic.astro';
-import Manifesto from '../components/Manifesto.astro';
 import Catalog from '../components/Catalog.astro';
-import DropBanner from '../components/DropBanner.astro';
-import Lookbook from '../components/Lookbook.astro';
-import InstagramGrid from '../components/InstagramGrid.astro';
-import Newsletter from '../components/Newsletter.astro';
+import LookTeaser from '../components/LookTeaser.astro';
+import Info from '../components/Info.astro';
 ---
 <Base>
   <Hero />
-  <CategoryMosaic />
-  <Manifesto />
   <Catalog />
-  <DropBanner />
-  <Lookbook />
-  <InstagramGrid />
-  <Newsletter />
+  <LookTeaser />
+  <section class="help wrap" id="ayuda" aria-labelledby="ayudaTitle">
+    <h2 id="ayudaTitle">Antes de comprar</h2>
+    <Info />
+  </section>
 </Base>

@@ -3,14 +3,12 @@ import { getImage } from 'astro:assets';
 import { products, media } from '../lib/products.js';
 import { img, cut } from '../lib/images.js';
 import { SITE } from '../config.js';
+import { inkFor, cutClass } from '../components/_stage.js';
 import '../styles/global.css';
 
-import TopMarquee from '../components/TopMarquee.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import QuickViewModal from '../components/QuickViewModal.astro';
-import Drawers from '../components/Drawers.astro';
-import Floating from '../components/Floating.astro';
+import Dialogs from '../components/Dialogs.astro';
 
 interface Props {
   title?: string;
@@ -18,31 +16,33 @@ interface Props {
   image?: string; // ruta/URL para OG (si no, se usa una por defecto)
   ogType?: string;
   noindex?: boolean;
-  onDark?: boolean;
+  onDark?: boolean; // heredado: lo siguen pasando checkout y confirmación
 }
 const {
-  title = 'VERÚ — Moda peruana en algodón pima',
-  description = 'VERÚ. Prendas de algodón pima diseñadas y confeccionadas en Lima. Edición limitada. Hecho en Perú.',
+  title = 'verú · Ropa con color, hecha en Lima',
+  description = 'verú es una tienda de ropa de mujer hecha en Lima: vestidos, abrigos, tops y pantalones. Tienda de demostración diseñada por IchiSieben.',
   image,
   ogType = 'website',
   noindex = false,
-  onDark = true,
 } = Astro.props;
 
-// Grilla del catálogo: tamaños responsivos para srcset.
+// Tamaños de las fotos en grilla y resultados.
 const GRID_WIDTHS = [200, 300, 400, 500, 700];
-const GRID_SIZES = '(max-width:560px) 50vw, (max-width:1080px) 33vw, 25vw';
+const GRID_SIZES = '(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw';
 
-// Datos para el cliente con imágenes optimizadas (incluye srcset responsivo).
+// Datos para el cliente con imágenes ya optimizadas (fotos, recortes, tinta por escenario).
 const clientProducts = await Promise.all(
   products.map(async (p) => {
-    const [main, alt, thumb, zoom, cutImg, lookImg] = await Promise.all([
+    const [main, alt, thumb, zoom, zoomAlt, cutImg, lookImg, cutCls, lookCls] = await Promise.all([
       getImage({ src: img(p.img[0]), widths: GRID_WIDTHS, sizes: GRID_SIZES }),
       getImage({ src: img(p.img[1]), widths: GRID_WIDTHS, sizes: GRID_SIZES }),
       getImage({ src: img(p.img[0]), width: 200 }),
       getImage({ src: img(p.img[0]), width: 1000 }),
-      getImage({ src: cut(p.cut), width: 560 }),
-      getImage({ src: cut(p.lookCut), width: 480 }),
+      getImage({ src: img(p.img[1]), width: 1000 }),
+      getImage({ src: cut(p.cut), width: Math.min(560, cut(p.cut).width) }),
+      getImage({ src: cut(p.lookCut), width: Math.min(480, cut(p.lookCut).width) }),
+      cutClass(p.cut),
+      cutClass(p.lookCut),
     ]);
     return {
       id: p.id, slug: p.slug, name: p.name, cat: p.cat,
@@ -51,8 +51,9 @@ const clientProducts = await Promise.all(
       imgs: [main.src, alt.src],
       srcset: [main.srcSet.attribute, alt.srcSet.attribute],
       sizesAttr: GRID_SIZES,
-      thumb: thumb.src, zoom: zoom.src,
+      thumb: thumb.src, zoom: zoom.src, zoomAlt: zoomAlt.src,
       cut: cutImg.src, lookCut: lookImg.src, stage: p.stage, colorName: p.colorName,
+      ink: inkFor(p.stage), cutCls, lookCls, url: `/producto/${p.slug}`,
     };
   })
 );
@@ -80,6 +81,7 @@ const orgLd = {
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow'} />
+  <meta name="theme-color" content="#141312" />
   <link rel="canonical" href={canonical} />
 
   <!-- OpenGraph / Twitter -->
@@ -95,21 +97,22 @@ const orgLd = {
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
 
-  <!-- Fuentes autoalojadas: @font-face en src/styles/tokens.css, archivos en public/fonts -->
+  <!-- Fuentes autoalojadas (@font-face en src/styles/tokens.css). Se precarga la de titulares. -->
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
   <slot name="head" />
 </head>
 <body>
-  <TopMarquee />
-  <Header onDark={onDark} />
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <Header />
 
-  <slot />
+  <main id="main">
+    <slot />
+  </main>
 
   <Footer />
-  <QuickViewModal />
-  <Drawers />
-  <Floating />
+  <Dialogs />
 
   <script type="application/json" id="veru-data" set:html={dataJSON}></script>
   <script>

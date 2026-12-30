@@ -2,10 +2,13 @@
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import Cut from '../../components/Cut.astro';
+import Icon from '../../components/Icon.astro';
 import { products, related as relatedFn } from '../../lib/products.js';
 import { img } from '../../lib/images.js';
 import { money, discountPct } from '../../lib/format.js';
 import { waLink } from '../../config.js';
+import { stageVars } from '../../components/_stage.js';
 
 export async function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -14,25 +17,43 @@ export async function getStaticPaths() {
 const { product: p } = Astro.props;
 const pct = discountPct(p.price, p.old);
 const related = relatedFn(p.slug, 4);
-const defaultSize = p.sizes[1] || p.sizes[0];
+const oneSize = p.sizes.length === 1;
 
-// Imágenes de galería + OG, optimizadas en build.
-const [mainImg, altImg, ogImg] = await Promise.all([
-  getImage({ src: img(p.img[0]), width: 900 }),
-  getImage({ src: img(p.img[1]), width: 900 }),
+// Galería: recorte sobre su color + foto completa + detalle.
+const W = [400, 600, 900, 1200];
+const SIZES = '(max-width:900px) 100vw, 55vw';
+const [photo, detail, ogImg] = await Promise.all([
+  getImage({ src: img(p.img[0]), widths: W, sizes: SIZES }),
+  getImage({ src: img(p.img[1]), widths: W, sizes: SIZES }),
   getImage({ src: img(p.img[0]), width: 1200 }),
 ]);
-const gallery = [
-  { src: mainImg.src, alt: p.name },
-  { src: altImg.src, alt: `${p.name} — detalle` },
+const views = [
+  { key: 'foto', label: 'Foto', im: photo, alt: `${p.name}, foto completa` },
+  { key: 'detalle', label: 'Detalle', im: detail, alt: `${p.name}, detalle de la tela` },
 ];
 
-const title = `${p.name} — VERÚ`;
+// Material por prenda: solo se dice "algodón pima" donde corresponde.
+const MATERIAL = {
+  'bomber-sillar': 'Tela técnica ligera con forro. Cierre metálico.',
+  'casaca-inti': 'Exterior impermeable con relleno acolchado sintético.',
+  'vestido-jacaranda': 'Encaje elástico con forro en el cuerpo.',
+  'top-marea': 'Encaje con forro suave. Tiras regulables.',
+  'bolso-puna': 'Cuero sintético con herrajes dorados. Forro de tela.',
+  'polo-brisa': '100% algodón pima peruano, de hebra larga.',
+  'conjunto-solar': 'Algodón grueso afranelado por dentro.',
+  'poncho-telar': 'Tejido de punto abierto, mezcla de algodón.',
+  'trench-malecon': 'Paño de mezcla de lana con forro.',
+  'abrigo-bugambilia': 'Paño de mezcla de lana con forro.',
+  'abrigo-costanera': 'Paño de mezcla de lana a cuadros, con forro.',
+};
+const material = MATERIAL[p.slug] || 'Tela ligera de caída suave. Confección hecha en Lima.';
+
+const title = `${p.name} · verú`;
 const description = p.desc;
 const ogUrl = new URL(ogImg.src, Astro.site).href;
 const canonical = new URL(`/producto/${p.slug}`, Astro.site).href;
-
-const waHref = waLink(`Hola VERÚ ✨ Me interesa la prenda "${p.name}" (${money(p.price)}). ¿Está disponible?`);
+const catHref = `/?cat=${encodeURIComponent(p.cat)}#prendas`;
+const waHref = waLink(`Hola, verú. Me interesa "${p.name}" (${money(p.price)}). ¿Lo tienen en mi talla?`);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -41,117 +62,122 @@ const jsonLd = {
   description: p.desc,
   image: ogUrl,
   category: p.cat,
-  brand: { '@type': 'Brand', name: 'VERÚ' },
-  offers: {
-    '@type': 'Offer',
-    price: p.price,
-    priceCurrency: 'PEN',
-    availability: 'https://schema.org/InStock',
-    url: canonical,
-  },
+  color: p.colorName,
+  brand: { '@type': 'Brand', name: 'verú' },
+  offers: { '@type': 'Offer', price: p.price, priceCurrency: 'PEN', url: canonical },
 };
 ---
-<Base title={title} description={description} image={ogImg.src} ogType="product" onDark={false}>
+<Base title={title} description={description} image={ogImg.src} ogType="product">
   <Fragment slot="head">
     <meta property="product:price:amount" content={String(p.price)} />
     <meta property="product:price:currency" content="PEN" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
 
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Migas de pan">
-      <a href="/">Inicio</a><i>/</i>
-      <a href="/#prendas">{p.cat}</a><i>/</i>
-      <span>{p.name}</span>
-    </nav>
-  </div>
-
-  <section class="wrap pdp" data-id={p.id}>
+  <article class="pdp" data-id={p.id} style={stageVars(p.stage)}>
     <!-- Galería -->
     <div class="pdp__gallery">
-      <div class="pdp__main" id="pdpMain" role="button" tabindex="0" aria-label="Ampliar imagen">
-        <span class="pdp__zoomhint">Click para ampliar</span>
-        <img id="pdpMainImg" src={gallery[0].src} alt={gallery[0].alt} />
+      <div class="pdp__stage" id="pdpStage">
+        <div class="pdp__view is-on" data-view="recorte">
+          <Cut file={p.cut} alt={p.name} eager widths={[360, 520, 720, 900]} sizes="(max-width:900px) 92vw, 50vw" class="pdp__cut" data-fly />
+        </div>
+        {views.map((v) => (
+          <button class="pdp__view pdp__view--photo" type="button" data-view={v.key} data-zoom aria-label={`Ampliar: ${v.alt}`} hidden>
+            <img src={v.im.src} srcset={v.im.srcSet.attribute} sizes={SIZES} alt={v.alt} width="900" height="1200" loading="lazy" decoding="async" />
+            <span class="pdp__zoomhint"><Icon name="zoom" size={18} /> Ampliar</span>
+          </button>
+        ))}
       </div>
-      <div class="pdp__thumbs">
-        {gallery.map((g, i) => (
-          <button class={`pdp__thumb${i === 0 ? ' active' : ''}`} data-full={g.src} aria-label={`Vista ${i + 1}`}>
-            <img src={g.src} alt={g.alt} />
+      <div class="pdp__thumbs" id="pdpThumbs" role="group" aria-label="Vistas de la prenda">
+        <button class="pdp__thumb" type="button" data-view="recorte" aria-pressed="true" aria-label="Ver la prenda sola">
+          <Cut file={p.cut} widths={[120]} sizes="64px" />
+        </button>
+        {views.map((v) => (
+          <button class="pdp__thumb pdp__thumb--photo" type="button" data-view={v.key} aria-pressed="false" aria-label={`Ver ${v.label.toLowerCase()}`}>
+            <img src={v.im.src} srcset={v.im.srcSet.attribute} sizes="64px" alt="" width="64" height="85" loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
     </div>
 
-    <!-- Info -->
+    <!-- Compra -->
     <div class="pdp__info">
-      <p class="pdp__cat">{p.cat}</p>
+      <nav class="crumbs" aria-label="Migas de pan">
+        <a href="/">Inicio</a><i aria-hidden="true">/</i>
+        <a href={catHref}>{p.cat}</a><i aria-hidden="true">/</i>
+        <span aria-current="page">{p.name}</span>
+      </nav>
+
       <h1 class="pdp__name">{p.name}</h1>
-      <div class="pdp__price">
-        {p.old ? <s>{money(p.old)}</s> : null}
+      <p class="pdp__price">
         <span>{money(p.price)}</span>
-        {pct ? <span class="pdp__save">−{pct}%</span> : null}
-      </div>
+        {p.old ? <s><span class="sr">Antes </span>{money(p.old)}</s> : null}
+        {pct ? <span class="tag tag--inline">−{pct}%</span> : null}
+      </p>
       <p class="pdp__desc">{p.desc}</p>
 
-      <div class="pdp__block">
-        <p class="opt-label">Color</p>
-        <div class="swatches" id="pdpSw">
-          {p.colors.map((c, i) => (
-            <span class={`sw${i === 0 ? ' active' : ''}`} style={`background:${c}`} title="color"></span>
-          ))}
-        </div>
-      </div>
+      <p class="pdp__color"><i style={`background:${p.colors[0]}`} aria-hidden="true"></i>Color: {p.colorName}</p>
 
-      <div class="pdp__block">
-        <p class="opt-label">Talla</p>
-        <div class="sizes pdp__sizes" id="pdpSizes">
-          {p.sizes.map((s) => (
-            <button class={`size${s === defaultSize ? ' active' : ''}`} data-s={s}>{s}</button>
-          ))}
-        </div>
-      </div>
+      <form class="pdp__form" id="pdpForm" novalidate>
+        <fieldset class="pdp__sizes" id="pdpSizes">
+          <legend>
+            <span>Talla</span>
+            {!oneSize && <a href="/#ayuda" data-info="tallas">Guía de tallas</a>}
+          </legend>
+          <div class="sizes">
+            {p.sizes.map((s) => (
+              <label class="sizeopt"><input type="radio" name="size" value={s} checked={oneSize} required /><span>{s}</span></label>
+            ))}
+          </div>
+          <p class="pdp__sizeerr" id="pdpSizeErr" role="alert" hidden>Elige tu talla para agregarla.</p>
+        </fieldset>
 
-      <div class="pdp__actions">
-        <button class="btn btn--solid" id="pdpAdd" data-id={p.id} data-size={defaultSize}>Agregar al carrito</button>
-        <a class="pdp__wa" href={waHref} target="_blank" rel="noopener">
-          <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.7 1.9 6.7L3 29l7-1.8c1.9 1 4 1.6 6.1 1.6 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.7c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4a10 10 0 01-1.6-5.5C5.5 9.9 10.2 5.3 16 5.3s10.5 4.6 10.5 10.2S21.8 25.7 16 25.7z"/></svg>
-          Consultar
-        </a>
-      </div>
+        <div class="pdp__actions">
+          <button class="btn btn--solid btn--block" id="pdpAdd" type="submit">Agregar al carrito · {money(p.price)}</button>
+          <button class="iconbtn iconbtn--line" id="pdpFav" type="button" data-fav={p.id} aria-pressed="false" aria-label={`Guardar ${p.name} en favoritos`}>
+            <Icon name="heart" />
+          </button>
+        </div>
+      </form>
 
-      <div class="pdp__ship">
-        <svg viewBox="0 0 24 24"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>
-        <span>Envío gratis desde S/199 · Cambios sin costo en 30 días · Hecho en Lima.</span>
-      </div>
+      <ul class="pdp__facts">
+        <li>Envío gratis desde S/199. A Lima llega en 1 a 2 días hábiles.</li>
+        <li>30 días para cambiar de talla o devolver.</li>
+        <li>Pagas con Yape, Plin, transferencia o contra entrega.</li>
+      </ul>
+      <a class="arrow-link" href={waHref} target="_blank" rel="noopener"><Icon name="wa" size={18} /> Pregunta por WhatsApp</a>
 
-      <!-- Detalles -->
-      <div class="acc" id="pdpAcc">
-        <div class="acc__item open">
-          <button class="acc__head" type="button">Composición <span class="ic">+</span></button>
-          <div class="acc__body"><p>100% algodón pima peruano. Hebra larga de la costa norte: suave, resistente y con caída. Confeccionado en talleres limeños en tiradas cortas.</p></div>
-        </div>
-        <div class="acc__item">
-          <button class="acc__head" type="button">Cuidado <span class="ic">+</span></button>
-          <div class="acc__body"><p>Lavar a mano o ciclo delicado en frío, del revés. No usar lejía. Secar a la sombra sin escurrir. Planchar a temperatura media. Así te dura años.</p></div>
-        </div>
-        <div class="acc__item">
-          <button class="acc__head" type="button">Envíos y cambios <span class="ic">+</span></button>
-          <div class="acc__body"><p>Envíos a todo el Perú. Lima 24–48 h, provincias 2–5 días. Envío gratis desde S/199. Cambios y devoluciones sin costo durante 30 días.</p></div>
-        </div>
+      <div class="acc">
+        <details open>
+          <summary>Material</summary>
+          <p>{material}</p>
+        </details>
+        <details>
+          <summary>Cuidado</summary>
+          <p>Lava en frío y del revés, con colores parecidos. Sin lejía ni secadora. <a href="/#ayuda" data-info="cuidado">Ver todos los cuidados</a></p>
+        </details>
+        <details>
+          <summary>Envíos y cambios</summary>
+          <p>Lima Metropolitana en 1 a 2 días hábiles; provincias en 3 a 6. Tienes 30 días para cambios. <a href="/#ayuda" data-info="envios">Ver el detalle</a></p>
+        </details>
       </div>
     </div>
-  </section>
+  </article>
+
+  <!-- Barra fija de compra (móvil): aparece cuando el botón principal sale de pantalla -->
+  <div class="buybar" id="buyBar" style={stageVars(p.stage)} hidden>
+    <div class="buybar__txt">
+      <b>{p.name}</b>
+      <span><span id="buyBarSize">{oneSize ? 'Talla única' : 'Elige talla'}</span> · {money(p.price)}</span>
+    </div>
+    <button class="btn btn--solid" id="buyBarAdd" type="button">Agregar</button>
+  </div>
 
   {related.length > 0 && (
-    <section class="section wrap">
-      <div class="sec-head r-up">
-        <div>
-          <p class="eyebrow" style="margin-bottom:.8rem">También te puede gustar</p>
-          <h2>Para seguir <span class="it">mirando</span></h2>
-        </div>
-      </div>
-      <div class="grid r-stag">
-        {related.map((rp) => <ProductCard product={rp} />)}
+    <section class="related" aria-labelledby="relTitle">
+      <h2 class="wrap" id="relTitle">También te puede gustar</h2>
+      <div class="grid">
+        {related.map((rp, i) => <ProductCard product={rp} index={i} />)}
       </div>
     </section>
   )}

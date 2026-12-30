@@ -1,5 +1,4 @@
-// Ficha de producto: galería, selección de talla/color, acordeón, add-to-cart.
-// Reutiliza la vista rápida (zoom/pan) al hacer click en la imagen principal.
+// Ficha de producto: vistas de la galería, talla obligatoria, agregar y barra fija en móvil.
 import { $ } from './data.js';
 import { addToCart } from './cart.js';
 import { openQuick } from './quickview.js';
@@ -8,69 +7,58 @@ export function initPDP() {
   const pdp = document.querySelector('.pdp');
   if (!pdp) return;
   const id = +pdp.dataset.id;
+  const form = $('#pdpForm');
+  const sizesBox = $('#pdpSizes');
+  const err = $('#pdpSizeErr');
 
-  // Cambiar imagen principal con las miniaturas.
-  const mainImg = $('#pdpMainImg');
-  document.querySelectorAll('.pdp__thumb').forEach((t) => {
+  // Galería: recorte / foto / detalle.
+  const views = [...pdp.querySelectorAll('.pdp__view')];
+  const thumbs = [...pdp.querySelectorAll('.pdp__thumb')];
+  thumbs.forEach((t) =>
     t.addEventListener('click', () => {
-      document.querySelectorAll('.pdp__thumb').forEach((x) => x.classList.remove('active'));
-      t.classList.add('active');
-      if (mainImg) mainImg.src = t.dataset.full;
-    });
+      views.forEach((v) => (v.hidden = v.dataset.view !== t.dataset.view));
+      thumbs.forEach((x) => x.setAttribute('aria-pressed', x === t));
+    })
+  );
+  // Tocar la foto la abre en grande, con zoom.
+  pdp.querySelectorAll('[data-zoom]').forEach((b) =>
+    b.addEventListener('click', () => openQuick(id, b.dataset.view === 'detalle' ? 1 : 0))
+  );
+
+  const chosen = () => form.querySelector('input[name=size]:checked')?.value;
+
+  // La talla se elige a propósito: sin talla no se agrega nada.
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const size = chosen();
+    if (!size) {
+      err.hidden = false;
+      sizesBox.classList.remove('is-shake');
+      void sizesBox.offsetWidth;
+      sizesBox.classList.add('is-shake');
+      sizesBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      form.querySelector('input[name=size]').focus({ preventScroll: true });
+      return;
+    }
+    const cutView = pdp.querySelector('.pdp__view[data-view="recorte"]');
+    addToCart(id, size, { from: cutView.hidden ? null : cutView.querySelector('[data-fly]') });
   });
 
-  // Click en la imagen principal -> vista rápida con zoom.
-  const main = $('#pdpMain');
-  if (main) {
-    main.addEventListener('click', () => openQuick(id));
-    main.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openQuick(id);
-      }
-    });
-  }
-
-  // Selección de color.
-  const sw = $('#pdpSw');
-  if (sw) {
-    sw.querySelectorAll('.sw').forEach((s) =>
-      s.addEventListener('click', () => {
-        sw.querySelectorAll('.sw').forEach((x) => x.classList.remove('active'));
-        s.classList.add('active');
-      })
-    );
-  }
-
-  // Selección de talla (actualiza data-size del botón Agregar).
-  const addBtn = $('#pdpAdd');
-  const sizes = $('#pdpSizes');
-  if (sizes && addBtn) {
-    sizes.querySelectorAll('.size').forEach((b) =>
-      b.addEventListener('click', () => {
-        sizes.querySelectorAll('.size').forEach((x) => x.classList.remove('active'));
-        b.classList.add('active');
-        addBtn.dataset.size = b.dataset.s;
-      })
-    );
-  }
-
-  // Agregar al carrito con la talla elegida.
-  if (addBtn) {
-    addBtn.addEventListener('click', () => addToCart(id, addBtn.dataset.size));
-  }
-
-  // Acordeón de detalles.
-  document.querySelectorAll('#pdpAcc .acc__item').forEach((item) => {
-    const head = item.querySelector('.acc__head');
-    const body = item.querySelector('.acc__body');
-    const sync = () => {
-      body.style.maxHeight = item.classList.contains('open') ? body.scrollHeight + 'px' : '0px';
-    };
-    sync();
-    head.addEventListener('click', () => {
-      item.classList.toggle('open');
-      sync();
-    });
+  const bar = $('#buyBar');
+  form.addEventListener('change', () => {
+    err.hidden = true;
+    const size = chosen();
+    if (size && bar) $('#buyBarSize').textContent = size === 'Única' ? 'Talla única' : 'Talla ' + size;
   });
+
+  // Barra fija (móvil): aparece cuando el botón principal ya no se ve.
+  if (bar && 'IntersectionObserver' in window) {
+    $('#buyBarAdd').addEventListener('click', () => form.requestSubmit());
+    new IntersectionObserver(([en]) => {
+      bar.hidden = en.isIntersecting;
+      const on = !bar.hidden && getComputedStyle(bar).display !== 'none';
+      document.body.classList.toggle('has-bar', on);
+      document.documentElement.style.setProperty('--bar-h', on ? bar.offsetHeight + 'px' : '0px');
+    }).observe($('#pdpAdd'));
+  }
 }

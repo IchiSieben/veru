@@ -1,7 +1,7 @@
-/* Hoja global VERÚ — orden idéntico al sitio original:
-   1) tokens (paleta malva, tipografía, medidas)
-   2) reset/base/botones/componentes/responsive/reduced-motion */
+/* Hoja global de verú:
+   tokens → base y componentes compartidos → home → fichas/checkout → armador. */
 @import './tokens.css';
 @import './app.css';
+@import './home.css';
 @import './pages.css';
 @import './look.css';

@@ -1,29 +1,63 @@
 ---
-import { Image } from 'astro:assets';
+// Tarjeta de prenda: recorte sobre su color de escenario, foto real al pasar el mouse
+// o tocar la cámara, y tallas que agregan al carrito con un toque.
+import Cut from './Cut.astro';
+import Icon from './Icon.astro';
+import { getImage } from 'astro:assets';
 import { img } from '../lib/images.js';
 import { money, discountPct } from '../lib/format.js';
+import { stageVars } from './_stage.js';
 
-interface Props { product: any; }
-const { product: p } = Astro.props;
+interface Props { product: any; index?: number; heading?: string; }
+const { product: p, index = 0, heading: H = 'h3' } = Astro.props;
 const pct = discountPct(p.price, p.old);
+const sizes = '(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw';
+// La foto real se carga recién cuando se pide (data-srcset), para no bajar 22 fotos de más.
+const photo = await getImage({ src: img(p.img[0]), widths: [300, 400, 500, 700], sizes });
+const url = `/producto/${p.slug}`;
 ---
-<a class="card rel-card" href={`/producto/${p.slug}`} aria-label={p.name}>
-  <div class="card__frame">
-    <div class="card__tags">
-      {p.badge === 'sale' && <span class="tag tag--sale">−{pct}%</span>}
-      {p.badge === 'new' && <span class="tag tag--new">Nuevo</span>}
-    </div>
-    <Image class="card__img card__img--main" src={img(p.img[0])} alt={p.name} widths={[300, 500, 700]} sizes="(max-width:560px) 50vw, 25vw" loading="lazy" />
-    <Image class="card__img card__img--alt" src={img(p.img[1])} alt="" widths={[300, 500, 700]} sizes="(max-width:560px) 50vw, 25vw" loading="lazy" />
+<article
+  class="card"
+  style={stageVars(p.stage)}
+  data-id={p.id}
+  data-idx={index}
+  data-cat={p.cat}
+  data-price={p.price}
+  data-sizes={p.sizes.join(',')}
+  data-color={p.colorName}
+  data-tags={(p.tags || []).join(',')}
+  data-badge={p.badge || ''}
+  data-text={`${p.name} ${p.cat} ${p.colorName} ${(p.tags || []).join(' ')} ${p.desc}`}
+>
+  <div class="card__stage">
+    <a class="card__media" href={url} tabindex="-1" aria-hidden="true">
+      <Cut file={p.cut} sizes={sizes} widths={[200, 300, 420, 560]} data-fly />
+      <img class="card__photo" alt="" data-src={photo.src} data-srcset={photo.srcSet.attribute} sizes={sizes} width="600" height="800" decoding="async" />
+    </a>
+    {p.badge === 'sale' && <span class="tag">−{pct}%</span>}
+    {p.badge === 'new' && <span class="tag">Nuevo</span>}
+    <button class="card__btn card__fav" type="button" data-fav={p.id} aria-pressed="false" aria-label={`Guardar ${p.name} en favoritos`}>
+      <Icon name="heart" size={20} />
+    </button>
+    <button class="card__btn card__peek" type="button" data-peek aria-pressed="false" aria-label={`Ver la foto de ${p.name}`}>
+      <Icon name="camera" size={20} />
+    </button>
   </div>
-  <div class="card__body">
-    <div class="card__row">
-      <span class="card__name">{p.name}</span>
-      <span class="card__price">{p.old ? <s>{money(p.old)}</s> : null}{money(p.price)}</span>
-    </div>
-    <div class="card__cat">{p.cat}</div>
-    <div class="swatches">
-      {p.colors.map((c, i) => <span class={`sw${i === 0 ? ' active' : ''}`} style={`background:${c}`} title="color"></span>)}
-    </div>
+
+  <div class="card__info">
+    <H class="card__name"><a href={url}>{p.name}</a></H>
+    <p class="card__price">
+      {p.old ? <s><span class="sr">Antes </span>{money(p.old)}</s> : null}
+      <span>{money(p.price)}</span>
+    </p>
   </div>
-</a>
+
+  <div class="addrow" role="group" aria-label={`Agregar ${p.name} al carrito`}>
+    <span class="addrow__plus" aria-hidden="true">+</span>
+    {p.sizes.map((s) => (
+      <button type="button" class="addrow__size" data-add={p.id} data-size={s} aria-label={`Agregar talla ${s}`}>
+        {s === 'Única' ? 'Agregar' : s}
+      </button>
+    ))}
+  </div>
+</article>

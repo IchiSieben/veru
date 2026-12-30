@@ -1,44 +1,67 @@
-// Favoritos: toggle + render del drawer.
+// Favoritos: corazón en tarjetas y ficha + hoja lateral.
 import { byId, money, $ } from './data.js';
 import { state, updateBadges, bump, persist } from './store.js';
-import { addToCart } from './cart.js';
+import { thumbHTML } from './cart.js';
+
+function syncButtons() {
+  document.querySelectorAll('[data-fav]').forEach((b) => {
+    const on = state.favs.includes(+b.dataset.fav);
+    b.setAttribute('aria-pressed', on);
+    const p = byId(+b.dataset.fav);
+    if (p) b.setAttribute('aria-label', on ? `Quitar ${p.name} de favoritos` : `Guardar ${p.name} en favoritos`);
+  });
+}
 
 export function toggleFav(id) {
-  state.favs.includes(id)
-    ? (state.favs = state.favs.filter((f) => f !== id))
-    : (state.favs.push(id), bump('#favBadge'));
+  if (state.favs.includes(id)) state.favs = state.favs.filter((f) => f !== id);
+  else {
+    state.favs.push(id);
+    bump('#favBadge');
+  }
   persist();
-  document
-    .querySelectorAll(`[data-fav="${id}"]`)
-    .forEach((b) => b.classList.toggle('on', state.favs.includes(id)));
   renderFavs();
   updateBadges();
 }
 
 export function renderFavs() {
+  syncButtons();
   const body = $('#favBody');
   if (!body) return;
+  state.favs = state.favs.filter((id) => byId(id));
   if (!state.favs.length) {
     body.innerHTML = `<div class="cart-empty">
-      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.4C.5 8.2 2 4.5 5.5 4.5 8 4.5 9.6 6 12 8.7 14.4 6 16 4.5 18.5 4.5 22 4.5 23.5 8.2 22 11.6 19.5 16.4 12 21 12 21z"/></svg>
-      <p>Aún no tienes favoritos.</p></div>`;
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-9.4-9C1 8 2.6 4.6 6 4.6c2.2 0 3.7 1.3 6 3.9 2.3-2.6 3.8-3.9 6-3.9 3.4 0 5 3.4 3.4 6.9-2.2 4.6-9.4 9-9.4 9z"/></svg>
+      <p>Toca el corazón de una prenda y la guardas aquí.</p></div>`;
     return;
   }
   body.innerHTML = state.favs
     .map((id) => {
       const p = byId(id);
+      const sizes = p.sizes
+        .map((s) => `<button type="button" class="pill pill--sm" data-add="${id}" data-size="${s}" aria-label="Agregar ${p.name} talla ${s} al carrito">${s === 'Única' ? 'Agregar' : '+ ' + s}</button>`)
+        .join('');
       return `<div class="citem">
-      <div class="citem__img"><img src="${p.thumb}" alt="${p.name}" onerror="this.onerror=null;this.src=fb(this,'${p.name}',['#36202F','#17121B'])"></div>
+      ${thumbHTML(p)}
       <div>
-        <div class="citem__name">${p.name}</div>
-        <div class="citem__meta">${p.cat}</div>
-        <div class="citem__price">${money(p.price)}</div>
-        <button class="btn btn--mauve" style="padding:.5em 1em;font-size:.7rem;margin-top:8px" data-fadd="${id}">Agregar</button>
+        <a class="citem__name" href="${p.url}">${p.name}</a>
+        <div class="citem__meta">${p.cat} · ${p.colorName}</div>
+        <div class="chips" style="gap:6px">${sizes}</div>
       </div>
-      <button class="citem__rm" data-frm="${id}">Quitar</button>
+      <div class="citem__side">
+        <div class="citem__price">${money(p.price)}</div>
+        <button type="button" class="citem__rm" data-frm="${id}" aria-label="Quitar ${p.name} de favoritos">Quitar</button>
+      </div>
     </div>`;
     })
     .join('');
-  body.querySelectorAll('[data-fadd]').forEach((b) => (b.onclick = () => addToCart(+b.dataset.fadd)));
-  body.querySelectorAll('[data-frm]').forEach((b) => (b.onclick = () => toggleFav(+b.dataset.frm)));
+}
+
+export function initFavs() {
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fav],[data-frm]');
+    if (!b) return;
+    toggleFav(+(b.dataset.fav || b.dataset.frm));
+    if (b.dataset.frm) $('#favDrawer [data-close]')?.focus();
+    else if (b.animate) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 300 });
+  });
 }

@@ -1,179 +1,62 @@
-// Vista rápida con zoom/pan. Usa la imagen 'zoom' optimizada (1000px).
+// Vista rápida: foto grande con zoom, precio y tallas para agregar sin salir de donde estás.
+// La usan la ficha (ampliar foto) y el armador de looks.
 import { byId, money, $ } from './data.js';
-import { addToCart } from './cart.js';
-import { fb } from './fallback.js';
+import { openDialog, closeDialog } from './ui.js';
 
-let zoom = 1,
-  panX = 0,
-  panY = 0,
-  curProd = null,
-  curSize = null;
+let current = null;
 
-export function openQuick(id) {
+function show(k) {
+  const srcs = [current.zoom, current.zoomAlt];
+  const img = $('#quickImg');
+  img.src = srcs[k];
+  img.alt = k === 0 ? current.name : `${current.name}, detalle`;
+  $('#quickZoom').setAttribute('aria-pressed', 'false');
+  $('#quickThumbs').querySelectorAll('button').forEach((b, n) => b.setAttribute('aria-pressed', n === k));
+}
+
+export function openQuick(id, view = 0) {
   const p = byId(id);
   if (!p) return;
-  curProd = p;
-  curSize = p.sizes[1] || p.sizes[0];
-  const im = $('#modalImg');
-  im.src = p.zoom;
-  im.alt = p.name;
-  im.onerror = function () {
-    this.onerror = null;
-    this.src = fb(this, p.name, ['#36202F', '#17121B']);
-  };
-  $('#modalCat').textContent = p.cat;
-  $('#modalName').textContent = p.name;
-  $('#modalPrice').innerHTML = (p.old ? `<s>${money(p.old)}</s>` : '') + money(p.price);
-  $('#modalDesc').textContent = p.desc;
-  const detail = $('#modalDetail');
-  if (detail) detail.href = `/producto/${p.slug}`;
-  $('#modalSw').innerHTML = p.colors
-    .map((c, i) => `<span class="sw${i === 0 ? ' active' : ''}" style="background:${c}"></span>`)
+  current = p;
+  const d = $('#quick');
+  d.style.setProperty('--stage', p.stage);
+  $('#quickCat').textContent = `${p.cat} · ${p.colorName}`;
+  $('#quickName').textContent = p.name;
+  $('#quickPrice').innerHTML = `<span>${money(p.price)}</span>${p.old ? `<s><span class="sr">Antes </span>${money(p.old)}</s>` : ''}`;
+  $('#quickDesc').textContent = p.desc;
+  $('#quickLink').href = p.url;
+  $('#quickThumbs').innerHTML = [p.imgs[0], p.imgs[1]]
+    .map((src, n) => `<button type="button" data-qv="${n}" aria-pressed="false" aria-label="${n ? 'Ver detalle' : 'Ver foto completa'}"><img src="${src}" alt=""></button>`)
     .join('');
-  $('#modalSw')
-    .querySelectorAll('.sw')
-    .forEach(
-      (sw) =>
-        (sw.onclick = () => {
-          $('#modalSw')
-            .querySelectorAll('.sw')
-            .forEach((x) => x.classList.remove('active'));
-          sw.classList.add('active');
-        })
-    );
-  $('#modalSizes').innerHTML = p.sizes
-    .map(
-      (s, i) =>
-        `<button class="size${i === (p.sizes[1] ? 1 : 0) ? ' active' : ''}" data-s="${s}">${s}</button>`
-    )
-    .join('');
-  $('#modalSizes')
-    .querySelectorAll('.size')
-    .forEach(
-      (b) =>
-        (b.onclick = () => {
-          $('#modalSizes')
-            .querySelectorAll('.size')
-            .forEach((x) => x.classList.remove('active'));
-          b.classList.add('active');
-          curSize = b.dataset.s;
-        })
-    );
-  resetZoom();
-  $('#modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  $('#quickAdd').innerHTML =
+    `<span class="addrow__plus" aria-hidden="true">+</span>` +
+    p.sizes
+      .map((s) => `<button type="button" class="addrow__size" data-add="${p.id}" data-size="${s}" aria-label="Agregar talla ${s}">${s === 'Única' ? 'Agregar al carrito' : s}</button>`)
+      .join('');
+  show(view);
+  openDialog(d);
 }
 
 export function closeQuick() {
-  const m = $('#modal');
-  if (!m) return;
-  m.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function resetZoom() {
-  zoom = 1;
-  panX = 0;
-  panY = 0;
-  applyZoom();
-  $('#modalStage').classList.remove('zoomed');
-}
-function applyZoom() {
-  $('#modalImg').style.transform = `scale(${zoom}) translate(${panX}px,${panY}px)`;
-}
-
-function zoomTo(stage, z) {
-  zoom = Math.min(3, Math.max(1, z));
-  if (zoom === 1) {
-    panX = panY = 0;
-  }
-  stage.classList.toggle('zoomed', zoom > 1);
-  applyZoom();
+  closeDialog($('#quick'));
 }
 
 export function initQuickview() {
-  const stage = $('#modalStage');
-  if (!stage) return;
-
-  $('#zoomIn').onclick = () => zoomTo(stage, zoom + 0.4);
-  $('#zoomOut').onclick = () => zoomTo(stage, zoom - 0.4);
-
-  // Pointer Events: cubren mouse y táctil. Un dedo = pan (con zoom); dos dedos = pinch.
-  const pointers = new Map();
-  let dragging = false,
-    sx,
-    sy,
-    bx,
-    by,
-    moved = false,
-    pinchDist = 0,
-    pinchZoom = 1;
-
-  stage.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.zbtn')) return;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 1 && zoom > 1) {
-      dragging = true;
-      stage.classList.add('drag');
-      sx = e.clientX;
-      sy = e.clientY;
-      bx = panX;
-      by = panY;
-      try {
-        stage.setPointerCapture(e.pointerId);
-      } catch (err) {}
-    } else if (pointers.size === 2) {
-      dragging = false;
-      const p = [...pointers.values()];
-      pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-      pinchZoom = zoom;
-    }
-  });
-
-  stage.addEventListener('pointermove', (e) => {
-    if (!pointers.has(e.pointerId)) return;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 2 && pinchDist > 0) {
-      const p = [...pointers.values()];
-      const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-      moved = true;
-      zoomTo(stage, pinchZoom * (d / pinchDist));
-      e.preventDefault();
-    } else if (dragging) {
-      panX = bx + (e.clientX - sx) / zoom;
-      panY = by + (e.clientY - sy) / zoom;
-      moved = true;
-      applyZoom();
-      e.preventDefault();
-    }
-  });
-
-  const endPointer = (e) => {
-    pointers.delete(e.pointerId);
-    if (pointers.size < 2) pinchDist = 0;
-    if (pointers.size === 0) {
-      dragging = false;
-      stage.classList.remove('drag');
-    }
+  const zoom = $('#quickZoom');
+  if (!zoom) return;
+  // El zoom apunta a donde se hizo clic y sigue al puntero.
+  const aim = (e) => {
+    const r = zoom.getBoundingClientRect();
+    zoom.style.setProperty('--zx', ((e.clientX - r.left) / r.width) * 100 + '%');
+    zoom.style.setProperty('--zy', ((e.clientY - r.top) / r.height) * 100 + '%');
   };
-  stage.addEventListener('pointerup', endPointer);
-  stage.addEventListener('pointercancel', endPointer);
-
-  // Tap/click para alternar zoom (sólo si no hubo gesto de arrastre o pinch).
-  stage.addEventListener('click', (e) => {
-    if (e.target.closest('.zbtn')) return;
-    if (moved) {
-      moved = false;
-      return;
-    }
-    if (zoom === 1) zoomTo(stage, 2);
-    else resetZoom();
+  zoom.addEventListener('click', (e) => {
+    if (e.detail) aim(e); // con teclado se acerca al centro
+    zoom.setAttribute('aria-pressed', zoom.getAttribute('aria-pressed') !== 'true');
   });
-
-  $('#modalAdd').onclick = () => {
-    addToCart(curProd.id, curSize);
-    closeQuick();
-  };
-  $('#modalClose').onclick = closeQuick;
-  $('#modalOverlay').onclick = closeQuick;
+  zoom.addEventListener('pointermove', (e) => zoom.getAttribute('aria-pressed') === 'true' && aim(e));
+  $('#quickThumbs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-qv]');
+    if (b) show(+b.dataset.qv);
+  });
 }

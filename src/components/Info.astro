@@ -1,0 +1,39 @@
+---
+// Envíos, cambios, tallas y cuidado: el mismo contenido vive en la home (#ayuda) y en el diálogo de ayuda.
+import { SITE } from '../config.js';
+interface Props { prefix?: string; heading?: string; }
+const { prefix = 'ayuda', heading: H = 'h3' } = Astro.props;
+---
+<div class="info">
+  <section class="info__block" id={`${prefix}-envios`} data-info-block="envios">
+    <H>Envíos</H>
+    <p>En Lima Metropolitana llega en 1 a 2 días hábiles. A provincias va por agencia y tarda de 3 a 6 días hábiles.</p>
+    <p>El envío cuesta S/{SITE.flatShipping} y es gratis desde S/{SITE.freeShippingFrom}.</p>
+  </section>
+  <section class="info__block" id={`${prefix}-cambios`} data-info-block="cambios">
+    <H>Cambios y devoluciones</H>
+    <p>Tienes 30 días para cambiar de talla o devolver la prenda, sin uso y con su etiqueta. El primer cambio de talla va por nuestra cuenta.</p>
+    <p>Pagas con Yape, Plin, transferencia o contra entrega (solo en Lima). El pago se coordina por WhatsApp al confirmar el pedido.</p>
+  </section>
+  <section class="info__block" id={`${prefix}-tallas`} data-info-block="tallas">
+    <H>Guía de tallas</H>
+    <div class="tablewrap" tabindex="0" role="group" aria-label="Tabla de tallas en centímetros">
+      <table class="sizes-table">
+        <caption class="sr">Medidas del cuerpo en centímetros</caption>
+        <thead><tr><th scope="col">Talla</th><th scope="col">Busto</th><th scope="col">Cintura</th><th scope="col">Cadera</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">XS</th><td>80–84</td><td>60–64</td><td>86–90</td></tr>
+          <tr><th scope="row">S</th><td>85–89</td><td>65–69</td><td>91–95</td></tr>
+          <tr><th scope="row">M</th><td>90–94</td><td>70–74</td><td>96–100</td></tr>
+          <tr><th scope="row">L</th><td>95–100</td><td>75–80</td><td>101–106</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Medidas del cuerpo en centímetros. Si estás entre dos tallas, pide la más grande.</p>
+  </section>
+  <section class="info__block" id={`${prefix}-cuidado`} data-info-block="cuidado">
+    <H>Cuidado de las prendas</H>
+    <p>Lava en frío y del revés, con colores parecidos. Sin lejía ni secadora: seca a la sombra y plancha a temperatura media.</p>
+    <p>Los abrigos y el bolso se limpian con paño húmedo o en lavandería.</p>
+  </section>
+</div>

@@ -1,38 +1,101 @@
 ---
-import { Image, getImage } from 'astro:assets';
-import { img } from '../lib/images.js';
-import { media } from '../lib/products.js';
+// Hero-escenario: una prenda a la vez sobre su color. Se cambia con flechas, teclado,
+// arrastre o tocando la tira de colores; fondo, nombre, precio y tallas cambian con ella.
+import Cut from './Cut.astro';
+import Icon from './Icon.astro';
+import { getBySlug } from '../lib/products.js';
+import { money } from '../lib/format.js';
+import { inkFor, stageVars } from './_stage.js';
 
-const HERO_WIDTHS = [900, 1400, 1900];
-// Mismos parámetros que el <Image> de abajo => mismas URLs => el preload calienta la imagen correcta.
-const heroOpt = await getImage({ src: img(media.hero), widths: HERO_WIDTHS, sizes: '100vw' });
+const SLUGS = [
+  'vestido-cantuta', 'casaca-inti', 'pantalon-litoral', 'conjunto-solar',
+  'vestido-garua', 'bomber-sillar', 'vestido-jacaranda', 'bolso-puna',
+];
+const slides = SLUGS.map(getBySlug).filter(Boolean);
+const first = slides[0];
+// "Vestido Cantuta" -> tipo "Vestido" + palabra grande "Cantuta".
+const split = (name) => {
+  const [kind, ...rest] = name.split(' ');
+  return { kind, word: rest.join(' ') };
+};
 ---
-<link rel="preload" as="image" imagesrcset={heroOpt.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />
+<style is:inline set:html={`:root{--hero-stage:${first.stage};--hero-ink:${inkFor(first.stage)}}`}></style>
 
-<section class="hero" id="hero">
-  <div class="hero__media" id="heroMedia">
-    <Image
-      class="hero__img"
-      src={img(media.hero)}
-      alt="Editorial VERÚ otoño"
-      widths={HERO_WIDTHS}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
+<section class="hero" id="hero" aria-roledescription="carrusel" aria-label="Prendas destacadas" data-dir="1">
+  <h1 class="hero__tag wrap">Ropa con color, hecha en Lima.</h1>
+
+  <div class="hero__stage" id="heroStage">
+    {slides.map((p, i) => {
+      const { kind, word } = split(p.name);
+      return (
+        <article
+          class={`hslide${i === 0 ? ' is-on' : ''}`}
+          id={`hs-${p.slug}`}
+          role="tabpanel"
+          aria-labelledby={`ht-${p.slug}`}
+          data-id={p.id}
+          data-stage={p.stage}
+          data-ink={inkFor(p.stage)}
+          style={stageVars(p.stage)}
+          inert={i !== 0}
+        >
+          <div class="hslide__text wrap">
+            <h2 class="hslide__name">
+              <span class="hslide__kind">{kind}</span>
+              <span class="hslide__word" style={`--n:${Math.max(word.length, 4)}`}><span>{word}</span></span>
+            </h2>
+            <div class="hslide__buy">
+              <p class="hslide__price">
+                <span>{money(p.price)}</span>
+                {p.old ? <s><span class="sr">Antes </span>{money(p.old)}</s> : null}
+              </p>
+              <p class="hslide__desc">{p.desc}</p>
+              <div class="addrow addrow--lg" role="group" aria-label={`Agregar ${p.name} al carrito`}>
+                <span class="addrow__plus" aria-hidden="true">+</span>
+                {p.sizes.map((s) => (
+                  <button type="button" class="addrow__size" data-add={p.id} data-size={s} aria-label={`Agregar talla ${s}`}>
+                    {s === 'Única' ? 'Agregar al carrito' : s}
+                  </button>
+                ))}
+              </div>
+              <a class="arrow-link" href={`/producto/${p.slug}`}>Ver la prenda <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="hslide__fig">
+            <Cut
+              file={p.cut}
+              alt={i === 0 ? p.name : ''}
+              eager={i === 0}
+              widths={[360, 520, 720, 900]}
+              sizes="(max-width:900px) 92vw, 48vw"
+              draggable="false"
+              data-fly
+            />
+          </div>
+        </article>
+      );
+    })}
   </div>
-  <div class="hero__scrim"></div>
-  <div class="hero__inner">
-    <p class="hero__eyebrow eyebrow fade-up">Colección Otoño · 2026</p>
-    <h1>
-      <span class="reveal-word"><span>El&nbsp;otoño</span></span>
-      <span class="reveal-word"><span>se&nbsp;teje</span></span>
-      <span class="reveal-word"><span class="it">acá.</span></span>
-    </h1>
-    <div class="hero__row fade-up">
-      <a href="/#prendas" class="btn btn--mauve">Ver la colección <span class="arr">→</span></a>
-      <p class="hero__note">Algodón pima peruano, en piezas de edición limitada diseñadas y confeccionadas en Lima.</p>
+
+  <div class="hero__nav wrap">
+    <button class="roundbtn" id="heroPrev" type="button" aria-label="Prenda anterior"><Icon name="left" /></button>
+    <div class="hero__picker" id="heroPicker" role="tablist" aria-label="Elegir prenda">
+      {slides.map((p, i) => (
+        <button
+          class="hpick"
+          id={`ht-${p.slug}`}
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`hs-${p.slug}`}
+          aria-label={p.name}
+          tabindex={i === 0 ? 0 : -1}
+          style={`--stage:${p.stage}`}
+        >
+          <Cut file={p.cut} widths={[96]} sizes="48px" />
+        </button>
+      ))}
     </div>
+    <button class="roundbtn" id="heroNext" type="button" aria-label="Prenda siguiente"><Icon name="right" /></button>
   </div>
-  <div class="scrolldown"><span>Scroll</span><i></i></div>
 </section>

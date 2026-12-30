@@ -1,313 +1,198 @@
-// Catálogo con filtros inteligentes combinables (categoría, color, talla, ocasión,
-// precio) + orden + cargar más. Chips activos, limpiar, y panel drawer en móvil.
-import { PRODUCTS, money, $ } from './data.js';
-import { state } from './store.js';
-import { addToCart } from './cart.js';
-import { toggleFav } from './favs.js';
-import { openQuick } from './quickview.js';
-import { observe, tiltOn, openDrawer, closeAll } from './ui.js';
-import { COLOR_NAMES } from '../config.js';
+// Catálogo: la grilla ya viene en el HTML. Aquí solo se oculta, muestra y reordena,
+// y el estado de los filtros vive en la URL (?cat=Vestidos&talla=S,M&orden=menor) para poder compartirlo.
+import { $ } from './data.js';
+import { matchProducts } from './search.js';
+import { closeDialog, reduced } from './ui.js';
 
-// Estado de filtros: conjuntos por faceta (OR dentro de cada faceta, AND entre facetas).
-const F = { cat: new Set(), color: new Set(), size: new Set(), occasion: new Set() };
-let PMIN = 0, PMAX = 0, priceLo = 0, priceHi = 0;
-let shown = 8, sortBy = 'rel';
+const LIST_KEYS = ['talla', 'color', 'ocasion'];
+const S = { cat: '', talla: [], color: [], ocasion: [], max: 0, oferta: false, orden: '', q: '' };
+let grid, cards, form, priceInput, first = true;
 
-const colorLabel = (hex) => COLOR_NAMES[hex] || hex;
-
-function priceActive() {
-  return priceLo > PMIN || priceHi < PMAX;
-}
-function activeCount() {
-  return F.cat.size + F.color.size + F.size.size + F.occasion.size + (priceActive() ? 1 : 0);
+/* ---------- URL <-> estado ---------- */
+function readURL(search = location.search) {
+  const q = new URLSearchParams(search);
+  S.cat = q.get('cat') || '';
+  LIST_KEYS.forEach((k) => (S[k] = (q.get(k) || '').split(',').filter(Boolean)));
+  S.max = +q.get('max') || 0;
+  S.oferta = q.get('oferta') === '1';
+  S.orden = q.get('orden') || '';
+  S.q = q.get('q') || '';
 }
 
-function matches(p) {
-  if (F.cat.size && !F.cat.has(p.cat)) return false;
-  if (F.color.size && !p.colors.some((c) => F.color.has(c))) return false;
-  if (F.size.size && !p.sizes.some((s) => F.size.has(s))) return false;
-  if (F.occasion.size && !(p.tags || []).some((t) => F.occasion.has(t))) return false;
-  if (p.price < priceLo || p.price > priceHi) return false;
+function toQuery() {
+  const q = new URLSearchParams();
+  if (S.cat) q.set('cat', S.cat);
+  LIST_KEYS.forEach((k) => S[k].length && q.set(k, S[k].join(',')));
+  if (S.max) q.set('max', S.max);
+  if (S.oferta) q.set('oferta', '1');
+  if (S.orden) q.set('orden', S.orden);
+  if (S.q) q.set('q', S.q);
+  return q.toString();
+}
+
+function writeURL() {
+  const qs = toQuery();
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash === '#prendas' ? '#prendas' : ''));
+}
+
+/* ---------- Filtro ---------- */
+function matches(card, ids) {
+  const d = card.dataset;
+  if (S.cat && d.cat !== S.cat) return false;
+  if (S.talla.length && !S.talla.some((t) => d.sizes.split(',').includes(t))) return false;
+  if (S.color.length && !S.color.includes(d.color)) return false;
+  if (S.ocasion.length && !S.ocasion.some((t) => d.tags.split(',').includes(t))) return false;
+  if (S.max && +d.price > S.max) return false;
+  if (S.oferta && d.badge !== 'sale') return false;
+  if (ids && !ids.has(+d.id)) return false;
   return true;
 }
 
-function sortList(list) {
-  const l = [...list];
-  if (sortBy === 'low') l.sort((a, b) => a.price - b.price);
-  else if (sortBy === 'high') l.sort((a, b) => b.price - a.price);
-  else if (sortBy === 'new') l.sort((a, b) => (b.badge === 'new') - (a.badge === 'new'));
-  return l;
-}
+const SORTS = {
+  '': (a, b) => a.dataset.idx - b.dataset.idx,
+  nuevo: (a, b) => (b.dataset.badge === 'new') - (a.dataset.badge === 'new') || a.dataset.idx - b.dataset.idx,
+  menor: (a, b) => a.dataset.price - b.dataset.price,
+  mayor: (a, b) => b.dataset.price - a.dataset.price,
+};
 
-function cardHTML(p) {
-  const tag =
-    p.badge === 'sale'
-      ? `<span class="tag tag--sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>`
-      : p.badge === 'new'
-      ? `<span class="tag tag--new">Nuevo</span>`
-      : '';
-  return `
-  <article class="card" data-id="${p.id}">
-    <div class="card__frame js-tilt">
-      <div class="card__tags">${tag}</div>
-      <button class="fav${state.favs.includes(p.id) ? ' on' : ''}" data-fav="${p.id}" aria-label="Favorito">
-        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.4C.5 8.2 2 4.5 5.5 4.5 8 4.5 9.6 6 12 8.7 14.4 6 16 4.5 18.5 4.5 22 4.5 23.5 8.2 22 11.6 19.5 16.4 12 21 12 21z"/></svg>
-      </button>
-      <img class="card__img card__img--main" src="${p.imgs[0]}" srcset="${p.srcset[0]}" sizes="${p.sizesAttr}" alt="${p.name}" loading="lazy" decoding="async"
-           onerror="this.onerror=null;this.removeAttribute('srcset');this.src=fb(this,'${p.name}',['#36202F','#17121B'])">
-      <img class="card__img card__img--alt" src="${p.imgs[1]}" srcset="${p.srcset[1]}" sizes="${p.sizesAttr}" alt="" loading="lazy" decoding="async"
-           onerror="this.onerror=null;this.removeAttribute('srcset');this.src=fb(this,'${p.name}',['#492C3F','#8B5A77'])">
-      <div class="card__quick">
-        <button class="quick-btn" data-add="${p.id}">Agregar</button>
-        <button class="quick-btn quick-btn--ghost" data-quick="${p.id}" aria-label="Vista rápida">
-          <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="card__body">
-      <div class="card__row">
-        <span class="card__name">${p.name}</span>
-        <span class="card__price">${p.old ? `<s>${money(p.old)}</s>` : ''}${money(p.price)}</span>
-      </div>
-      <div class="card__cat">${p.cat}</div>
-      <div class="swatches">${p.colors
-        .map((c, i) => `<span class="sw${i === 0 ? ' active' : ''}" style="background:${c}" title="color"></span>`)
-        .join('')}</div>
-    </div>
-  </article>`;
-}
-
-function renderGrid() {
-  const grid = $('#grid');
-  if (!grid) return;
-  const list = sortList(PRODUCTS.filter(matches));
-  const count = $('#resultCount');
-  if (count) count.textContent = `${list.length} ${list.length === 1 ? 'prenda' : 'prendas'}`;
-
-  if (!list.length) {
-    grid.innerHTML = `<div class="grid-empty">
-      <p>No hay prendas con esos filtros.</p>
-      <button class="btn btn--ghost" id="emptyClear">Limpiar filtros</button>
-    </div>`;
-    $('#loadMore').style.display = 'none';
-    const ec = $('#emptyClear');
-    if (ec) ec.onclick = clearAll;
-    return;
-  }
-
-  const vis = list.slice(0, shown);
-  grid.innerHTML = vis.map(cardHTML).join('');
-  $('#loadMore').style.display = shown >= list.length ? 'none' : 'inline-flex';
-  bindCards();
-  document.querySelectorAll('#grid .card').forEach((c) => {
-    c.classList.add('r-up');
-    observe(c);
+function paint() {
+  const ids = S.q ? new Set(matchProducts(S.q).map((p) => p.id)) : null;
+  let n = 0;
+  cards.sort(SORTS[S.orden] || SORTS['']).forEach((c) => {
+    const ok = matches(c, ids);
+    c.hidden = !ok;
+    n += ok;
+    grid.append(c); // reordena sin recrear nodos
   });
-}
 
-function bindCards() {
-  document.querySelectorAll('[data-add]').forEach(
-    (b) => (b.onclick = (e) => { e.stopPropagation(); addToCart(+b.dataset.add); })
-  );
-  document.querySelectorAll('[data-fav]').forEach(
-    (b) => (b.onclick = (e) => { e.stopPropagation(); toggleFav(+b.dataset.fav); })
-  );
-  document.querySelectorAll('[data-quick]').forEach(
-    (b) => (b.onclick = (e) => { e.stopPropagation(); openQuick(+b.dataset.quick); })
-  );
-  document.querySelectorAll('.swatches').forEach((s) =>
-    s.querySelectorAll('.sw').forEach(
-      (sw) => (sw.onclick = (e) => {
-        e.stopPropagation();
-        s.querySelectorAll('.sw').forEach((x) => x.classList.remove('active'));
-        sw.classList.add('active');
-      })
-    )
-  );
-  document.querySelectorAll('.card').forEach((c) =>
-    c.addEventListener('click', () => openQuick(+c.dataset.id))
-  );
-  initTilt();
-}
+  // Conteo (aria-live) y estado vacío.
+  const what = `${n} ${n === 1 ? 'prenda' : 'prendas'}`;
+  $('#resultCount').textContent = S.cat ? `${what} en ${S.cat}` : what;
+  $('#gridEmpty').hidden = n > 0;
+  const apply = $('#filterApply');
+  if (apply) apply.textContent = n ? `Ver ${what}` : 'Sin resultados';
 
-function initTilt() {
-  if (!tiltOn) return;
-  document.querySelectorAll('.js-tilt').forEach((el) => {
-    if (el._tilt) return;
-    el._tilt = true;
-    let raf = null;
-    el.addEventListener('mousemove', (e) => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5,
-        py = (e.clientY - r.top) / r.height - 0.5;
-      if (raf) cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        el.style.transform = `perspective(900px) rotateY(${px * 6}deg) rotateX(${-py * 6}deg)`;
-      });
-    });
-    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+  // Categoría activa.
+  document.querySelectorAll('#cats .cat').forEach((a) => {
+    if (a.dataset.cat === S.cat) {
+      a.setAttribute('aria-current', 'true');
+      // La categoría activa queda a la vista en la fila deslizable (sin mover la página).
+      const row = a.parentElement;
+      row.scrollTo({ left: a.offsetLeft - row.offsetLeft - (row.clientWidth - a.offsetWidth) / 2 });
+    } else a.removeAttribute('aria-current');
   });
-}
 
-/* ---------- Facetas ---------- */
-function syncFacetUI() {
-  document.querySelectorAll('#filterPanel [data-facet]').forEach((b) => {
-    const set = F[b.dataset.facet];
-    const on = set && set.has(b.dataset.val);
-    b.classList.toggle(b.classList.contains('swf') ? 'on' : 'active', !!on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  // Controles del panel y chips de filtros activos.
+  form.querySelectorAll('input[type=checkbox]').forEach((i) => {
+    i.checked = i.name === 'oferta' ? S.oferta : S[i.name].includes(i.value);
   });
+  priceInput.value = S.max || priceInput.dataset.default;
+  $('#priceOut').textContent = 'S/' + priceInput.value;
+  $('#sort').value = S.orden;
+
+  const chips = [];
+  if (S.q) chips.push(['q', '', `“${S.q}”`]);
+  S.talla.forEach((v) => chips.push(['talla', v, v === 'Única' ? 'Talla única' : 'Talla ' + v]));
+  S.color.forEach((v) => chips.push(['color', v, v]));
+  S.ocasion.forEach((v) => chips.push(['ocasion', v, v]));
+  if (S.max) chips.push(['max', '', 'Hasta S/' + S.max]);
+  if (S.oferta) chips.push(['oferta', '', 'Ofertas']);
+  const box = $('#activeChips');
+  box.textContent = '';
+  chips.forEach(([k, v, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chipx';
+    b.dataset.rm = k;
+    b.dataset.val = v;
+    b.setAttribute('aria-label', `Quitar filtro ${label}`);
+    b.innerHTML = `<span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+    b.firstChild.textContent = label;
+    box.append(b);
+  });
+  const fc = $('#filterCount');
+  const nf = chips.filter(([k]) => k !== 'q').length;
+  fc.hidden = nf === 0;
+  fc.textContent = nf;
 }
 
-function toggleFacet(type, val) {
-  const set = F[type];
-  set.has(val) ? set.delete(val) : set.add(val);
-  shown = 8;
-  refresh();
+function apply({ url = true } = {}) {
+  if (url) writeURL();
+  // Transición suave del reacomodo, donde el navegador la soporte.
+  if (!first && document.startViewTransition && !reduced()) document.startViewTransition(paint);
+  else paint();
+  first = false;
 }
 
 function clearAll() {
-  F.cat.clear(); F.color.clear(); F.size.clear(); F.occasion.clear();
-  priceLo = PMIN; priceHi = PMAX;
-  const mn = $('#prMin'), mx = $('#prMax');
-  if (mn) mn.value = PMIN;
-  if (mx) mx.value = PMAX;
-  shown = 8;
-  updateRange();
-  refresh();
+  Object.assign(S, { cat: '', talla: [], color: [], ocasion: [], max: 0, oferta: false, q: '' });
+  apply();
 }
 
-/* ---------- Chips activos + conteo ---------- */
-function chipHTML(facet, val, label, extra = '') {
-  return `<button class="achip" data-rmfacet="${facet}" data-rmval="${val}">${extra}${label}<span class="achip__x" aria-hidden="true">✕</span></button>`;
-}
-function renderActive() {
-  const row = $('#activeRow'), wrap = $('#activeChips');
-  if (!wrap) return;
-  const chips = [];
-  F.cat.forEach((v) => chips.push(chipHTML('cat', v, v)));
-  F.color.forEach((v) =>
-    chips.push(chipHTML('color', v, colorLabel(v), `<span class="achip__sw" style="background:${v}"></span>`))
-  );
-  F.size.forEach((v) => chips.push(chipHTML('size', v, 'Talla ' + v)));
-  F.occasion.forEach((v) => chips.push(chipHTML('occasion', v, v)));
-  if (priceActive()) chips.push(chipHTML('price', 'price', `S/${priceLo} – S/${priceHi}`));
-
-  wrap.innerHTML = chips.join('');
-  wrap.querySelectorAll('[data-rmfacet]').forEach(
-    (b) => (b.onclick = () => {
-      const f = b.dataset.rmfacet;
-      if (f === 'price') {
-        priceLo = PMIN; priceHi = PMAX;
-        const mn = $('#prMin'), mx = $('#prMax');
-        if (mn) mn.value = PMIN;
-        if (mx) mx.value = PMAX;
-        updateRange();
-      } else {
-        F[f].delete(b.dataset.rmval);
-      }
-      shown = 8;
-      refresh();
-    })
-  );
-
-  const n = activeCount();
-  if (row) row.hidden = n === 0;
-  const badge = $('#filterCount');
-  if (badge) {
-    badge.hidden = n === 0;
-    badge.textContent = n;
-  }
-  const btn = $('#filterBtn');
-  if (btn) btn.classList.toggle('has-active', n > 0);
-}
-
-/* ---------- Rango de precio ---------- */
-function updateRange() {
-  const span = PMAX - PMIN || 1;
-  const fill = $('#prFill');
-  if (fill) {
-    fill.style.left = ((priceLo - PMIN) / span) * 100 + '%';
-    fill.style.width = ((priceHi - priceLo) / span) * 100 + '%';
-  }
-  const lo = $('#prMinL'), hi = $('#prMaxL');
-  if (lo) lo.textContent = 'S/' + priceLo;
-  if (hi) hi.textContent = 'S/' + priceHi;
-}
-
-function initPrice() {
-  const range = $('#priceRange');
-  if (!range) return;
-  PMIN = +range.dataset.min;
-  PMAX = +range.dataset.max;
-  priceLo = PMIN;
-  priceHi = PMAX;
-  const mn = $('#prMin'), mx = $('#prMax');
-  mn.oninput = () => {
-    let v = +mn.value;
-    if (v > priceHi) { v = priceHi; mn.value = v; }
-    priceLo = v;
-    shown = 8;
-    updateRange();
-    refresh(false);
-  };
-  mx.oninput = () => {
-    let v = +mx.value;
-    if (v < priceLo) { v = priceLo; mx.value = v; }
-    priceHi = v;
-    shown = 8;
-    updateRange();
-    refresh(false);
-  };
-  updateRange();
-}
-
-/* ---------- Orquestación ---------- */
-function refresh(syncUI = true) {
-  if (syncUI) syncFacetUI();
-  renderGrid();
-  renderActive();
-}
+const toGrid = () => $('#prendas').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
 
 export function initCatalog() {
-  if (!$('#grid')) return;
+  grid = $('#grid');
+  form = $('#filterForm');
+  if (!grid || !form || !$('#cats')) return;
+  cards = [...grid.children];
+  priceInput = $('#priceMax');
 
-  initPrice();
+  readURL();
+  apply({ url: false });
 
-  // Botones de faceta (chips + swatches).
-  document.querySelectorAll('#filterPanel [data-facet]').forEach((b) =>
-    b.addEventListener('click', () => toggleFacet(b.dataset.facet, b.dataset.val))
-  );
+  // Panel de filtros: casillas reales.
+  form.addEventListener('change', (e) => {
+    const i = e.target;
+    if (i.name === 'oferta') S.oferta = i.checked;
+    else if (LIST_KEYS.includes(i.name)) S[i.name] = [...form.querySelectorAll(`input[name=${i.name}]:checked`)].map((x) => x.value);
+    else return;
+    apply();
+  });
+  priceInput.addEventListener('input', () => ($('#priceOut').textContent = 'S/' + priceInput.value));
+  priceInput.addEventListener('change', () => {
+    S.max = +priceInput.value >= +priceInput.dataset.default ? 0 : +priceInput.value;
+    apply();
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
 
-  // Mosaico de categorías de la home -> filtra por esa categoría.
-  document.querySelectorAll('#cats .cat').forEach((el) =>
-    el.addEventListener('click', () => {
-      F.cat.clear();
-      F.cat.add(el.dataset.cat);
-      shown = 8;
-      refresh();
-    })
-  );
+  $('#sort').addEventListener('change', (e) => {
+    S.orden = e.target.value;
+    apply();
+  });
 
-  // Limpiar.
-  const clearBtn = $('#clearFilters');
-  if (clearBtn) clearBtn.onclick = clearAll;
-  document.querySelectorAll('[data-filter-clear]').forEach((b) => (b.onclick = clearAll));
+  document.addEventListener('click', (e) => {
+    // Quitar un filtro o todos.
+    if (e.target.closest('[data-filter-clear]')) return clearAll();
+    const rm = e.target.closest('#activeChips [data-rm]');
+    if (rm) {
+      const k = rm.dataset.rm;
+      if (LIST_KEYS.includes(k)) S[k] = S[k].filter((v) => v !== rm.dataset.val);
+      else if (k === 'max') S.max = 0;
+      else if (k === 'oferta') S.oferta = false;
+      else if (k === 'q') S.q = '';
+      apply();
+      $('#filterBtn').focus();
+      return;
+    }
+    // Enlaces a la propia home con filtros (categorías, menú, pie, buscador): se aplican sin recargar.
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.pathname !== location.pathname || u.hash !== '#prendas') return;
+    e.preventDefault();
+    const orden = S.orden;
+    readURL(u.search);
+    if (!u.searchParams.has('orden')) S.orden = orden;
+    const d = a.closest('dialog');
+    if (d) closeDialog(d);
+    history.replaceState(null, '', '#prendas');
+    apply();
+    if (!a.closest('#cats')) toGrid();
+  });
 
-  // Drawer de filtros (móvil).
-  const fbtn = $('#filterBtn');
-  if (fbtn)
-    fbtn.onclick = () => {
-      openDrawer('#filterPanel');
-      fbtn.setAttribute('aria-expanded', 'true');
-    };
-  document.querySelectorAll('[data-filter-close]').forEach(
-    (b) => (b.onclick = () => { closeAll(); if (fbtn) fbtn.setAttribute('aria-expanded', 'false'); })
-  );
-
-  // Orden y cargar más.
-  $('#sort').onchange = (e) => { sortBy = e.target.value; renderGrid(); };
-  $('#loadMore').onclick = () => { shown += 8; renderGrid(); };
-
-  refresh();
+  window.addEventListener('popstate', () => {
+    readURL();
+    apply({ url: false });
+  });
 }

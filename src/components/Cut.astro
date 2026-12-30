@@ -1,0 +1,33 @@
+---
+// Recorte sin fondo con srcset responsivo y clases de anclaje (se pega al borde donde la foto se cortaba).
+import { Image } from 'astro:assets';
+import { cut } from '../lib/images.js';
+import { cutClass } from './_stage.js';
+
+interface Props {
+  file: string;
+  alt?: string;
+  widths?: number[];
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+  [key: string]: any;
+}
+const { file, alt = '', widths = [200, 320, 480, 640], sizes, eager = false, class: extra = '', ...rest } = Astro.props;
+const meta = cut(file);
+// Nunca pedir anchos mayores que el original.
+let ws = widths.filter((w) => w < meta.width);
+if (ws.length < widths.length) ws.push(meta.width);
+const cls = `${await cutClass(file)} ${extra}`.trim();
+---
+<Image
+  src={meta}
+  alt={alt}
+  widths={ws}
+  sizes={sizes}
+  class={cls}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+  {...rest}
+/>

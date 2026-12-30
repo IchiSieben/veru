@@ -1,129 +1,156 @@
-// Chrome de UI: drawers/overlay, header en scroll, reveal on-scroll, contadores, parallax.
+// Piezas comunes de interfaz: diálogos nativos, aviso (toast), cabecera, ayuda y fotos de tarjeta.
 import { $ } from './data.js';
-import { closeQuick } from './quickview.js';
 
-// Detección de puntero fino para tilt/parallax (se respeta reduced-motion).
-const mm = (q) => (window.matchMedia ? window.matchMedia(q) : { matches: false });
-export const tiltOn =
-  mm('(hover:hover) and (pointer:fine)').matches &&
-  !mm('(prefers-reduced-motion:reduce)').matches;
+const rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+export const reduced = () => rm.matches;
 
-/* ---------- Drawers / overlay ---------- */
-export function openDrawer(sel) {
-  $(sel).classList.add('open');
-  $('#overlay').classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-export function closeAll() {
-  document.querySelectorAll('.drawer').forEach((d) => d.classList.remove('open'));
-  $('#overlay').classList.remove('show');
-  if (!$('#modal') || !$('#modal').classList.contains('open')) document.body.style.overflow = '';
+/* ---------- Diálogos (<dialog>): el navegador atrapa el foco, cierra con Escape y devuelve el foco ---------- */
+export function openDialog(target) {
+  const d = typeof target === 'string' ? $(target) : target;
+  if (!d || d.open) return d;
+  document.querySelectorAll('dialog[open]').forEach((o) => o.close());
+  hideToast(); // un aviso anterior quedaría debajo del fondo oscuro
+  d.classList.remove('closing');
+  d.showModal();
+  return d;
 }
 
-/* ---------- Reveal on scroll + contadores ---------- */
-export const io =
-  'IntersectionObserver' in window
-    ? new IntersectionObserver(
-        (es) => {
-          es.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add('in');
-              if (e.target.classList.contains('manifesto')) runCounters();
-              io.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.16 }
-      )
-    : {
-        observe(el) {
-          el.classList.add('in');
-          if (el.classList.contains('manifesto')) runCounters();
-        },
-        unobserve() {},
-      };
-
-export const observe = (el) => io.observe(el);
-
-let counted = false;
-function runCounters() {
-  if (counted) return;
-  counted = true;
-  document.querySelectorAll('.stat b[data-count]').forEach((el) => {
-    const target = +el.dataset.count,
-      suf = el.dataset.suf || '',
-      txt = el.dataset.text;
-    if (txt) {
-      el.textContent = txt;
-      return;
-    }
-    let n = 0;
-    const step = Math.max(1, Math.round(target / 40));
-    const t = setInterval(() => {
-      n += step;
-      if (n >= target) {
-        n = target;
-        clearInterval(t);
-      }
-      el.textContent = n + suf;
-    }, 24);
-  });
+export function closeDialog(d) {
+  if (!d || !d.open || d.classList.contains('closing')) return;
+  if (reduced()) return d.close();
+  d.classList.add('closing'); // animación de salida y recién ahí se cierra
+  setTimeout(() => {
+    d.classList.remove('closing');
+    d.close();
+  }, 170);
 }
 
-/* ---------- Header scroll + back-to-top + parallax ---------- */
-function onScroll() {
-  const header = $('#header'),
-    heroEl = $('#hero');
-  if (!header) return;
-  const y = scrollY;
-  header.classList.toggle('scrolled', y > 40);
-  const totop = $('#totop');
-  if (totop) totop.classList.toggle('show', y > 700);
+/* ---------- Aviso breve (aria-live). Va en la capa superior para verse sobre los diálogos ---------- */
+let toastTimer;
+export function toast(text, action) {
+  const t = $('#toast');
+  if (!t) return;
+  clearTimeout(toastTimer);
+  t.textContent = '';
+  const span = document.createElement('span');
+  span.textContent = text;
+  t.append(span);
+  if (action) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = action.label;
+    b.addEventListener('click', () => {
+      hideToast();
+      action.run();
+    });
+    t.append(b);
+  }
+  if (t.showPopover) {
+    if (t.matches(':popover-open')) t.hidePopover();
+    t.showPopover();
+  }
+  requestAnimationFrame(() => t.classList.add('show'));
+  toastTimer = setTimeout(hideToast, 4500);
+}
+function hideToast() {
+  const t = $('#toast');
+  if (!t) return;
+  clearTimeout(toastTimer);
+  t.classList.remove('show');
+  toastTimer = setTimeout(() => {
+    if (t.hidePopover && t.matches(':popover-open')) t.hidePopover();
+  }, 300);
+}
 
-  if (heroEl) {
-    const heroBottom = heroEl.offsetTop + heroEl.offsetHeight - 90;
-    header.classList.toggle('on-dark', y < heroBottom);
-    if (tiltOn) {
-      const hm = $('#heroMedia');
-      if (hm) hm.style.transform = `translateY(${y * 0.18}px)`;
-      const mp = $('#manifestoPar');
-      if (mp) {
-        const r = mp.parentElement.getBoundingClientRect();
-        const off = (window.innerHeight - r.top) * 0.06;
-        mp.style.transform = `translateY(${Math.max(-40, Math.min(40, off - 20))}px)`;
-      }
-    }
-  } else {
-    // Páginas sin hero: header siempre sólido.
-    header.classList.remove('on-dark');
+/* ---------- Ayuda: abre el diálogo en el bloque pedido ---------- */
+function openInfo(key) {
+  const d = openDialog('#infoDialog');
+  if (!d) return;
+  d.querySelectorAll('.is-target').forEach((b) => b.classList.remove('is-target'));
+  const block = d.querySelector(`[data-info-block="${key}"]`);
+  if (block) {
+    block.classList.add('is-target');
+    block.scrollIntoView({ block: 'start' });
+  }
+}
+
+/* ---------- Foto real de la tarjeta: se carga cuando se pide ---------- */
+function loadPhoto(card) {
+  const ph = card.querySelector('.card__photo');
+  if (ph && !ph.src && ph.dataset.src) {
+    ph.srcset = ph.dataset.srcset;
+    ph.src = ph.dataset.src;
   }
 }
 
 export function initUI() {
-  const heroEl = $('#hero');
+  // Toast en la capa superior cuando el navegador lo permite.
+  const t = $('#toast');
+  if (t && 'popover' in HTMLElement.prototype) t.setAttribute('popover', 'manual');
 
-  // Botones que abren drawers.
-  $('#cartBtn') && ($('#cartBtn').onclick = () => openDrawer('#cartDrawer'));
-  $('#favBtn') && ($('#favBtn').onclick = () => openDrawer('#favDrawer'));
-  $('#burger') && ($('#burger').onclick = () => openDrawer('#menuDrawer'));
-  $('#overlay') && ($('#overlay').onclick = closeAll);
-  document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = closeAll));
-  document.querySelectorAll('.mlink').forEach((a) => a.addEventListener('click', closeAll));
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeAll();
-      closeQuick();
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-open],[data-close],[data-info],[data-peek]');
+
+    // Clic en el fondo oscuro = cerrar.
+    if (e.target instanceof HTMLDialogElement) {
+      const r = e.target.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) closeDialog(e.target);
+      return;
+    }
+    if (!el) return;
+
+    if (el.dataset.info !== undefined) {
+      e.preventDefault();
+      openInfo(el.dataset.info);
+    } else if (el.dataset.open) {
+      openDialog(el.dataset.open);
+    } else if (el.dataset.close !== undefined) {
+      closeDialog(el.closest('dialog'));
+    } else if (el.dataset.peek !== undefined) {
+      const card = el.closest('.card');
+      loadPhoto(card);
+      const on = card.classList.toggle('is-photo');
+      el.setAttribute('aria-pressed', on);
     }
   });
 
-  // Reveal: observar secciones + activar hero.
-  document.querySelectorAll('.r-up,.r-stag,.manifesto').forEach((el) => io.observe(el));
-  if (heroEl) setTimeout(() => heroEl.classList.add('in'), 120);
+  // Escape: mismo cierre animado.
+  document.querySelectorAll('dialog').forEach((d) =>
+    d.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeDialog(d);
+    })
+  );
 
-  // Scroll.
-  window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
-  const totop = $('#totop');
-  if (totop) totop.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  // Con mouse, la foto aparece al pasar por la tarjeta.
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const card = e.target.closest?.('.card');
+    if (card) loadPhoto(card);
+  });
 
-  onScroll();
+  // De la tarjeta a la ficha: el recorte "viaja" (transición entre páginas, si el navegador la soporta).
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="/producto/"]');
+    if (!a) return;
+    const box = a.closest('.card, .hslide');
+    const cutImg = box?.querySelector('[data-fly]');
+    if (!cutImg) return;
+    document.querySelectorAll('[style*="view-transition-name"]').forEach((x) => (x.style.viewTransitionName = ''));
+    cutImg.style.viewTransitionName = 'prenda';
+  });
+
+  // Cabecera: toma el color del hero mientras está encima; después, papel.
+  const header = $('#header');
+  const hero = $('#hero');
+  if (header) {
+    if (hero && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => header.classList.toggle('is-stuck', !en.isIntersecting), {
+        rootMargin: `-${header.offsetHeight}px 0px 0px 0px`,
+      }).observe(hero);
+    } else {
+      header.classList.add('is-stuck');
+    }
+  }
 }

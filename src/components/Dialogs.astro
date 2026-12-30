@@ -1,0 +1,115 @@
+---
+// Capas de la tienda: menú, favoritos, carrito, buscador, vista rápida y ayuda.
+// Son <dialog> nativos: foco atrapado, Escape y retorno de foco vienen del navegador;
+// cerrados no existen para el teclado ni para el lector de pantalla.
+import Icon from './Icon.astro';
+import Info from './Info.astro';
+import { categories } from '../lib/products.js';
+import { SITE } from '../config.js';
+---
+<!-- menú móvil -->
+<dialog class="drawer drawer--left" id="menuDrawer" aria-labelledby="menuTitle">
+  <div class="drawer__inner">
+    <div class="drawer__head">
+      <h2 id="menuTitle">Menú</h2>
+      <button class="iconbtn" type="button" data-close aria-label="Cerrar menú"><Icon name="close" /></button>
+    </div>
+    <nav class="drawer__body mnav" aria-label="Menú">
+      <a href="/#prendas" data-close>Todas las prendas</a>
+      {categories.map((c) => (
+        <a class="mnav__sub" href={`/?cat=${encodeURIComponent(c.name)}#prendas`} data-close>{c.name}</a>
+      ))}
+      <a href="/?oferta=1#prendas" data-close>Ofertas</a>
+      <a href="/arma-tu-look">Arma tu look</a>
+      <a href="/#ayuda" data-info="envios">Envíos y cambios</a>
+      <a href="/#ayuda" data-info="tallas">Guía de tallas</a>
+    </nav>
+  </div>
+</dialog>
+
+<!-- favoritos -->
+<dialog class="drawer" id="favDrawer" aria-labelledby="favTitle">
+  <div class="drawer__inner">
+    <div class="drawer__head">
+      <h2 id="favTitle">Favoritos</h2>
+      <button class="iconbtn" type="button" data-close aria-label="Cerrar favoritos"><Icon name="close" /></button>
+    </div>
+    <div class="drawer__body" id="favBody"></div>
+  </div>
+</dialog>
+
+<!-- carrito -->
+<dialog class="drawer" id="cartDrawer" aria-labelledby="cartTitle">
+  <div class="drawer__inner">
+    <div class="drawer__head">
+      <h2 id="cartTitle">Tu carrito</h2>
+      <button class="iconbtn" type="button" data-close aria-label="Cerrar carrito"><Icon name="close" /></button>
+    </div>
+    <div class="shipbar" id="shipBar" data-free={SITE.freeShippingFrom} hidden>
+      <p id="shipMsg" role="status" aria-live="polite"></p>
+      <div class="shipbar__track" aria-hidden="true"><div class="shipbar__fill" id="shipFill"></div></div>
+    </div>
+    <div class="drawer__body" id="cartBody"></div>
+    <div class="drawer__foot" id="cartFoot" style="display:none">
+      <div class="subtotal"><span>Subtotal</span><b id="subtotal">S/0</b></div>
+      <a href="/checkout" class="btn btn--solid btn--block" id="cartCheckout">Finalizar compra</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- buscador -->
+<dialog class="searchbox" id="searchDialog" aria-label="Buscar prendas">
+  <div class="searchbox__inner wrap">
+    <form class="searchbox__form" id="searchForm" role="search" action="/" method="get">
+      <Icon name="search" />
+      <label class="sr" for="searchInput">Buscar prendas</label>
+      <input id="searchInput" name="q" type="search" placeholder="Busca vestido, rojo, oficina…" autocomplete="off" enterkeyhint="search" />
+      <button class="iconbtn" type="button" data-close aria-label="Cerrar buscador"><Icon name="close" /></button>
+    </form>
+    <p class="searchbox__count" id="searchCount" role="status" aria-live="polite"></p>
+    <ul class="searchbox__results" id="searchResults"></ul>
+    <div class="searchbox__hints" id="searchHints">
+      <span>Prueba con</span>
+      {['vestido', 'rojo', 'oficina', 'abrigo', 'verano'].map((t) => (
+        <button class="pill pill--sm" type="button" data-hint={t}>{t}</button>
+      ))}
+    </div>
+  </div>
+</dialog>
+
+<!-- vista rápida / ampliar foto -->
+<dialog class="quick" id="quick" aria-labelledby="quickName">
+  <div class="quick__inner">
+    <button class="iconbtn quick__close" type="button" data-close aria-label="Cerrar"><Icon name="close" /></button>
+    <div class="quick__media">
+      <button class="quick__zoom" id="quickZoom" type="button" aria-label="Acercar o alejar la foto" aria-pressed="false">
+        <img id="quickImg" alt="" width="1000" height="1333" />
+      </button>
+      <div class="quick__thumbs" id="quickThumbs" role="group" aria-label="Fotos"></div>
+    </div>
+    <div class="quick__info">
+      <p class="quick__cat" id="quickCat"></p>
+      <h2 class="quick__name" id="quickName"></h2>
+      <p class="quick__price" id="quickPrice"></p>
+      <p class="quick__desc" id="quickDesc"></p>
+      <div class="addrow addrow--lg addrow--paper" id="quickAdd" role="group" aria-label="Agregar al carrito por talla"></div>
+      <a class="arrow-link" id="quickLink" href="/">Ver la prenda completa <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</dialog>
+
+<!-- ayuda: envíos, cambios, tallas, cuidado -->
+<dialog class="drawer drawer--wide" id="infoDialog" aria-labelledby="infoTitle">
+  <div class="drawer__inner">
+    <div class="drawer__head">
+      <h2 id="infoTitle">Antes de comprar</h2>
+      <button class="iconbtn" type="button" data-close aria-label="Cerrar ayuda"><Icon name="close" /></button>
+    </div>
+    <div class="drawer__body">
+      <Info prefix="dlg" />
+    </div>
+  </div>
+</dialog>
+
+<!-- aviso breve al agregar al carrito -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
