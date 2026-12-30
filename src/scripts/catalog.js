@@ -161,6 +161,6 @@ export function initCatalog() {
     if (LIST_KEYS.includes(k)) S[k] = S[k].filter((v) => v !== rm.dataset.val);
     else S[k] = k === 'max' ? 0 : k === 'oferta' ? false : '';
     apply();
-    $('#sort').focus({ preventScroll: true });
+    $('#moreBtn').focus({ preventScroll: true });
   });
 }

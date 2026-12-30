@@ -26,7 +26,7 @@
 .hero.is-live .hslide.is-on .hslide__word > span { animation: word-in 0.6s var(--ease-out) both; }
 @keyframes word-in { from { transform: translateY(105%); } }
 /* En móvil el bloque de compra tapa el final de la figura con el color del fondo. */
-.hslide__buy { padding: 8px var(--pad) 0; display: grid; gap: 10px; background: var(--stage); }
+.hslide__buy { padding: 8px var(--pad) 0; display: grid; gap: 10px; background: var(--hero-stage); transition: background-color 0.55s var(--ease); }
 .hslide__price { display: flex; align-items: baseline; gap: 12px; font-family: var(--display); font-weight: 800; font-size: 1.75rem; letter-spacing: -0.03em; line-height: 1; }
 .hslide__price s { font-size: 1.125rem; font-weight: 500; }
 .hslide__desc { display: none; max-width: 34ch; font-size: 1.0625rem; }
