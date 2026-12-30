@@ -85,6 +85,12 @@ export function initSearch() {
 
   // Flechas arriba/abajo recorren los resultados.
   dialog.addEventListener('keydown', (e) => {
+    // El campo de búsqueda usa el primer Escape para vaciarse: aquí cierra directo.
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      dialog.close();
+      return;
+    }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     const links = [...list.querySelectorAll('a')];
     if (!links.length) return;
