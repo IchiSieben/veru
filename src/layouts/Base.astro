@@ -1,9 +1,8 @@
 ---
 import { getImage } from 'astro:assets';
-import { products, media } from '../lib/products.js';
-import { img, cut } from '../lib/images.js';
+import { products } from '../lib/products.js';
+import { img } from '../lib/images.js';
 import { SITE } from '../config.js';
-import { inkFor, cutClass } from '../components/_stage.js';
 import '../styles/global.css';
 
 import Header from '../components/Header.astro';
@@ -20,40 +19,22 @@ interface Props {
 }
 const {
   title = 'verú · Ropa con color, hecha en Lima',
-  description = 'verú es una tienda de ropa de mujer hecha en Lima: vestidos, abrigos, tops y pantalones. Tienda de demostración diseñada por IchiSieben.',
+  description = 'verú es una tienda de ropa de mujer hecha en Lima: vestidos, tops, pantalones, jeans, faldas, zapatos y bolsos. Tienda de demostración diseñada por IchiSieben.',
   image,
   ogType = 'website',
   noindex = false,
 } = Astro.props;
 
-// Tamaños de las fotos en grilla y resultados.
-const GRID_WIDTHS = [200, 300, 400, 500, 700];
-const GRID_SIZES = '(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw';
-
-// Datos para el cliente con imágenes ya optimizadas (fotos, recortes, tinta por escenario).
+// Datos para el cliente con imágenes ya optimizadas (miniatura y ampliación).
 const clientProducts = await Promise.all(
   products.map(async (p) => {
-    const [main, alt, thumb, zoom, zoomAlt, cutImg, lookImg, cutCls, lookCls] = await Promise.all([
-      getImage({ src: img(p.img[0]), widths: GRID_WIDTHS, sizes: GRID_SIZES }),
-      getImage({ src: img(p.img[1]), widths: GRID_WIDTHS, sizes: GRID_SIZES }),
+    const [thumb, ...zoom] = await Promise.all([
       getImage({ src: img(p.img[0]), width: 200 }),
-      getImage({ src: img(p.img[0]), width: 1000 }),
-      getImage({ src: img(p.img[1]), width: 1000 }),
-      getImage({ src: cut(p.cut), width: Math.min(560, cut(p.cut).width) }),
-      getImage({ src: cut(p.lookCut), width: Math.min(480, cut(p.lookCut).width) }),
-      cutClass(p.cut),
-      cutClass(p.lookCut),
+      ...p.img.map((f) => getImage({ src: img(f), width: 1200 })),
     ]);
     return {
-      id: p.id, slug: p.slug, name: p.name, cat: p.cat,
-      price: p.price, old: p.old, badge: p.badge,
-      colors: p.colors, sizes: p.sizes, tags: p.tags || [], zone: p.zone, desc: p.desc,
-      imgs: [main.src, alt.src],
-      srcset: [main.srcSet.attribute, alt.srcSet.attribute],
-      sizesAttr: GRID_SIZES,
-      thumb: thumb.src, zoom: zoom.src, zoomAlt: zoomAlt.src,
-      cut: cutImg.src, lookCut: lookImg.src, stage: p.stage, colorName: p.colorName,
-      ink: inkFor(p.stage), cutCls, lookCls, url: `/producto/${p.slug}/`,
+      id: p.id, name: p.name, cat: p.cat, price: p.price, old: p.old, sizes: p.sizes, tags: p.tags, desc: p.desc,
+      thumb: thumb.src, zoom: zoom.map((z) => z.src), stage: p.stage, colorName: p.colorName, url: `/producto/${p.slug}/`,
     };
   })
 );

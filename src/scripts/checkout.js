@@ -37,7 +37,7 @@ function renderSummary() {
     .map((i) => {
       const p = byId(i.id);
       return `<div class="co-line">
-      <div class="co-line__img"><img src="${p.cut || p.thumb}" style="background:${p.stage}" alt="${p.name}" onerror="this.onerror=null;this.src=fb(this,'${p.name}',['#36202F','#17121B'])"></div>
+      <div class="co-line__img ph"><img src="${p.thumb}" alt="${p.name}" onerror="this.onerror=null;this.src=fb(this,'${p.name}',['#36202F','#17121B'])"></div>
       <div>
         <div class="co-line__name">${p.name}</div>
         <div class="co-line__meta">Talla ${i.size} · ${p.cat}</div>

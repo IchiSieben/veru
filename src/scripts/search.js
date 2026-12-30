@@ -59,8 +59,8 @@ export function initSearch() {
     list.innerHTML = found
       .slice(0, 8)
       .map(
-        (p, k) => `<li><a class="sres" href="${p.url}" style="--stage:${p.stage};animation-delay:${k * 25}ms">
-          <span class="sres__img"><img class="${p.cutCls}" src="${p.cut}" alt=""></span>
+        (p, k) => `<li><a class="sres" href="${p.url}" style="animation-delay:${k * 25}ms">
+          <span class="sres__img ph"><img src="${p.thumb}" alt=""></span>
           <span class="sres__name">${mark(p.name, q)}<span class="sres__meta">${p.cat} · ${p.colorName}</span></span>
           <span class="sres__price">${money(p.price)}</span></a></li>`
       )
@@ -68,13 +68,13 @@ export function initSearch() {
     if (found.length)
       list.insertAdjacentHTML(
         'beforeend',
-        `<li class="searchbox__all"><a class="arrow-link" href="/?q=${encodeURIComponent(q)}#prendas">Ver ${found.length === 1 ? 'la prenda' : 'las ' + found.length} en el catálogo <span aria-hidden="true">→</span></a></li>`
+        `<li class="searchbox__all"><a class="arrow-link" href="/ropa/?q=${encodeURIComponent(q)}">Ver ${found.length === 1 ? 'la prenda' : 'las ' + found.length} en el catálogo <span aria-hidden="true">→</span></a></li>`
       );
   }
 
   input.addEventListener('input', render);
 
-  // Enter: lleva los resultados al catálogo (el enlace "/?q=" lo resuelve catalog.js en la home).
+  // Enter: lleva los resultados al catálogo (el enlace "/ropa/?q=" lo resuelve catalog.js).
   $('#searchForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const q = input.value.trim();

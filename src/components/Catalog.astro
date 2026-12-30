@@ -1,108 +1,93 @@
 ---
-// Catálogo: la grilla sale lista del servidor; catalog.js solo oculta, muestra y reordena.
+// Catálogo de una categoría (o de todo): la grilla sale lista del servidor;
+// catalog.js solo oculta, muestra y reordena. Talla y color están a la vista, sin abrir nada.
 import ProductCard from './ProductCard.astro';
-import Cut from './Cut.astro';
 import Icon from './Icon.astro';
 import { products, categories } from '../lib/products.js';
 
-const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'Única'];
-const sizesAll = [...new Set(products.flatMap((p) => p.sizes))].sort(
-  (a, b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b)
-);
-// Un color por nombre (el hex real de la prenda sirve de muestra).
-const colorsAll = [...new Map(products.map((p) => [p.colorName, p.colors[0]])).entries()];
-const tagsAll = [...new Set(products.flatMap((p) => p.tags || []))];
-const prices = products.map((p) => p.price);
-const priceMin = Math.min(...prices);
-const priceMax = Math.max(...prices);
-const count = (cat) => products.filter((p) => p.cat === cat).length;
-const stageOf = (file) => products.find((p) => p.cut === file)?.stage;
+interface Props { cat?: { name: string; slug: string }; }
+const { cat } = Astro.props;
+const list = cat ? products.filter((p) => p.cat === cat.name) : products;
+
+const ORDER = ['XS', 'S', 'M', 'L', '35', '36', '37', '38', '39', 'Única'];
+const sizesAll = [...new Set(list.flatMap((p) => p.sizes))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+const colorsAll = [...new Map(list.map((p) => [p.colorName, p.colors[0]])).entries()];
+const tagsAll = [...new Set(list.flatMap((p) => p.tags))];
+const prices = list.map((p) => p.price);
+const priceMin = Math.floor(Math.min(...prices) / 10) * 10;
+const priceMax = Math.ceil(Math.max(...prices) / 10) * 10;
+const dot = (name, hex) => (name === 'Estampado' ? 'conic-gradient(#d9574a 0 25%,#f2c744 0 50%,#3e9c8f 0 75%,#3e5c99 0)' : hex);
 ---
 <section class="catalog" id="prendas" aria-labelledby="prendasTitle">
   <div class="wrap catalog__head">
-    <h2 id="prendasTitle">Todo el perchero</h2>
-    <p class="catalog__count" id="resultCount" role="status" aria-live="polite">{products.length} prendas</p>
+    <h1 id="prendasTitle">{cat ? cat.name : 'Toda la ropa'}</h1>
+    <p class="catalog__count" id="resultCount" role="status" aria-live="polite">{list.length} prendas</p>
   </div>
 
   <nav class="cats wrap" id="cats" aria-label="Categorías">
-    <a class="cat" href="/#prendas" data-cat="" aria-current="true">
-      <span class="cat__name">Todo</span><span class="cat__n">{products.length}</span>
-    </a>
+    <a class="cat" href="/ropa/" aria-current={!cat ? 'page' : undefined}>Todo</a>
     {categories.map((c) => (
-      <a class="cat" href={`/?cat=${encodeURIComponent(c.name)}#prendas`} data-cat={c.name}>
-        <span class="cat__dot" style={`--stage:${stageOf(c.cut)}`}><Cut file={c.cut} widths={[80]} sizes="36px" /></span>
-        <span class="cat__name">{c.name}</span><span class="cat__n">{count(c.name)}</span>
-      </a>
+      <a class="cat" href={`/ropa/${c.slug}/`} aria-current={cat?.slug === c.slug ? 'page' : undefined}>{c.name}</a>
     ))}
   </nav>
 
-  <div class="wrap catalog__bar">
-    <button class="pill" id="filterBtn" type="button" data-open="#filterDialog" aria-haspopup="dialog">
-      <Icon name="filter" size={18} /> Filtros <span class="pill__n" id="filterCount" hidden></span>
-    </button>
-    <div class="chips" id="activeChips"></div>
-    <label class="sort">
-      <span>Ordenar</span>
-      <select id="sort">
-        <option value="">Recomendadas</option>
-        <option value="nuevo">Lo nuevo primero</option>
-        <option value="menor">Precio: de menor a mayor</option>
-        <option value="mayor">Precio: de mayor a menor</option>
-      </select>
-    </label>
-  </div>
+  <form class="filters" id="filterForm">
+    <div class="wrap filters__row">
+      {sizesAll.length > 1 && (
+        <fieldset class="facet facet--sizes">
+          <legend class="sr">Talla</legend>
+          {sizesAll.map((s) => (
+            <label class="fsize"><input type="checkbox" name="talla" value={s} /><span>{s === 'Única' ? 'Talla única' : s}</span></label>
+          ))}
+        </fieldset>
+      )}
+      {colorsAll.length > 1 && (
+        <fieldset class="facet facet--colors">
+          <legend class="sr">Color</legend>
+          {colorsAll.map(([name, hex]) => (
+            <label class="fcolor" title={name}><input type="checkbox" name="color" value={name} aria-label={name} /><i style={`background:${dot(name, hex)}`}></i></label>
+          ))}
+        </fieldset>
+      )}
+      <div class="filters__end">
+        <button class="linkbtn" id="moreBtn" type="button" aria-expanded="false" aria-controls="moreFilters">Más filtros</button>
+        <label class="sort">
+          <span class="sr">Ordenar</span>
+          <select id="sort">
+            <option value="">Recomendadas</option>
+            <option value="nuevo">Lo nuevo primero</option>
+            <option value="menor">Menor precio</option>
+            <option value="mayor">Mayor precio</option>
+          </select>
+        </label>
+        <div class="viewsw" id="viewSwitch" role="group" aria-label="Tamaño de las fotos">
+          <button type="button" data-view="grande" aria-pressed="true" aria-label="Fotos grandes"><Icon name="grid2" size={20} /></button>
+          <button type="button" data-view="chica" aria-pressed="false" aria-label="Más prendas a la vista"><Icon name="grid3" size={20} /></button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap filters__more" id="moreFilters" hidden>
+      <fieldset class="facet">
+        <legend>Ocasión</legend>
+        {tagsAll.map((t) => (
+          <label class="fsize"><input type="checkbox" name="ocasion" value={t} /><span>{t}</span></label>
+        ))}
+      </fieldset>
+      <div class="facet facet--price">
+        <label for="priceMax">Precio hasta <output id="priceOut" for="priceMax">S/{priceMax}</output></label>
+        <input type="range" id="priceMax" min={priceMin} max={priceMax} value={priceMax} step="10" data-default={priceMax} />
+      </div>
+      <label class="fsize"><input type="checkbox" name="oferta" value="1" /><span>Solo ofertas</span></label>
+    </div>
+  </form>
+  <div class="chips wrap" id="activeChips"></div>
 
   <div class="grid" id="grid">
-    {products.map((p, i) => <ProductCard product={p} index={i} />)}
+    {list.map((p, i) => <ProductCard product={p} index={i} heading="h2" eager={i < 4} />)}
   </div>
 
   <div class="wrap catalog__empty" id="gridEmpty" hidden>
-    <p>No encontramos prendas con esos filtros.</p>
+    <p>No hay prendas con esos filtros.</p>
     <button class="btn btn--ghost" type="button" data-filter-clear>Quitar filtros</button>
   </div>
 </section>
-
-<!-- Filtros: hoja lateral con casillas reales -->
-<dialog class="drawer" id="filterDialog" aria-labelledby="filterTitle">
-  <form class="drawer__inner" id="filterForm" method="dialog">
-    <div class="drawer__head">
-      <h2 id="filterTitle">Filtros</h2>
-      <button class="iconbtn" type="button" data-close aria-label="Cerrar filtros"><Icon name="close" /></button>
-    </div>
-    <div class="drawer__body">
-      <fieldset class="facet">
-        <legend>Talla</legend>
-        <div class="chips">
-          {sizesAll.map((s) => (
-            <label class="check"><input type="checkbox" name="talla" value={s} /><span>{s}</span></label>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset class="facet">
-        <legend>Color</legend>
-        <div class="chips">
-          {colorsAll.map(([name, hex]) => (
-            <label class="check check--color"><input type="checkbox" name="color" value={name} /><span><i style={`background:${hex}`}></i>{name}</span></label>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset class="facet">
-        <legend>Ocasión</legend>
-        <div class="chips">
-          {tagsAll.map((t) => (
-            <label class="check"><input type="checkbox" name="ocasion" value={t} /><span>{t}</span></label>
-          ))}
-        </div>
-      </fieldset>
-      <div class="facet">
-        <label for="priceMax" class="facet__label">Precio hasta <output id="priceOut" for="priceMax">S/{priceMax}</output></label>
-        <input type="range" id="priceMax" name="max" min={priceMin} max={priceMax} value={priceMax} step="10" data-default={priceMax} />
-      </div>
-      <label class="check check--row"><input type="checkbox" name="oferta" value="1" /><span>Solo ofertas</span></label>
-    </div>
-    <div class="drawer__foot drawer__foot--row">
-      <button class="btn btn--ghost" type="button" data-filter-clear>Limpiar</button>
-      <button class="btn btn--solid" type="button" data-close id="filterApply">Ver prendas</button>
-    </div>
-  </form>
-</dialog>

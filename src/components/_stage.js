@@ -1,8 +1,5 @@
-// Utilidades de "escenario": tinta legible sobre cada color de fondo y anclaje de recortes.
+// Utilidades de "escenario": tinta legible sobre cada color de fondo.
 // Se calculan en build (Astro) para no adivinar nada en el cliente.
-import sharp from 'sharp';
-import path from 'node:path';
-
 const INK = '#141312';
 const PAPER = '#FFFFFF';
 
@@ -33,31 +30,3 @@ export function inkFor(stage) {
 
 /** Variables CSS de un escenario: fondo + tinta. */
 export const stageVars = (stage) => `--stage:${stage};--ink-s:${inkFor(stage)}`;
-
-// Bordes donde el recorte termina "en seco" (la foto se acababa ahí): se pegan al borde del escenario.
-const cache = new Map();
-export async function cutEdges(file) {
-  if (cache.has(file)) return cache.get(file);
-  const abs = path.join(process.cwd(), 'src/assets/cut', file);
-  const { data, info } = await sharp(abs).ensureAlpha().extractChannel('alpha').raw().toBuffer({ resolveWithObject: true });
-  const { width: w, height: h } = info;
-  const at = (x, y) => data[y * w + x] > 40;
-  const row = (y) => { let n = 0; for (let x = 0; x < w; x++) n += at(x, y); return n / w; };
-  const col = (x) => { let n = 0; for (let y = 0; y < h; y++) n += at(x, y); return n / h; };
-  const T = 0.08;
-  const e = { t: row(1) > T, b: row(h - 2) > T, l: col(1) > T, r: col(w - 2) > T };
-  cache.set(file, e);
-  return e;
-}
-
-/** Clases de anclaje para <img class="cut …">. */
-export async function cutClass(file) {
-  const e = await cutEdges(file);
-  const c = ['cut'];
-  if (e.t && e.b) c.push('cut--tb');
-  else if (e.b) c.push('cut--b');
-  else if (e.t) c.push('cut--t');
-  if (e.r && !e.l) c.push('cut--r');
-  else if (e.l && !e.r) c.push('cut--l');
-  return c.join(' ');
-}

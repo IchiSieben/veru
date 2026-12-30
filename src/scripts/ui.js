@@ -74,7 +74,14 @@ function openInfo(key) {
   }
 }
 
-/* ---------- Foto real de la tarjeta: se carga cuando se pide ---------- */
+function closeSizes() {
+  document.querySelectorAll('.card.is-sizes').forEach((c) => {
+    c.classList.remove('is-sizes');
+    c.querySelector('[data-sizes-toggle]').setAttribute('aria-expanded', 'false');
+  });
+}
+
+/* ---------- Segunda foto de la tarjeta: se carga cuando se pide ---------- */
 function loadPhoto(card) {
   const ph = card.querySelector('.card__photo');
   if (ph && !ph.src && ph.dataset.src) {
@@ -89,7 +96,7 @@ export function initUI() {
   if (t && 'popover' in HTMLElement.prototype) t.setAttribute('popover', 'manual');
 
   document.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-open],[data-close],[data-info],[data-peek]');
+    const el = e.target.closest('[data-open],[data-close],[data-info],[data-sizes-toggle]');
 
     // Clic en el fondo oscuro = cerrar.
     if (e.target instanceof HTMLDialogElement) {
@@ -98,7 +105,11 @@ export function initUI() {
       if (!inside) closeDialog(e.target);
       return;
     }
-    if (!el) return;
+    if (!el) {
+      // Al agregar una talla o tocar fuera, las tallas se guardan.
+      if (!e.target.closest('.card__sizes') || e.target.closest('[data-add]')) closeSizes();
+      return;
+    }
 
     if (el.dataset.info !== undefined) {
       e.preventDefault();
@@ -107,11 +118,13 @@ export function initUI() {
       openDialog(el.dataset.open);
     } else if (el.dataset.close !== undefined) {
       closeDialog(el.closest('dialog'));
-    } else if (el.dataset.peek !== undefined) {
+    } else if (el.dataset.sizesToggle !== undefined) {
+      // Tallas sobre la foto (pantallas táctiles): solo una tarjeta abierta a la vez.
       const card = el.closest('.card');
-      loadPhoto(card);
-      const on = card.classList.toggle('is-photo');
-      el.setAttribute('aria-pressed', on);
+      const on = !card.classList.contains('is-sizes');
+      closeSizes();
+      card.classList.toggle('is-sizes', on);
+      el.setAttribute('aria-expanded', on);
     }
   });
 
@@ -123,14 +136,14 @@ export function initUI() {
     })
   );
 
-  // Con mouse, la foto aparece al pasar por la tarjeta.
+  // Con mouse, la segunda foto aparece al pasar por la tarjeta.
   document.addEventListener('pointerover', (e) => {
     if (e.pointerType !== 'mouse') return;
     const card = e.target.closest?.('.card');
     if (card) loadPhoto(card);
   });
 
-  // De la tarjeta a la ficha: el recorte "viaja" (transición entre páginas, si el navegador la soporta).
+  // De la tarjeta a la ficha: la foto "viaja" (transición entre páginas, si el navegador la soporta).
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="/producto/"]');
     if (!a) return;

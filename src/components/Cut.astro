@@ -1,34 +1,18 @@
 ---
-// Recorte sin fondo con srcset responsivo y clases de anclaje (se pega al borde donde la foto se cortaba).
+// Recorte sin fondo. Todos comparten el mismo lienzo 2:3 de la sesión de estudio,
+// así que en la portada ocupan el mismo lugar y se mueven igual.
 import { Image } from 'astro:assets';
 import { cut } from '../lib/images.js';
-import { cutClass } from './_stage.js';
 
-interface Props {
-  file: string;
-  alt?: string;
-  widths?: number[];
-  sizes: string;
-  eager?: boolean;
-  class?: string;
-  [key: string]: any;
-}
-const { file, alt = '', widths = [200, 320, 480, 640], sizes, eager = false, class: extra = '', ...rest } = Astro.props;
-const meta = cut(file);
-// Nunca pedir anchos mayores que el original.
-let ws = widths.filter((w) => w < meta.width);
-if (ws.length < widths.length) ws.push(meta.width);
-const cls = `${await cutClass(file)} ${extra}`.trim();
-// Un recorte alto y angosto ocupa menos ancho que su marco: se pide una imagen de ese ancho real.
-const factor = /cover/.test(cls) ? 1 : Math.min(1, meta.width / meta.height / 0.72);
-const realSizes = sizes.replace(/([\d.]+)(vw|px)(?!\s*\))/g, (_, n, u) => `${Math.ceil(n * factor)}${u}`);
+interface Props { file: string; alt?: string; widths?: number[]; sizes: string; eager?: boolean; class?: string; [key: string]: any; }
+const { file, alt = '', widths = [240, 360, 480, 640], sizes, eager = false, class: extra = '', ...rest } = Astro.props;
 ---
 <Image
-  src={meta}
+  src={cut(file)}
   alt={alt}
-  widths={ws}
-  sizes={realSizes}
-  class={cls}
+  widths={widths}
+  sizes={sizes}
+  class={`cut ${extra}`.trim()}
   loading={eager ? 'eager' : 'lazy'}
   decoding={eager ? 'sync' : 'async'}
   fetchpriority={eager ? 'high' : undefined}

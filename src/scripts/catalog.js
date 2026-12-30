@@ -1,17 +1,15 @@
 // Catálogo: la grilla ya viene en el HTML. Aquí solo se oculta, muestra y reordena,
-// y el estado de los filtros vive en la URL (?cat=Vestidos&talla=S,M&orden=menor) para poder compartirlo.
+// y los filtros viven en la URL (/ropa/vestidos/?talla=S,M&orden=menor) para poder compartirlos.
 import { $ } from './data.js';
 import { matchProducts } from './search.js';
-import { closeDialog, reduced } from './ui.js';
+import { reduced } from './ui.js';
 
 const LIST_KEYS = ['talla', 'color', 'ocasion'];
-const S = { cat: '', talla: [], color: [], ocasion: [], max: 0, oferta: false, orden: '', q: '' };
+const S = { talla: [], color: [], ocasion: [], max: 0, oferta: false, orden: '', q: '' };
 let grid, cards, form, priceInput, first = true;
 
-/* ---------- URL <-> estado ---------- */
-function readURL(search = location.search) {
-  const q = new URLSearchParams(search);
-  S.cat = q.get('cat') || '';
+function readURL() {
+  const q = new URLSearchParams(location.search);
   LIST_KEYS.forEach((k) => (S[k] = (q.get(k) || '').split(',').filter(Boolean)));
   S.max = +q.get('max') || 0;
   S.oferta = q.get('oferta') === '1';
@@ -19,33 +17,24 @@ function readURL(search = location.search) {
   S.q = q.get('q') || '';
 }
 
-function toQuery() {
+function writeURL() {
   const q = new URLSearchParams();
-  if (S.cat) q.set('cat', S.cat);
   LIST_KEYS.forEach((k) => S[k].length && q.set(k, S[k].join(',')));
   if (S.max) q.set('max', S.max);
   if (S.oferta) q.set('oferta', '1');
   if (S.orden) q.set('orden', S.orden);
   if (S.q) q.set('q', S.q);
-  return q.toString();
+  const qs = q.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
 }
 
-function writeURL() {
-  const qs = toQuery();
-  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash === '#prendas' ? '#prendas' : ''));
-}
-
-/* ---------- Filtro ---------- */
-function matches(card, ids) {
-  const d = card.dataset;
-  if (S.cat && d.cat !== S.cat) return false;
+function matches({ dataset: d }, ids) {
   if (S.talla.length && !S.talla.some((t) => d.sizes.split(',').includes(t))) return false;
   if (S.color.length && !S.color.includes(d.color)) return false;
   if (S.ocasion.length && !S.ocasion.some((t) => d.tags.split(',').includes(t))) return false;
   if (S.max && +d.price > S.max) return false;
   if (S.oferta && d.badge !== 'sale') return false;
-  if (ids && !ids.has(+d.id)) return false;
-  return true;
+  return !ids || ids.has(+d.id);
 }
 
 const SORTS = {
@@ -64,25 +53,9 @@ function paint() {
     n += ok;
     grid.append(c); // reordena sin recrear nodos
   });
-
-  // Conteo (aria-live) y estado vacío.
-  const what = `${n} ${n === 1 ? 'prenda' : 'prendas'}`;
-  $('#resultCount').textContent = S.cat ? `${what} en ${S.cat}` : what;
+  $('#resultCount').textContent = `${n} ${n === 1 ? 'prenda' : 'prendas'}`;
   $('#gridEmpty').hidden = n > 0;
-  const apply = $('#filterApply');
-  if (apply) apply.textContent = n ? `Ver ${what}` : 'Sin resultados';
 
-  // Categoría activa.
-  document.querySelectorAll('#cats .cat').forEach((a) => {
-    if (a.dataset.cat === S.cat) {
-      a.setAttribute('aria-current', 'true');
-      // La categoría activa queda a la vista en la fila deslizable (sin mover la página).
-      const row = a.parentElement;
-      row.scrollTo({ left: a.offsetLeft - row.offsetLeft - (row.clientWidth - a.offsetWidth) / 2 });
-    } else a.removeAttribute('aria-current');
-  });
-
-  // Controles del panel y chips de filtros activos.
   form.querySelectorAll('input[type=checkbox]').forEach((i) => {
     i.checked = i.name === 'oferta' ? S.oferta : S[i.name].includes(i.value);
   });
@@ -106,93 +79,88 @@ function paint() {
     b.dataset.rm = k;
     b.dataset.val = v;
     b.setAttribute('aria-label', `Quitar filtro ${label}`);
-    b.innerHTML = `<span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+    b.innerHTML = `<span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
     b.firstChild.textContent = label;
     box.append(b);
   });
-  const fc = $('#filterCount');
-  const nf = chips.filter(([k]) => k !== 'q').length;
-  fc.hidden = nf === 0;
-  fc.textContent = nf;
+  if (chips.length > 1) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'linkbtn';
+    b.dataset.filterClear = '';
+    b.textContent = 'Quitar todo';
+    box.append(b);
+  }
 }
 
 function apply({ url = true } = {}) {
   if (url) writeURL();
-  // Transición suave del reacomodo, donde el navegador la soporte.
   if (!first && document.startViewTransition && !reduced()) document.startViewTransition(paint);
   else paint();
   first = false;
 }
 
-function clearAll() {
-  Object.assign(S, { cat: '', talla: [], color: [], ocasion: [], max: 0, oferta: false, q: '' });
-  apply();
-}
-
-const toGrid = () => $('#prendas').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
-
 export function initCatalog() {
   grid = $('#grid');
   form = $('#filterForm');
-  if (!grid || !form || !$('#cats')) return;
+  if (!grid || !form) return;
   cards = [...grid.children];
   priceInput = $('#priceMax');
+  const more = $('#moreFilters');
+  const moreBtn = $('#moreBtn');
+  const openMore = (on) => {
+    more.hidden = !on;
+    moreBtn.setAttribute('aria-expanded', on);
+  };
 
   readURL();
   apply({ url: false });
+  if (S.max || S.ocasion.length) openMore(true);
 
-  // Panel de filtros: casillas reales.
+  // La categoría activa queda a la vista en la fila deslizable.
+  const row = $('#cats');
+  const cur = row.querySelector('[aria-current]');
+  if (cur) row.scrollLeft = cur.offsetLeft - row.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2;
+
+  moreBtn.addEventListener('click', () => openMore(more.hidden));
   form.addEventListener('change', (e) => {
     const i = e.target;
-    if (i.name === 'oferta') S.oferta = i.checked;
-    else if (LIST_KEYS.includes(i.name)) S[i.name] = [...form.querySelectorAll(`input[name=${i.name}]:checked`)].map((x) => x.value);
-    else return;
+    if (i.id === 'sort') S.orden = i.value;
+    else if (i === priceInput) S.max = +i.value >= +i.dataset.default ? 0 : +i.value;
+    else if (i.name === 'oferta') S.oferta = i.checked;
+    else S[i.name] = [...form.querySelectorAll(`input[name=${i.name}]:checked`)].map((x) => x.value);
     apply();
   });
   priceInput.addEventListener('input', () => ($('#priceOut').textContent = 'S/' + priceInput.value));
-  priceInput.addEventListener('change', () => {
-    S.max = +priceInput.value >= +priceInput.dataset.default ? 0 : +priceInput.value;
-    apply();
-  });
   form.addEventListener('submit', (e) => e.preventDefault());
 
-  $('#sort').addEventListener('change', (e) => {
-    S.orden = e.target.value;
-    apply();
+  // Fotos grandes o más prendas a la vista: se recuerda la elección.
+  const sw = $('#viewSwitch');
+  const setView = (v) => {
+    grid.classList.toggle('grid--dense', v === 'chica');
+    sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === v));
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('veru.vista'); } catch {}
+  if (saved === 'chica') setView('chica');
+  sw.addEventListener('click', (e) => {
+    const v = e.target.closest('button')?.dataset.view;
+    if (!v) return;
+    setView(v);
+    try { localStorage.setItem('veru.vista', v); } catch {}
   });
 
   document.addEventListener('click', (e) => {
-    // Quitar un filtro o todos.
-    if (e.target.closest('[data-filter-clear]')) return clearAll();
-    const rm = e.target.closest('#activeChips [data-rm]');
-    if (rm) {
-      const k = rm.dataset.rm;
-      if (LIST_KEYS.includes(k)) S[k] = S[k].filter((v) => v !== rm.dataset.val);
-      else if (k === 'max') S.max = 0;
-      else if (k === 'oferta') S.oferta = false;
-      else if (k === 'q') S.q = '';
-      apply();
-      $('#filterBtn').focus();
-      return;
+    if (e.target.closest('[data-filter-clear]')) {
+      Object.assign(S, { talla: [], color: [], ocasion: [], max: 0, oferta: false, q: '' });
+      return apply();
     }
-    // Enlaces a la propia home con filtros (categorías, menú, pie, buscador): se aplican sin recargar.
-    const a = e.target.closest('a[href]');
-    if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    const u = new URL(a.href, location.href);
-    if (u.origin !== location.origin || u.pathname !== location.pathname || u.hash !== '#prendas') return;
-    e.preventDefault();
-    const orden = S.orden;
-    readURL(u.search);
-    if (!u.searchParams.has('orden')) S.orden = orden;
-    const d = a.closest('dialog');
-    if (d) closeDialog(d);
-    history.replaceState(null, '', '#prendas');
+    const rm = e.target.closest('#activeChips [data-rm]');
+    if (!rm) return;
+    const k = rm.dataset.rm;
+    if (LIST_KEYS.includes(k)) S[k] = S[k].filter((v) => v !== rm.dataset.val);
+    else S[k] = k === 'max' ? 0 : k === 'oferta' ? false : '';
     apply();
-    if (!a.closest('#cats')) toGrid();
-  });
-
-  window.addEventListener('popstate', () => {
-    readURL();
-    apply({ url: false });
+    $('#sort').focus({ preventScroll: true });
   });
 }

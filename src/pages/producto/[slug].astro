@@ -2,13 +2,11 @@
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import Cut from '../../components/Cut.astro';
 import Icon from '../../components/Icon.astro';
-import { products, related as relatedFn } from '../../lib/products.js';
+import { products, related as relatedFn, variants, catSlug } from '../../lib/products.js';
 import { img } from '../../lib/images.js';
 import { money, discountPct } from '../../lib/format.js';
 import { SITE, waLink } from '../../config.js';
-import { stageVars } from '../../components/_stage.js';
 
 export async function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -19,40 +17,27 @@ const pct = discountPct(p.price, p.old);
 const related = relatedFn(p.slug, 4);
 const oneSize = p.sizes.length === 1;
 
-// Galería: recorte sobre su color + foto completa + detalle.
-const W = [400, 600, 900, 1200];
-const SIZES = '(max-width:900px) 100vw, 55vw';
-const [photo, detail, ogImg] = await Promise.all([
-  getImage({ src: img(p.img[0]), widths: W, sizes: SIZES }),
-  getImage({ src: img(p.img[1]), widths: W, sizes: SIZES }),
-  getImage({ src: img(p.img[0]), width: 1200 }),
-]);
-const views = [
-  { key: 'foto', label: 'Foto', im: photo, alt: `${p.name}, foto completa` },
-  { key: 'detalle', label: 'Detalle', im: detail, alt: `${p.name}, detalle de la tela` },
-];
+// Todas las fotos de la prenda, una junto a otra; tocarlas las amplía.
+const SIZES = '(max-width:899px) 100vw, 32vw';
+const shots = await Promise.all(
+  p.img.map((f) => getImage({ src: img(f), widths: [400, 600, 800, 1200], sizes: SIZES }))
+);
+const alts = p.img.map((f) => (/-detalle/.test(f) ? `${p.name}, detalle` : /-2\./.test(f) ? `${p.name}, otra vista` : p.name));
+const ogImg = await getImage({ src: img(p.img[0]), width: 800, format: 'jpg' });
+const colors = variants(p);
 
-// Material por prenda: solo se dice "algodón pima" donde corresponde.
 const MATERIAL = {
-  'bomber-sillar': 'Tela técnica ligera con forro. Cierre metálico.',
-  'casaca-inti': 'Exterior impermeable con relleno acolchado sintético.',
-  'vestido-jacaranda': 'Encaje elástico con forro en el cuerpo.',
-  'top-marea': 'Encaje con forro suave. Tiras regulables.',
-  'bolso-puna': 'Cuero sintético con herrajes dorados. Forro de tela.',
-  'polo-brisa': '100% algodón pima peruano, de hebra larga.',
-  'conjunto-solar': 'Algodón grueso afranelado por dentro.',
-  'poncho-telar': 'Tejido de punto abierto, mezcla de algodón.',
-  'trench-malecon': 'Paño de mezcla de lana con forro.',
-  'abrigo-bugambilia': 'Paño de mezcla de lana con forro.',
-  'abrigo-costanera': 'Paño de mezcla de lana a cuadros, con forro.',
+  Vestidos: 'Tela ligera de caída suave.', Tops: 'Punto de algodón con elastano.', Pantalones: 'Mezcla de lino y viscosa.',
+  Jeans: 'Denim de algodón con elastano.', 'Faldas y shorts': 'Algodón de peso medio.',
+  Zapatos: 'Exterior sintético y plantilla acolchada.', Bolsos: 'Cuero sintético con forro de tela.',
 };
-const material = MATERIAL[p.slug] || 'Tela ligera de caída suave. Confección hecha en Lima.';
+const material = MATERIAL[p.cat];
 
 const title = `${p.name} · verú`;
 const description = p.desc;
 const ogUrl = new URL(ogImg.src, Astro.site).href;
 const canonical = new URL(`/producto/${p.slug}/`, Astro.site).href;
-const catHref = `/?cat=${encodeURIComponent(p.cat)}#prendas`;
+const catHref = `/ropa/${catSlug(p.cat)}/`;
 const waHref = waLink(`Hola, verú. Me interesa "${p.name}" (${money(p.price)}). ¿Lo tienen en mi talla?`);
 
 const jsonLd = {
@@ -74,30 +59,18 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
 
-  <article class="pdp" data-id={p.id} style={stageVars(p.stage)}>
-    <!-- Galería -->
+  <article class="pdp" data-id={p.id}>
+    <!-- Fotos: en móvil se deslizan; en computadora se ven todas -->
     <div class="pdp__gallery">
-      <div class="pdp__stage" id="pdpStage">
-        <div class="pdp__view is-on" data-view="recorte">
-          <Cut file={p.cut} alt={p.name} eager widths={[360, 520, 720, 900]} sizes="(max-width:900px) 92vw, 50vw" class="pdp__cut" data-fly />
-        </div>
-        {views.map((v) => (
-          <button class="pdp__view pdp__view--photo" type="button" data-view={v.key} data-zoom aria-label={`Ampliar: ${v.alt}`} hidden>
-            <img src={v.im.src} srcset={v.im.srcSet.attribute} sizes={SIZES} alt={v.alt} width="900" height="1200" loading="lazy" decoding="async" />
-            <span class="pdp__zoomhint"><Icon name="zoom" size={18} /> Ampliar</span>
+      <div class="pdp__shots" id="pdpShots" tabindex="-1">
+        {shots.map((im, i) => (
+          <button class="pdp__shot ph" type="button" data-zoom aria-label={`Ampliar: ${alts[i]}`}>
+            <img src={im.src} srcset={im.srcSet.attribute} sizes={SIZES} alt={alts[i]} width="800" height="1200"
+              loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" data-fly={i === 0 ? '' : undefined} />
           </button>
         ))}
       </div>
-      <div class="pdp__thumbs" id="pdpThumbs" role="group" aria-label="Vistas de la prenda">
-        <button class="pdp__thumb" type="button" data-view="recorte" aria-pressed="true" aria-label="Ver la prenda sola">
-          <Cut file={p.cut} widths={[120]} sizes="64px" />
-        </button>
-        {views.map((v) => (
-          <button class="pdp__thumb pdp__thumb--photo" type="button" data-view={v.key} aria-pressed="false" aria-label={`Ver ${v.label.toLowerCase()}`}>
-            <img src={v.im.src} srcset={v.im.srcSet.attribute} sizes="64px" alt="" width="64" height="85" loading="lazy" decoding="async" />
-          </button>
-        ))}
-      </div>
+      <span class="pdp__count" id="pdpCount" aria-hidden="true">1 / {shots.length}</span>
     </div>
 
     <!-- Compra -->
@@ -116,7 +89,16 @@ const jsonLd = {
       </p>
       <p class="pdp__desc">{p.desc}</p>
 
-      <p class="pdp__color"><i style={`background:${p.colors[0]}`} aria-hidden="true"></i>Color: {p.colorName}</p>
+      <div class="pdp__color">
+        <p>Color: {p.colorName}</p>
+        {colors.length > 1 && (
+          <ul class="swatches">
+            {colors.map((v) => (
+              <li><a href={`/producto/${v.slug}/`} aria-label={v.colorName} aria-current={v === p ? 'page' : undefined}><i style={`background:${v.colors[0]}`}></i></a></li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       <form class="pdp__form" id="pdpForm" novalidate>
         <fieldset class="pdp__sizes" id="pdpSizes">
@@ -165,7 +147,7 @@ const jsonLd = {
   </article>
 
   <!-- Barra fija de compra (móvil): aparece cuando el botón principal sale de pantalla -->
-  <div class="buybar" id="buyBar" style={stageVars(p.stage)} hidden>
+  <div class="buybar" id="buyBar" hidden>
     <div class="buybar__txt">
       <b>{p.name}</b>
       <span><span id="buyBarSize">{oneSize ? 'Talla única' : 'Elige talla'}</span> · {money(p.price)}</span>
@@ -175,7 +157,7 @@ const jsonLd = {
 
   {related.length > 0 && (
     <section class="related" aria-labelledby="relTitle">
-      <h2 class="wrap" id="relTitle">También te puede gustar</h2>
+      <h2 class="wrap" id="relTitle">Más en {p.cat.toLowerCase()}</h2>
       <div class="grid">
         {related.map((rp, i) => <ProductCard product={rp} index={i} />)}
       </div>

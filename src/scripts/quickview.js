@@ -1,15 +1,14 @@
 // Vista rápida: foto grande con zoom, precio y tallas para agregar sin salir de donde estás.
-// La usan la ficha (ampliar foto) y el armador de looks.
+// La usa la ficha para ampliar cada foto.
 import { byId, money, $ } from './data.js';
 import { openDialog, closeDialog } from './ui.js';
 
 let current = null;
 
 function show(k) {
-  const srcs = [current.zoom, current.zoomAlt];
   const img = $('#quickImg');
-  img.src = srcs[k];
-  img.alt = k === 0 ? current.name : `${current.name}, detalle`;
+  img.src = current.zoom[k];
+  img.alt = k === 0 ? current.name : `${current.name}, foto ${k + 1}`;
   $('#quickZoom').setAttribute('aria-pressed', 'false');
   $('#quickThumbs').querySelectorAll('button').forEach((b, n) => b.setAttribute('aria-pressed', n === k));
 }
@@ -19,14 +18,13 @@ export function openQuick(id, view = 0) {
   if (!p) return;
   current = p;
   const d = $('#quick');
-  d.style.setProperty('--stage', p.stage);
   $('#quickCat').textContent = `${p.cat} · ${p.colorName}`;
   $('#quickName').textContent = p.name;
   $('#quickPrice').innerHTML = `<span>${money(p.price)}</span>${p.old ? `<s><span class="sr">Antes </span>${money(p.old)}</s>` : ''}`;
   $('#quickDesc').textContent = p.desc;
   $('#quickLink').href = p.url;
-  $('#quickThumbs').innerHTML = [p.imgs[0], p.imgs[1]]
-    .map((src, n) => `<button type="button" data-qv="${n}" aria-pressed="false" aria-label="${n ? 'Ver detalle' : 'Ver foto completa'}"><img src="${src}" alt=""></button>`)
+  $('#quickThumbs').innerHTML = p.zoom
+    .map((src, n) => `<button type="button" data-qv="${n}" aria-pressed="false" aria-label="Ver foto ${n + 1}"><img src="${src}" alt=""></button>`)
     .join('');
   $('#quickAdd').innerHTML =
     `<span class="addrow__plus" aria-hidden="true">+</span>` +

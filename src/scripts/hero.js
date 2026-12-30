@@ -1,5 +1,4 @@
 // Hero-escenario: cambia de prenda con flechas, teclado, tira de colores o arrastrando.
-// También maneja el adelanto de "Arma tu look" de la home.
 import { $ } from './data.js';
 
 export function initHero() {
@@ -11,6 +10,7 @@ export function initHero() {
   const tabs = [...hero.querySelectorAll('.hpick')];
   const root = document.documentElement;
   let i = 0;
+  let outTimer;
 
   function go(n, dir) {
     n = (n + slides.length) % slides.length;
@@ -20,7 +20,12 @@ export function initHero() {
     // Dirección de entrada del recorte: se fija antes de mostrarlo.
     hero.style.setProperty('--dir', dir ?? (n > i ? 1 : -1));
     hero.classList.add('is-live');
+    // La que sale se va por el lado contrario, la misma distancia para todas.
+    slides.forEach((s) => s.classList.remove('is-out'));
     prev.classList.remove('is-on');
+    prev.classList.add('is-out');
+    clearTimeout(outTimer);
+    outTimer = setTimeout(() => prev.classList.remove('is-out'), 480);
     prev.inert = true;
     next.inert = false;
     next.classList.add('is-on');
@@ -86,7 +91,7 @@ export function initHero() {
       stage.classList.add('is-drag');
       stage.setPointerCapture?.(e.pointerId);
     }
-    if (dragging) stage.style.setProperty('--drag', dx * 0.6 + 'px');
+    if (dragging) stage.style.setProperty('--drag', Math.max(-90, Math.min(90, dx * 0.5)) + 'px');
   });
   const end = () => {
     if (!tracking) return;
@@ -98,20 +103,4 @@ export function initHero() {
   };
   stage.addEventListener('pointerup', end);
   stage.addEventListener('pointercancel', end);
-}
-
-export function initTeaser() {
-  const btn = $('#teaserNext');
-  if (!btn) return;
-  const looks = [...document.querySelectorAll('.teaser__look')];
-  const lists = [...document.querySelectorAll('.teaser__list')];
-  let i = 0;
-  btn.addEventListener('click', () => {
-    i = (i + 1) % looks.length;
-    looks.forEach((l, k) => {
-      l.classList.toggle('is-on', k === i);
-      l.inert = k !== i;
-    });
-    lists.forEach((l, k) => (l.hidden = k !== i));
-  });
 }

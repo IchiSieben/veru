@@ -34,6 +34,7 @@
   --ink: #141312;
   --paper: #ffffff;
   --mist: #f3f2ee;      /* superficies secundarias */
+  --tile: #f4f3f0;      /* fondo de las fotos de estudio */
   --line: #dddbd4;      /* bordes suaves */
   --sand: #dddbd4;      /* alias que usan checkout/confirmación */
   --mute: #5d5a55;      /* texto secundario (7:1 sobre papel) */

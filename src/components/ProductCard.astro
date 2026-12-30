@@ -1,63 +1,57 @@
 ---
-// Tarjeta de prenda: recorte sobre su color de escenario, foto real al pasar el mouse
-// o tocar la cámara, y tallas que agregan al carrito con un toque.
-import Cut from './Cut.astro';
+// Tarjeta: foto de estudio, segunda foto al pasar el mouse y tallas sobre la foto.
+// Con mouse las tallas salen solas (un clic); en pantalla táctil las abre el botón "+".
 import Icon from './Icon.astro';
 import { getImage } from 'astro:assets';
 import { img } from '../lib/images.js';
+import { variants } from '../lib/products.js';
 import { money, discountPct } from '../lib/format.js';
-import { stageVars } from './_stage.js';
 
-interface Props { product: any; index?: number; heading?: string; }
-const { product: p, index = 0, heading: H = 'h3' } = Astro.props;
+interface Props { product: any; index?: number; heading?: string; eager?: boolean; }
+const { product: p, index = 0, heading: H = 'h3', eager = false } = Astro.props;
 const pct = discountPct(p.price, p.old);
-const sizes = '(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw';
-// La foto real se carga recién cuando se pide (data-srcset), para no bajar 22 fotos de más.
-const photo = await getImage({ src: img(p.img[0]), widths: [300, 400, 500, 700], sizes });
+const sizes = '(max-width:699px) 50vw, (max-width:1099px) 33vw, 25vw';
+const widths = [240, 360, 480, 700, 960];
+const [main, alt] = await Promise.all(p.img.slice(0, 2).map((f) => getImage({ src: img(f), widths, sizes })));
 const url = `/producto/${p.slug}/`;
+const others = variants(p);
 ---
 <article
   class="card"
-  style={stageVars(p.stage)}
   data-id={p.id}
   data-idx={index}
-  data-cat={p.cat}
   data-price={p.price}
   data-sizes={p.sizes.join(',')}
   data-color={p.colorName}
-  data-tags={(p.tags || []).join(',')}
+  data-tags={p.tags.join(',')}
   data-badge={p.badge || ''}
-  data-text={`${p.name} ${p.cat} ${p.colorName} ${(p.tags || []).join(' ')} ${p.desc}`}
 >
-  <div class="card__stage">
+  <div class="card__stage ph">
     <a class="card__media" href={url} tabindex="-1" aria-hidden="true">
-      <Cut file={p.cut} sizes={sizes} widths={[200, 300, 420, 560]} data-fly />
-      <img class="card__photo" alt="" data-src={photo.src} data-srcset={photo.srcSet.attribute} sizes={sizes} width="600" height="800" decoding="async" />
+      <img src={main.src} srcset={main.srcSet.attribute} sizes={sizes} alt="" width="600" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" data-fly />
+      <img class="card__photo" alt="" data-src={alt.src} data-srcset={alt.srcSet.attribute} sizes={sizes} width="600" height="900" decoding="async" />
     </a>
     {p.badge === 'sale' && <span class="tag">−{pct}%</span>}
-    {p.badge === 'new' && <span class="tag">Nuevo</span>}
+    {p.badge === 'new' && <span class="tag tag--new">Nuevo</span>}
     <button class="card__btn card__fav" type="button" data-fav={p.id} aria-pressed="false" aria-label={`Guardar ${p.name} en favoritos`}>
       <Icon name="heart" size={20} />
     </button>
-    <button class="card__btn card__peek" type="button" data-peek aria-pressed="false" aria-label={`Ver la foto de ${p.name}`}>
-      <Icon name="camera" size={20} />
+    <button class="card__btn card__plus" type="button" data-sizes-toggle aria-expanded="false" aria-label={`Elegir talla de ${p.name}`}>
+      <Icon name="plus" size={20} />
     </button>
+    <div class="card__sizes" role="group" aria-label={`Agregar ${p.name} al carrito`}>
+      {p.sizes.map((s) => (
+        <button type="button" data-add={p.id} data-size={s} aria-label={`Agregar talla ${s}`}>{s === 'Única' ? 'Agregar' : s}</button>
+      ))}
+    </div>
   </div>
 
   <div class="card__info">
     <H class="card__name"><a href={url}>{p.name}</a></H>
     <p class="card__price">
-      {p.old ? <s><span class="sr">Antes </span>{money(p.old)}</s> : null}
       <span>{money(p.price)}</span>
+      {p.old ? <s><span class="sr">Antes </span>{money(p.old)}</s> : null}
     </p>
-  </div>
-
-  <div class="addrow" role="group" aria-label={`Agregar ${p.name} al carrito`}>
-    <span class="addrow__plus" aria-hidden="true">+</span>
-    {p.sizes.map((s) => (
-      <button type="button" class="addrow__size" data-add={p.id} data-size={s} aria-label={`Agregar talla ${s}`}>
-        {s === 'Única' ? 'Agregar' : s}
-      </button>
-    ))}
+    {others.length > 1 && <p class="card__colors">{others.length} colores</p>}
   </div>
 </article>

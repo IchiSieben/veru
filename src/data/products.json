@@ -1,765 +1,1552 @@
 {
- "media": {
-  "hero": "1490481651871-ab68de25d43d.jpg",
-  "manifesto": "1556905055-8f358a7a47b2.jpg",
-  "drop": "1483985988355-763728e1935b.jpg"
- },
- "categories": [
-  {
-   "name": "Vestidos",
-   "img": "1572804013309-59a88b7e92f1.jpg",
-   "cut": "vestido-cantuta.webp"
-  },
-  {
-   "name": "Abrigos",
-   "img": "1548624313-0396c75e4b1a.jpg",
-   "cut": "casaca-inti.webp"
-  },
-  {
-   "name": "Tops",
-   "img": "1469334031218-e382a71b716b.jpg",
-   "cut": "top-marea.webp"
-  },
-  {
-   "name": "Pantalones",
-   "img": "1509631179647-0177331693ae.jpg",
-   "cut": "pantalon-litoral.webp"
-  },
-  {
-   "name": "Faldas",
-   "img": "1582142306909-195724d33ffc.jpg",
-   "cut": "falda-quebrada.webp"
-  },
-  {
-   "name": "Accesorios",
-   "img": "1594223274512-ad4803739b7c.jpg",
-   "cut": "bolso-puna.webp"
-  }
- ],
- "lookbook": [
-  {
-   "img": "1485462537746-965f33f7f6a7.jpg",
-   "t": "El uniforme",
-   "s": "Look 01"
-  },
-  {
-   "img": "1496747611176-843222e1e57c.jpg",
-   "t": "Capas suaves",
-   "s": "Look 02"
-  },
-  {
-   "img": "1515886657613-9f3515b0c78f.jpg",
-   "t": "Noche en Barranco",
-   "s": "Look 03"
-  },
-  {
-   "img": "1483985988355-763728e1935b.jpg",
-   "t": "Domingo lento",
-   "s": "Look 04"
-  },
-  {
-   "img": "1539008835657-9e8e9680c956.jpg",
-   "t": "Tonos tierra",
-   "s": "Look 05"
-  }
- ],
- "instagram": [
-  "1485462537746-965f33f7f6a7.jpg",
-  "1539533018447-63fcce2678e3.jpg",
-  "1576566588028-4147f3842f27.jpg",
-  "1572804013309-59a88b7e92f1.jpg",
-  "1515886657613-9f3515b0c78f.jpg",
-  "1496747611176-843222e1e57c.jpg"
- ],
- "products": [
-  {
-   "id": 1,
-   "slug": "vestido-salar",
-   "name": "Vestido Salar",
-   "cat": "Vestidos",
-   "price": 189,
-   "old": 0,
-   "badge": "new",
-   "colors": [
-    "#F4F1EC"
-   ],
-   "colorName": "Blanco",
-   "stage": "#B9CBD6",
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Verano",
-    "Casual"
-   ],
-   "img": [
-    "1515372039744-b8f02a3ae446.jpg",
-    "det-vestido-salar.jpg"
-   ],
-   "cut": "vestido-salar.webp",
-   "lookCut": "vestido-salar.webp",
-   "desc": "Hombros descubiertos, cintura fruncida y falda corta con volante. Liviano para el calor de febrero.",
-   "zone": "dress"
-  },
-  {
-   "id": 2,
-   "slug": "vestido-garua",
-   "name": "Vestido Garúa",
-   "cat": "Vestidos",
-   "price": 235,
-   "old": 0,
-   "badge": "new",
-   "colors": [
-    "#A9BFD3"
-   ],
-   "colorName": "Celeste",
-   "stage": "#DCCBAE",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Verano",
-    "Noche"
-   ],
-   "img": [
-    "1539008835657-9e8e9680c956.jpg",
-    "det-vestido-garua.jpg"
-   ],
-   "cut": "vestido-garua.webp",
-   "lookCut": "vestido-garua.webp",
-   "desc": "Largo y cruzado, con abertura al frente y tiras que se amarran a la cintura. Se mueve con el viento.",
-   "zone": "dress"
-  },
-  {
-   "id": 3,
-   "slug": "vestido-cantuta",
-   "name": "Vestido Cantuta",
-   "cat": "Vestidos",
-   "price": 215,
-   "old": 269,
-   "badge": "sale",
-   "colors": [
-    "#C8102E"
-   ],
-   "colorName": "Rojo",
-   "stage": "#E9A94B",
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Casual",
-    "Fin de semana"
-   ],
-   "img": [
-    "1572804013309-59a88b7e92f1.jpg",
-    "det-vestido-cantuta.jpg"
-   ],
-   "cut": "vestido-cantuta.webp",
-   "lookCut": "vestido-cantuta.webp",
-   "desc": "Estampado menudo, falda amplia y cinturón ancho con hebilla. El rojo de la flor de la cantuta.",
-   "zone": "dress"
-  },
-  {
-   "id": 4,
-   "slug": "vestido-jacaranda",
-   "name": "Vestido Jacarandá",
-   "cat": "Vestidos",
-   "price": 259,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#3B2A7A"
-   ],
-   "colorName": "Violeta",
-   "stage": "#C9C2E4",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Noche",
-    "Especial"
-   ],
-   "img": [
-    "1551803091-e20673f15770.jpg",
-    "det-vestido-jacaranda.jpg"
-   ],
-   "cut": "vestido-jacaranda.webp",
-   "lookCut": "vestido-jacaranda.webp",
-   "desc": "Encaje de manga larga con aberturas en la cintura. Para la noche que ya tienes en agenda.",
-   "zone": "dress"
-  },
-  {
-   "id": 5,
-   "slug": "vestido-retama",
-   "name": "Vestido Retama",
-   "cat": "Vestidos",
-   "price": 199,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#F4F1EC"
-   ],
-   "colorName": "Blanco",
-   "stage": "#E8B9A8",
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Verano",
-    "Fin de semana"
-   ],
-   "img": [
-    "1496747611176-843222e1e57c.jpg",
-    "det-vestido-retama.jpg"
-   ],
-   "cut": "vestido-retama.webp",
-   "lookCut": "vestido-retama.webp",
-   "desc": "Cruzado, de flores grandes sobre fondo claro. Cae suave y se abre al caminar.",
-   "zone": "dress"
-  },
-  {
-   "id": 6,
-   "slug": "vestido-amapola",
-   "name": "Vestido Amapola",
-   "cat": "Vestidos",
-   "price": 179,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#C8102E"
-   ],
-   "colorName": "Rojo",
-   "stage": "#E7D3B4",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Casual",
-    "Verano"
-   ],
-   "img": [
-    "1502716119720-b23a93e5fe1b.jpg",
-    "det-vestido-amapola.jpg"
-   ],
-   "cut": "vestido-amapola.webp",
-   "lookCut": "vestido-amapola.webp",
-   "desc": "Lunares blancos sobre rojo, falda asimétrica con vuelo. Imposible pasar desapercibida.",
-   "zone": "dress"
-  },
-  {
-   "id": 7,
-   "slug": "bomber-sillar",
-   "name": "Bomber Sillar",
-   "cat": "Abrigos",
-   "price": 229,
-   "old": 0,
-   "badge": "new",
-   "colors": [
-    "#B5654A"
-   ],
-   "colorName": "Terracota",
-   "stage": "#E3D2C4",
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Casual",
-    "Diario"
-   ],
-   "img": [
-    "1591047139829-d91aecb6caea.jpg",
-    "det-bomber-sillar.jpg"
-   ],
-   "cut": "bomber-sillar.webp",
-   "lookCut": "bomber-sillar.webp",
-   "desc": "Bomber ligera con cierre al frente y puños elásticos. Va con todo lo que ya tienes.",
-   "zone": "layer"
-  },
-  {
-   "id": 8,
-   "slug": "trench-malecon",
-   "name": "Trench Malecón",
-   "cat": "Abrigos",
-   "price": 289,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#B98B57"
-   ],
-   "colorName": "Camel",
-   "stage": "#CFC8C0",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Oficina",
-    "Diario"
-   ],
-   "img": [
-    "1539533018447-63fcce2678e3.jpg",
-    "det-trench-malecon.jpg"
-   ],
-   "cut": "trench-malecon.webp",
-   "lookCut": "look-trench-malecon.webp",
-   "desc": "Solapa ancha y lazo a la cintura. La capa para caminar el malecón en agosto.",
-   "zone": "layer"
-  },
-  {
-   "id": 9,
-   "slug": "casaca-inti",
-   "name": "Casaca Inti",
-   "cat": "Abrigos",
-   "price": 329,
-   "old": 0,
-   "badge": "new",
-   "colors": [
-    "#F2C20C"
-   ],
-   "colorName": "Amarillo",
-   "stage": "#4B4A57",
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Diario",
-    "Fin de semana"
-   ],
-   "img": [
-    "1548624313-0396c75e4b1a.jpg",
-    "det-casaca-inti.jpg"
-   ],
-   "cut": "casaca-inti.webp",
-   "lookCut": "casaca-inti.webp",
-   "desc": "Acolchada, corta y de cuello alto. Amarillo sol para el cielo gris.",
-   "zone": "layer"
-  },
-  {
-   "id": 10,
-   "slug": "abrigo-bugambilia",
-   "name": "Abrigo Bugambilia",
-   "cat": "Abrigos",
-   "price": 349,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#C99BA3"
-   ],
-   "colorName": "Rosa",
-   "stage": "#6A5D7B",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Oficina",
-    "Noche"
-   ],
-   "img": [
-    "1485462537746-965f33f7f6a7.jpg",
-    "det-abrigo-bugambilia.jpg"
-   ],
-   "cut": "abrigo-bugambilia.webp",
-   "lookCut": "look-abrigo-bugambilia.webp",
-   "desc": "Largo a la rodilla, de corte recto y dos tonos de rosa. Abriga sin pesar.",
-   "zone": "layer"
-  },
-  {
-   "id": 11,
-   "slug": "abrigo-costanera",
-   "name": "Abrigo Costanera",
-   "cat": "Abrigos",
-   "price": 319,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#1D2E40"
-   ],
-   "colorName": "Azul noche",
-   "stage": "#C4B7B0",
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Oficina",
-    "Diario"
-   ],
-   "img": [
-    "1485968579580-b6d095142e6e.jpg",
-    "det-abrigo-costanera.jpg"
-   ],
-   "cut": "abrigo-costanera.webp",
-   "lookCut": "abrigo-costanera.webp",
-   "desc": "Cuadros discretos sobre azul noche, corte amplio y bolsillos profundos.",
-   "zone": "layer"
-  },
-  {
-   "id": 12,
-   "slug": "poncho-telar",
-   "name": "Poncho Telar",
-   "cat": "Abrigos",
-   "price": 165,
-   "old": 219,
-   "badge": "sale",
-   "colors": [
-    "#E8DFCF"
-   ],
-   "colorName": "Crudo",
-   "stage": "#A98467",
-   "sizes": [
-    "Única"
-   ],
-   "tags": [
-    "Casual",
-    "Fin de semana"
-   ],
-   "img": [
-    "1434389677669-e08b4cac3105.jpg",
-    "det-poncho-telar.jpg"
-   ],
-   "cut": "poncho-telar.webp",
-   "lookCut": "poncho-telar.webp",
-   "desc": "Tejido abierto con flecos en todo el borde. Una sola pieza y el look está hecho.",
-   "zone": "layer"
-  },
-  {
-   "id": 13,
-   "slug": "polo-brisa",
-   "name": "Polo Brisa",
-   "cat": "Tops",
-   "price": 79,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#F4F1EC"
-   ],
-   "colorName": "Blanco",
-   "stage": "#8FA79A",
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Diario",
-    "Casual"
-   ],
-   "img": [
-    "1521572163474-6864f9cf17ab.jpg",
-    "det-polo-brisa.jpg"
-   ],
-   "cut": "polo-brisa.webp",
-   "lookCut": "polo-brisa.webp",
-   "desc": "El polo blanco de cuello redondo que usas tres veces por semana. Algodón pima, corte recto.",
-   "zone": "top"
-  },
-  {
-   "id": 14,
-   "slug": "blusa-neblina",
-   "name": "Blusa Neblina",
-   "cat": "Tops",
-   "price": 139,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#F4F1EC"
-   ],
-   "colorName": "Blanco",
-   "stage": "#B7C48F",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Casual",
-    "Fin de semana"
-   ],
-   "img": [
-    "1564257631407-4deb1f99d992.jpg",
-    "det-blusa-neblina.jpg"
-   ],
-   "cut": "blusa-neblina.webp",
-   "lookCut": "blusa-neblina.webp",
-   "desc": "Camisa corta con flores bordadas y nudo al frente. Cada flor, en su lugar.",
-   "zone": "top"
-  },
-  {
-   "id": 15,
-   "slug": "camisa-bruma",
-   "name": "Camisa Bruma",
-   "cat": "Tops",
-   "price": 119,
-   "old": 159,
-   "badge": "sale",
-   "colors": [
-    "#26242B"
-   ],
-   "colorName": "Negro",
-   "stage": "#E4B7B2",
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Oficina",
-    "Diario"
-   ],
-   "img": [
-    "1583496661160-fb5886a0aaaa.jpg",
-    "det-camisa-bruma.jpg"
-   ],
-   "cut": "camisa-bruma.webp",
-   "lookCut": "look-camisa-bruma.webp",
-   "desc": "Rayas finas en blanco y negro, cuello clásico y manga larga. De la oficina a la cena.",
-   "zone": "top"
-  },
-  {
-   "id": 16,
-   "slug": "top-marea",
-   "name": "Top Marea",
-   "cat": "Tops",
-   "price": 89,
-   "old": 0,
-   "badge": "new",
-   "colors": [
-    "#0E7C6B"
-   ],
-   "colorName": "Verde",
-   "stage": "#F0C64A",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Verano",
-    "Noche"
-   ],
-   "img": [
-    "1469334031218-e382a71b716b.jpg",
-    "det-top-marea.jpg"
-   ],
-   "cut": "top-marea.webp",
-   "lookCut": "top-marea.webp",
-   "desc": "Top de encaje verde con tiras finas. Para noches que empiezan en la playa.",
-   "zone": "top"
-  },
-  {
-   "id": 17,
-   "slug": "blusa-arena",
-   "name": "Blusa Arena",
-   "cat": "Tops",
-   "price": 99,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#F4F1EC"
-   ],
-   "colorName": "Blanco",
-   "stage": "#A9BBD0",
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Oficina",
-    "Diario"
-   ],
-   "img": [
-    "1598554747436-c9293d6a588f.jpg",
-    "det-blusa-arena.jpg"
-   ],
-   "cut": "blusa-arena.webp",
-   "lookCut": "look-blusa-arena.webp",
-   "desc": "Sin mangas, de cuello alto y hombro marcado. Fresca y seria a la vez.",
-   "zone": "top"
-  },
-  {
-   "id": 18,
-   "slug": "pantalon-cauce",
-   "name": "Pantalón Cauce",
-   "cat": "Pantalones",
-   "price": 175,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#C99BA3"
-   ],
-   "colorName": "Rosa",
-   "stage": "#DDE0D2",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Casual",
-    "Noche"
-   ],
-   "img": [
-    "1594633312681-425c7b97ccd1.jpg",
-    "det-pantalon-cauce.jpg"
-   ],
-   "cut": "pantalon-cauce.webp",
-   "lookCut": "pantalon-cauce.webp",
-   "desc": "Cintura elástica, bolsillos con tapa y puño al tobillo. Cómodo de verdad.",
-   "zone": "bottom"
-  },
-  {
-   "id": 19,
-   "slug": "pantalon-litoral",
-   "name": "Pantalón Litoral",
-   "cat": "Pantalones",
-   "price": 159,
-   "old": 0,
-   "badge": "new",
-   "colors": [
-    "#26242B"
-   ],
-   "colorName": "Negro",
-   "stage": "#19B28C",
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Noche",
-    "Especial"
-   ],
-   "img": [
-    "1509631179647-0177331693ae.jpg",
-    "det-pantalon-litoral.jpg"
-   ],
-   "cut": "pantalon-litoral.webp",
-   "lookCut": "look-pantalon-litoral.webp",
-   "desc": "Palazo a rayas de tiro alto. Da un paso y se nota.",
-   "zone": "bottom"
-  },
-  {
-   "id": 20,
-   "slug": "conjunto-solar",
-   "name": "Conjunto Solar",
-   "cat": "Pantalones",
-   "price": 245,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#F2C20C"
-   ],
-   "colorName": "Amarillo",
-   "stage": "#8CC7D1",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Casual",
-    "Fin de semana"
-   ],
-   "img": [
-    "1515886657613-9f3515b0c78f.jpg",
-    "det-conjunto-solar.jpg"
-   ],
-   "cut": "conjunto-solar.webp",
-   "lookCut": "conjunto-solar.webp",
-   "desc": "Dos piezas: polera corta y jogger de algodón grueso. Se vende junto porque se usa junto.",
-   "zone": "dress"
-  },
-  {
-   "id": 21,
-   "slug": "falda-quebrada",
-   "name": "Falda Quebrada",
-   "cat": "Faldas",
-   "price": 149,
-   "old": 0,
-   "badge": null,
-   "colors": [
-    "#F4F1EC"
-   ],
-   "colorName": "Blanco",
-   "stage": "#93A7C4",
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L"
-   ],
-   "tags": [
-    "Verano",
-    "Diario"
-   ],
-   "img": [
-    "1582142306909-195724d33ffc.jpg",
-    "det-falda-quebrada.jpg"
-   ],
-   "cut": "falda-quebrada.webp",
-   "lookCut": "look-falda-quebrada.webp",
-   "desc": "Tablas marcadas y tiro alto. Con zapatillas o con botas, funciona igual.",
-   "zone": "bottom"
-  },
-  {
-   "id": 22,
-   "slug": "bolso-puna",
-   "name": "Bolso Puna",
-   "cat": "Accesorios",
-   "price": 259,
-   "old": 0,
-   "badge": "new",
-   "colors": [
-    "#0E7C6B"
-   ],
-   "colorName": "Verde",
-   "stage": "#E9DFD0",
-   "sizes": [
-    "Única"
-   ],
-   "tags": [
-    "Oficina",
-    "Especial"
-   ],
-   "img": [
-    "1594223274512-ad4803739b7c.jpg",
-    "det-bolso-puna.jpg"
-   ],
-   "cut": "bolso-puna.webp",
-   "lookCut": "bolso-puna.webp",
-   "desc": "Asa corta, tapa frontal y broche dorado. Entra lo del día y sobra sitio.",
-   "zone": "accessory"
-  }
- ]
+  "categories": [
+    {
+      "name": "Vestidos",
+      "slug": "vestidos",
+      "cut": "vestido-molle.webp"
+    },
+    {
+      "name": "Tops",
+      "slug": "tops",
+      "cut": "polo-lucuma.webp"
+    },
+    {
+      "name": "Pantalones",
+      "slug": "pantalones",
+      "cut": "cargo-lila.webp"
+    },
+    {
+      "name": "Jeans",
+      "slug": "jeans",
+      "cut": "jean-cielo.webp"
+    },
+    {
+      "name": "Faldas y shorts",
+      "slug": "faldas-y-shorts",
+      "cut": "falda-lunares.webp"
+    },
+    {
+      "name": "Zapatos",
+      "slug": "zapatos",
+      "cut": "zapato-rubi.webp"
+    },
+    {
+      "name": "Bolsos",
+      "slug": "bolsos",
+      "cut": "bolso-rojo-coco.webp"
+    }
+  ],
+  "products": [
+    {
+      "id": 101,
+      "slug": "vestido-retama",
+      "name": "Vestido Retama",
+      "cat": "Vestidos",
+      "price": 189,
+      "old": null,
+      "badge": "new",
+      "colors": [
+        "#E0A21B"
+      ],
+      "colorName": "Amarillo",
+      "stage": "#8FB8DE",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Oficina",
+        "Paseo"
+      ],
+      "img": [
+        "vestido-retama.jpg",
+        "vestido-retama-2.jpg",
+        "vestido-retama-detalle.jpg"
+      ],
+      "cut": "vestido-retama.webp",
+      "desc": "Camisero sin mangas, abotonado hasta el ruedo y con lazo en la cintura."
+    },
+    {
+      "id": 102,
+      "slug": "vestido-achiote",
+      "name": "Vestido Achiote",
+      "cat": "Vestidos",
+      "price": 169,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#D9574A"
+      ],
+      "colorName": "Coral",
+      "stage": "#F4CDB4",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Oficina",
+        "Paseo"
+      ],
+      "img": [
+        "vestido-achiote.jpg",
+        "vestido-achiote-2.jpg",
+        "vestido-achiote-detalle.jpg"
+      ],
+      "cut": "vestido-achiote.webp",
+      "desc": "Corte camisero con bolsillo al frente, manga corta y cinturón de la misma tela."
+    },
+    {
+      "id": 103,
+      "slug": "vestido-molle",
+      "name": "Vestido Molle",
+      "cat": "Vestidos",
+      "price": 159,
+      "old": 199,
+      "badge": "sale",
+      "colors": [
+        "#5F7350"
+      ],
+      "colorName": "Verde",
+      "stage": "#EDB7C4",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Paseo",
+        "Playa"
+      ],
+      "img": [
+        "vestido-molle.jpg",
+        "vestido-molle-detalle.jpg"
+      ],
+      "cut": "vestido-molle.webp",
+      "desc": "Escote en V con volantes en los hombros y cinturón trenzado con cuentas."
+    },
+    {
+      "id": 104,
+      "slug": "vestido-huayruro",
+      "name": "Vestido Huayruro",
+      "cat": "Vestidos",
+      "price": 209,
+      "old": null,
+      "badge": "new",
+      "colors": [
+        "#F4F1EC"
+      ],
+      "colorName": "Blanco",
+      "stage": "#B9D6C0",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Fiesta",
+        "Paseo"
+      ],
+      "img": [
+        "vestido-huayruro.jpg",
+        "vestido-huayruro-detalle.jpg"
+      ],
+      "desc": "Gasa con lunares grandes, manga amplia, lazo en la cintura y falda a media pierna."
+    },
+    {
+      "id": 105,
+      "slug": "vestido-cantuta",
+      "name": "Vestido Cantuta",
+      "cat": "Vestidos",
+      "price": 229,
+      "old": 279,
+      "badge": "sale",
+      "colors": [
+        "#3E9C8F"
+      ],
+      "colorName": "Estampado",
+      "stage": "#F5C935",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Playa",
+        "Fiesta"
+      ],
+      "img": [
+        "vestido-cantuta.jpg",
+        "vestido-cantuta-detalle.jpg"
+      ],
+      "desc": "Largo hasta el piso, hombros descubiertos y mangas de campana."
+    },
+    {
+      "id": 106,
+      "slug": "vestido-amapola",
+      "name": "Vestido Amapola",
+      "cat": "Vestidos",
+      "price": 149,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#B3202C"
+      ],
+      "colorName": "Rojo",
+      "stage": "#F4CDB4",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Fiesta",
+        "Playa"
+      ],
+      "img": [
+        "vestido-amapola.jpg",
+        "vestido-amapola-detalle.jpg"
+      ],
+      "desc": "Corto, de tiras cruzadas en la espalda y estampado de amapolas."
+    },
+    {
+      "id": 107,
+      "slug": "vestido-arena",
+      "name": "Vestido Arena",
+      "cat": "Vestidos",
+      "price": 199,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#EFE6D6"
+      ],
+      "colorName": "Crudo",
+      "stage": "#C9B8E0",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Playa"
+      ],
+      "img": [
+        "vestido-arena.jpg",
+        "vestido-arena-detalle.jpg"
+      ],
+      "desc": "Tejido calado de tiras anchas, recto y con forro corto."
+    },
+    {
+      "id": 108,
+      "slug": "vestido-paracas",
+      "name": "Vestido Paracas",
+      "cat": "Vestidos",
+      "price": 165,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#F4F1EC"
+      ],
+      "colorName": "Blanco",
+      "stage": "#F2A65A",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Playa",
+        "Paseo"
+      ],
+      "img": [
+        "vestido-paracas.jpg",
+        "vestido-paracas-detalle.jpg"
+      ],
+      "desc": "Recto y suelto, con cinturón de soga para marcar la cintura."
+    },
+    {
+      "id": 109,
+      "slug": "vestido-jazmin",
+      "name": "Vestido Jazmín",
+      "cat": "Vestidos",
+      "price": 179,
+      "old": 219,
+      "badge": "sale",
+      "colors": [
+        "#F4F1EC"
+      ],
+      "colorName": "Blanco",
+      "stage": "#9CC3E6",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Fiesta",
+        "Playa"
+      ],
+      "img": [
+        "vestido-jazmin.jpg",
+        "vestido-jazmin-detalle.jpg"
+      ],
+      "desc": "Escote cuadrado con volante, lazo en la cintura y tela bordada."
+    },
+    {
+      "id": 110,
+      "slug": "top-muna",
+      "name": "Top Muña",
+      "cat": "Tops",
+      "price": 69,
+      "old": null,
+      "badge": "new",
+      "colors": [
+        "#7FA878"
+      ],
+      "colorName": "Verde",
+      "stage": "#F0C2D4",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "top-muna.jpg",
+        "top-muna-detalle.jpg"
+      ],
+      "desc": "De tiras, en punto acanalado que se ajusta al cuerpo."
+    },
+    {
+      "id": 111,
+      "slug": "top-fucsia",
+      "name": "Top Fucsia",
+      "cat": "Tops",
+      "price": 59,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#F2699C"
+      ],
+      "colorName": "Rosa",
+      "stage": "#F5C935",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario",
+        "Deporte"
+      ],
+      "img": [
+        "top-fucsia.jpg",
+        "top-fucsia-detalle.jpg"
+      ],
+      "desc": "Corto, de cuello redondo y espalda deportiva."
+    },
+    {
+      "id": 112,
+      "slug": "polo-mandarina",
+      "name": "Polo Mandarina",
+      "cat": "Tops",
+      "price": 55,
+      "old": 69,
+      "badge": "sale",
+      "colors": [
+        "#FF5A1F"
+      ],
+      "colorName": "Naranja",
+      "stage": "#9CC3E6",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "polo-mandarina.jpg",
+        "polo-mandarina-detalle.jpg"
+      ],
+      "desc": "Polo corto de manga corta, en algodón elástico."
+    },
+    {
+      "id": 113,
+      "slug": "blusa-clavel",
+      "name": "Blusa Clavel",
+      "cat": "Tops",
+      "price": 99,
+      "old": null,
+      "badge": "new",
+      "colors": [
+        "#D8232A"
+      ],
+      "colorName": "Rojo",
+      "stage": "#F4CDB4",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Paseo"
+      ],
+      "img": [
+        "blusa-clavel.jpg",
+        "blusa-clavel-detalle.jpg"
+      ],
+      "desc": "Escote en V y lazo para anudar adelante, con flores menudas."
+    },
+    {
+      "id": 114,
+      "slug": "polo-lucuma",
+      "name": "Polo Lúcuma",
+      "cat": "Tops",
+      "price": 75,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#D9A514"
+      ],
+      "colorName": "Amarillo",
+      "stage": "#9CC3E6",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "polo-lucuma.jpg",
+        "polo-lucuma-detalle.jpg"
+      ],
+      "desc": "Polo amplio de hombro caído. Va por fuera o metido en el pantalón.",
+      "cut": "polo-lucuma.webp"
+    },
+    {
+      "id": 115,
+      "slug": "polo-largo-noche",
+      "name": "Polo Largo Noche",
+      "cat": "Tops",
+      "price": 79,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#1B1A1C"
+      ],
+      "colorName": "Negro",
+      "stage": "#D3DE6E",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "polo-largo-noche.jpg",
+        "polo-largo-noche-detalle.jpg"
+      ],
+      "group": "largo",
+      "desc": "Polo extragrande que llega a medio muslo."
+    },
+    {
+      "id": 116,
+      "slug": "polo-largo-sal",
+      "name": "Polo Largo Sal",
+      "cat": "Tops",
+      "price": 79,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#F4F1EC"
+      ],
+      "colorName": "Blanco",
+      "stage": "#D3DE6E",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "polo-largo-sal.jpg",
+        "polo-largo-sal-detalle.jpg"
+      ],
+      "group": "largo",
+      "desc": "Polo extragrande que llega a medio muslo."
+    },
+    {
+      "id": 117,
+      "slug": "polo-lavanda",
+      "name": "Polo Lavanda",
+      "cat": "Tops",
+      "price": 65,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#8E73B8"
+      ],
+      "colorName": "Lila",
+      "stage": "#D3DE6E",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "polo-lavanda.jpg",
+        "polo-lavanda-detalle.jpg"
+      ],
+      "desc": "Punto acanalado, cuello redondo y largo a la cintura."
+    },
+    {
+      "id": 118,
+      "slug": "polo-rayas",
+      "name": "Polo Rayas",
+      "cat": "Tops",
+      "price": 59,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#8E1F5C"
+      ],
+      "colorName": "Morado",
+      "stage": "#F5C935",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "polo-rayas.jpg",
+        "polo-rayas-detalle.jpg"
+      ],
+      "desc": "Rayas moradas y negras, manga corta y corte ajustado."
+    },
+    {
+      "id": 119,
+      "slug": "top-neblina",
+      "name": "Top Neblina",
+      "cat": "Tops",
+      "price": 89,
+      "old": 109,
+      "badge": "sale",
+      "colors": [
+        "#F4F1EC"
+      ],
+      "colorName": "Blanco",
+      "stage": "#B9D6C0",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Oficina",
+        "Diario"
+      ],
+      "img": [
+        "top-neblina.jpg",
+        "top-neblina-detalle.jpg"
+      ],
+      "desc": "Punto fino con escote en V y cuentas aplicadas."
+    },
+    {
+      "id": 120,
+      "slug": "top-azahar",
+      "name": "Top Azahar",
+      "cat": "Tops",
+      "price": 79,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#F4F1EC"
+      ],
+      "colorName": "Blanco",
+      "stage": "#F2A0B0",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Paseo",
+        "Playa"
+      ],
+      "img": [
+        "top-azahar.jpg",
+        "top-azahar-detalle.jpg"
+      ],
+      "desc": "De tiras, abotonado al frente y con borde ondulado."
+    },
+    {
+      "id": 121,
+      "slug": "pantalon-selva",
+      "name": "Pantalón Selva",
+      "cat": "Pantalones",
+      "price": 129,
+      "old": null,
+      "badge": "new",
+      "colors": [
+        "#B8443A"
+      ],
+      "colorName": "Estampado",
+      "stage": "#F0A23B",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Playa",
+        "Paseo"
+      ],
+      "img": [
+        "pantalon-selva.jpg",
+        "pantalon-selva-detalle.jpg"
+      ],
+      "cut": "pantalon-selva.webp",
+      "desc": "Pierna ancha, cintura elástica y estampado de hojas."
+    },
+    {
+      "id": 122,
+      "slug": "cargo-lila",
+      "name": "Cargo Lila",
+      "cat": "Pantalones",
+      "price": 149,
+      "old": null,
+      "badge": "new",
+      "colors": [
+        "#9C8FB5"
+      ],
+      "colorName": "Lila",
+      "stage": "#D3DE6E",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "cargo-lila.jpg",
+        "cargo-lila-detalle.jpg"
+      ],
+      "cut": "cargo-lila.webp",
+      "group": "cargo",
+      "desc": "Bolsillos a los lados y puño elástico en el tobillo."
+    },
+    {
+      "id": 123,
+      "slug": "cargo-rosa",
+      "name": "Cargo Rosa",
+      "cat": "Pantalones",
+      "price": 149,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#C98A8C"
+      ],
+      "colorName": "Rosa",
+      "stage": "#B9D6C0",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "cargo-rosa.jpg",
+        "cargo-rosa-detalle.jpg"
+      ],
+      "group": "cargo",
+      "desc": "Bolsillos a los lados y puño elástico en el tobillo."
+    },
+    {
+      "id": 124,
+      "slug": "pantalon-maiz",
+      "name": "Pantalón Maíz",
+      "cat": "Pantalones",
+      "price": 139,
+      "old": 169,
+      "badge": "sale",
+      "colors": [
+        "#F2C744"
+      ],
+      "colorName": "Amarillo",
+      "stage": "#9CC3E6",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Oficina"
+      ],
+      "img": [
+        "pantalon-maiz.jpg",
+        "pantalon-maiz-detalle.jpg"
+      ],
+      "desc": "Corte recto al tobillo. Se muestra con cinturón marrón."
+    },
+    {
+      "id": 125,
+      "slug": "pantalon-rocoto",
+      "name": "Pantalón Rocoto",
+      "cat": "Pantalones",
+      "price": 145,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#CE3B35"
+      ],
+      "colorName": "Rojo",
+      "stage": "#F4CDB4",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Oficina",
+        "Fiesta"
+      ],
+      "img": [
+        "pantalon-rocoto.jpg",
+        "pantalon-rocoto-detalle.jpg"
+      ],
+      "desc": "Tiro alto con botón y pierna recta de buena caída."
+    },
+    {
+      "id": 126,
+      "slug": "pantalon-menta",
+      "name": "Pantalón Menta",
+      "cat": "Pantalones",
+      "price": 119,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#A9CDBB"
+      ],
+      "colorName": "Verde",
+      "stage": "#F2A0B0",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Playa",
+        "Diario"
+      ],
+      "img": [
+        "pantalon-menta.jpg",
+        "pantalon-menta-detalle.jpg"
+      ],
+      "group": "tresc",
+      "desc": "Tres cuartos de pierna ancha, con cordón en la cintura."
+    },
+    {
+      "id": 127,
+      "slug": "pantalon-malva",
+      "name": "Pantalón Malva",
+      "cat": "Pantalones",
+      "price": 119,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#CDB0B8"
+      ],
+      "colorName": "Rosa",
+      "stage": "#D3DE6E",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Playa",
+        "Diario"
+      ],
+      "img": [
+        "pantalon-malva.jpg",
+        "pantalon-malva-detalle.jpg"
+      ],
+      "group": "tresc",
+      "desc": "Tres cuartos de pierna ancha, con cordón en la cintura."
+    },
+    {
+      "id": 128,
+      "slug": "pantalon-amazonas",
+      "name": "Pantalón Amazonas",
+      "cat": "Pantalones",
+      "price": 129,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#D9962E"
+      ],
+      "colorName": "Estampado",
+      "stage": "#B9D6C0",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Playa",
+        "Paseo"
+      ],
+      "img": [
+        "pantalon-amazonas.jpg",
+        "pantalon-amazonas-detalle.jpg"
+      ],
+      "desc": "Pierna ancha y ligera, con hojas sobre mostaza."
+    },
+    {
+      "id": 129,
+      "slug": "pantalon-trazo",
+      "name": "Pantalón Trazo",
+      "cat": "Pantalones",
+      "price": 135,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#1B1A1C"
+      ],
+      "colorName": "Negro",
+      "stage": "#F2A65A",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Oficina",
+        "Fiesta"
+      ],
+      "img": [
+        "pantalon-trazo.jpg",
+        "pantalon-trazo-detalle.jpg"
+      ],
+      "desc": "Pierna ancha con dibujo geométrico y lazo en la cintura."
+    },
+    {
+      "id": 130,
+      "slug": "pantalon-helecho",
+      "name": "Pantalón Helecho",
+      "cat": "Pantalones",
+      "price": 129,
+      "old": 159,
+      "badge": "sale",
+      "colors": [
+        "#A9BBA8"
+      ],
+      "colorName": "Verde",
+      "stage": "#F0C2D4",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Playa",
+        "Paseo"
+      ],
+      "img": [
+        "pantalon-helecho.jpg",
+        "pantalon-helecho-detalle.jpg"
+      ],
+      "desc": "Pierna ancha con flores en línea sobre verde claro."
+    },
+    {
+      "id": 131,
+      "slug": "jean-cielo",
+      "name": "Jean Cielo",
+      "cat": "Jeans",
+      "price": 159,
+      "old": null,
+      "badge": "new",
+      "colors": [
+        "#7FA6D0"
+      ],
+      "colorName": "Celeste",
+      "stage": "#F08A5D",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario",
+        "Paseo"
+      ],
+      "img": [
+        "jean-cielo.jpg",
+        "jean-cielo-detalle.jpg"
+      ],
+      "cut": "jean-cielo.webp",
+      "group": "lazo",
+      "desc": "Pierna ancha, denim ligero y lazo en la cintura."
+    },
+    {
+      "id": 132,
+      "slug": "jean-mar",
+      "name": "Jean Mar",
+      "cat": "Jeans",
+      "price": 159,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#33527F"
+      ],
+      "colorName": "Azul",
+      "stage": "#F08A5D",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario",
+        "Oficina"
+      ],
+      "img": [
+        "jean-mar.jpg",
+        "jean-mar-detalle.jpg"
+      ],
+      "group": "lazo",
+      "desc": "Pierna ancha, denim ligero y lazo en la cintura."
+    },
+    {
+      "id": 133,
+      "slug": "jean-barranco",
+      "name": "Jean Barranco",
+      "cat": "Jeans",
+      "price": 169,
+      "old": 199,
+      "badge": "sale",
+      "colors": [
+        "#6B8CAE"
+      ],
+      "colorName": "Azul",
+      "stage": "#F5C935",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "jean-barranco.jpg",
+        "jean-barranco-2.jpg",
+        "jean-barranco-detalle.jpg"
+      ],
+      "desc": "Tiro alto fruncido, con cinturón de la misma tela."
+    },
+    {
+      "id": 134,
+      "slug": "jean-gastado",
+      "name": "Jean Gastado",
+      "cat": "Jeans",
+      "price": 155,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#5A7391"
+      ],
+      "colorName": "Azul",
+      "stage": "#F2A0B0",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "jean-gastado.jpg",
+        "jean-gastado-detalle.jpg"
+      ],
+      "desc": "Pitillo de tiro alto con roturas en la rodilla."
+    },
+    {
+      "id": 135,
+      "slug": "jean-pitillo",
+      "name": "Jean Pitillo",
+      "cat": "Jeans",
+      "price": 149,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#2B3950"
+      ],
+      "colorName": "Azul oscuro",
+      "stage": "#D3DE6E",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario",
+        "Oficina"
+      ],
+      "img": [
+        "jean-pitillo.jpg",
+        "jean-pitillo-detalle.jpg"
+      ],
+      "desc": "Pitillo oscuro con elasticidad, liso y sin roturas."
+    },
+    {
+      "id": 136,
+      "slug": "falda-lunares",
+      "name": "Falda Lunares",
+      "cat": "Faldas y shorts",
+      "price": 139,
+      "old": null,
+      "badge": "new",
+      "colors": [
+        "#A3182F"
+      ],
+      "colorName": "Rojo",
+      "stage": "#F2A0B0",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Paseo",
+        "Fiesta"
+      ],
+      "img": [
+        "falda-lunares.jpg",
+        "falda-lunares-2.jpg",
+        "falda-lunares-detalle.jpg"
+      ],
+      "cut": "falda-lunares.webp",
+      "desc": "Larga y evasé, abotonada al frente y con abertura."
+    },
+    {
+      "id": 137,
+      "slug": "falda-azulejo",
+      "name": "Falda Azulejo",
+      "cat": "Faldas y shorts",
+      "price": 149,
+      "old": 189,
+      "badge": "sale",
+      "colors": [
+        "#3E5C99"
+      ],
+      "colorName": "Azul",
+      "stage": "#F5C935",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Paseo",
+        "Playa"
+      ],
+      "img": [
+        "falda-azulejo.jpg",
+        "falda-azulejo-detalle.jpg"
+      ],
+      "desc": "A media pierna, con flores azules y cenefa en el ruedo."
+    },
+    {
+      "id": 138,
+      "slug": "falda-denim-blanca",
+      "name": "Falda Denim Blanca",
+      "cat": "Faldas y shorts",
+      "price": 119,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#F4F1EC"
+      ],
+      "colorName": "Blanco",
+      "stage": "#9CC3E6",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Oficina",
+        "Diario"
+      ],
+      "img": [
+        "falda-denim-blanca.jpg",
+        "falda-denim-blanca-detalle.jpg"
+      ],
+      "desc": "Recta a la rodilla, con ruedo deshilachado."
+    },
+    {
+      "id": 139,
+      "slug": "falda-botones",
+      "name": "Falda Botones",
+      "cat": "Faldas y shorts",
+      "price": 99,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#F4F1EC"
+      ],
+      "colorName": "Blanco",
+      "stage": "#F2A65A",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "falda-botones.jpg",
+        "falda-botones-detalle.jpg"
+      ],
+      "desc": "Corta, de línea A, con botones a contraste."
+    },
+    {
+      "id": 140,
+      "slug": "short-rosa-vieja",
+      "name": "Short Rosa Vieja",
+      "cat": "Faldas y shorts",
+      "price": 89,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#DE8790"
+      ],
+      "colorName": "Rosa",
+      "stage": "#B9D6C0",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario",
+        "Playa"
+      ],
+      "img": [
+        "short-rosa-vieja.jpg",
+        "short-rosa-vieja-detalle.jpg"
+      ],
+      "desc": "Denim de color, tiro alto y ruedo deshilachado."
+    },
+    {
+      "id": 141,
+      "slug": "short-denim",
+      "name": "Short Denim",
+      "cat": "Faldas y shorts",
+      "price": 95,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#4D7196"
+      ],
+      "colorName": "Azul",
+      "stage": "#F08A5D",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Diario",
+        "Playa"
+      ],
+      "img": [
+        "short-denim.jpg",
+        "short-denim-detalle.jpg"
+      ],
+      "desc": "Tiro alto con dobladillo vuelto."
+    },
+    {
+      "id": 142,
+      "slug": "short-margaritas",
+      "name": "Short Margaritas",
+      "cat": "Faldas y shorts",
+      "price": 69,
+      "old": 85,
+      "badge": "sale",
+      "colors": [
+        "#D8232A"
+      ],
+      "colorName": "Rojo",
+      "stage": "#9CC3E6",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "tags": [
+        "Playa"
+      ],
+      "img": [
+        "short-margaritas.jpg",
+        "short-margaritas-detalle.jpg"
+      ],
+      "desc": "Ligero, con cordón y flores blancas sobre rojo."
+    },
+    {
+      "id": 143,
+      "slug": "zapato-rubi",
+      "name": "Zapato Rubí",
+      "cat": "Zapatos",
+      "price": 179,
+      "old": null,
+      "badge": "new",
+      "colors": [
+        "#C4142B"
+      ],
+      "colorName": "Rojo",
+      "stage": "#B9D6C0",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "tags": [
+        "Fiesta",
+        "Oficina"
+      ],
+      "img": [
+        "zapato-rubi.jpg",
+        "zapato-rubi-detalle.jpg"
+      ],
+      "cut": "zapato-rubi.webp",
+      "desc": "Punta cerrada, tiras cruzadas y taco ancho."
+    },
+    {
+      "id": 144,
+      "slug": "zapato-compas",
+      "name": "Zapato Compás",
+      "cat": "Zapatos",
+      "price": 189,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#1B1A1C"
+      ],
+      "colorName": "Negro",
+      "stage": "#F2A65A",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "tags": [
+        "Oficina",
+        "Fiesta"
+      ],
+      "img": [
+        "zapato-compas.jpg",
+        "zapato-compas-2.jpg",
+        "zapato-compas-detalle.jpg"
+      ],
+      "desc": "Tira cruzada y taco ancho con dibujo geométrico."
+    },
+    {
+      "id": 145,
+      "slug": "sandalia-oro",
+      "name": "Sandalia Oro",
+      "cat": "Zapatos",
+      "price": 199,
+      "old": 249,
+      "badge": "sale",
+      "colors": [
+        "#C9A862"
+      ],
+      "colorName": "Dorado",
+      "stage": "#C9B8E0",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "tags": [
+        "Fiesta"
+      ],
+      "img": [
+        "sandalia-oro.jpg",
+        "sandalia-oro-2.jpg",
+        "sandalia-oro-detalle.jpg"
+      ],
+      "group": "tiras",
+      "desc": "Tres tiras finas y taco aguja, con acabado metálico."
+    },
+    {
+      "id": 146,
+      "slug": "sandalia-charol",
+      "name": "Sandalia Charol",
+      "cat": "Zapatos",
+      "price": 199,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#1B1A1C"
+      ],
+      "colorName": "Negro",
+      "stage": "#F2A0B0",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "tags": [
+        "Fiesta"
+      ],
+      "img": [
+        "sandalia-charol.jpg",
+        "sandalia-charol-2.jpg",
+        "sandalia-charol-detalle.jpg"
+      ],
+      "group": "tiras",
+      "desc": "Tres tiras finas y taco aguja, en acabado charol."
+    },
+    {
+      "id": 147,
+      "slug": "sandalia-mosaico",
+      "name": "Sandalia Mosaico",
+      "cat": "Zapatos",
+      "price": 189,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#1B1A1C"
+      ],
+      "colorName": "Negro",
+      "stage": "#F5C935",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "tags": [
+        "Fiesta",
+        "Paseo"
+      ],
+      "img": [
+        "sandalia-mosaico.jpg",
+        "sandalia-mosaico-detalle.jpg"
+      ],
+      "desc": "Bloques de color, punta abierta y taco ancho."
+    },
+    {
+      "id": 148,
+      "slug": "sandalia-negra",
+      "name": "Sandalia Negra",
+      "cat": "Zapatos",
+      "price": 139,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#1B1A1C"
+      ],
+      "colorName": "Negro",
+      "stage": "#D3DE6E",
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "tags": [
+        "Diario",
+        "Oficina"
+      ],
+      "img": [
+        "sandalia-negra.jpg",
+        "sandalia-negra-detalle.jpg"
+      ],
+      "desc": "Sin talón, con taco bajo y ancho."
+    },
+    {
+      "id": 149,
+      "slug": "bolso-rojo-coco",
+      "name": "Bolso Rojo Coco",
+      "cat": "Bolsos",
+      "price": 159,
+      "old": null,
+      "badge": "new",
+      "colors": [
+        "#A3182F"
+      ],
+      "colorName": "Rojo",
+      "stage": "#E9C9A6",
+      "sizes": [
+        "Única"
+      ],
+      "tags": [
+        "Fiesta",
+        "Oficina"
+      ],
+      "img": [
+        "bolso-rojo-coco.jpg",
+        "bolso-rojo-coco-detalle.jpg"
+      ],
+      "cut": "bolso-rojo-coco.webp",
+      "group": "coco",
+      "desc": "Mediano, con textura tipo coco y correa larga."
+    },
+    {
+      "id": 150,
+      "slug": "bolso-negro-coco",
+      "name": "Bolso Negro Coco",
+      "cat": "Bolsos",
+      "price": 159,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#1B1A1C"
+      ],
+      "colorName": "Negro",
+      "stage": "#E9C9A6",
+      "sizes": [
+        "Única"
+      ],
+      "tags": [
+        "Fiesta",
+        "Oficina"
+      ],
+      "img": [
+        "bolso-negro-coco.jpg",
+        "bolso-negro-coco-detalle.jpg"
+      ],
+      "group": "coco",
+      "desc": "Mediano, con textura tipo coco y correa larga."
+    },
+    {
+      "id": 151,
+      "slug": "canguro-marfil",
+      "name": "Canguro Marfil",
+      "cat": "Bolsos",
+      "price": 119,
+      "old": 149,
+      "badge": "sale",
+      "colors": [
+        "#EFE6D6"
+      ],
+      "colorName": "Crudo",
+      "stage": "#9CC3E6",
+      "sizes": [
+        "Única"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "canguro-marfil.jpg",
+        "canguro-marfil-detalle.jpg"
+      ],
+      "desc": "Dos cierres y correa ajustable: va cruzado o a la cintura."
+    },
+    {
+      "id": 152,
+      "slug": "billetera-durazno",
+      "name": "Billetera Durazno",
+      "cat": "Bolsos",
+      "price": 79,
+      "old": null,
+      "badge": null,
+      "colors": [
+        "#EDB6A3"
+      ],
+      "colorName": "Rosa",
+      "stage": "#B9D6C0",
+      "sizes": [
+        "Única"
+      ],
+      "tags": [
+        "Diario"
+      ],
+      "img": [
+        "billetera-durazno.jpg",
+        "billetera-durazno-detalle.jpg"
+      ],
+      "desc": "Compacta, con tapa redondeada."
+    }
+  ]
 }

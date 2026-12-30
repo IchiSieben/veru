@@ -3,9 +3,9 @@ import { byId, money, $ } from './data.js';
 import { state, updateBadges, bump, persist } from './store.js';
 import { openDialog, toast, reduced } from './ui.js';
 
-/** Miniatura: recorte sobre su color de escenario. */
+/** Miniatura de la prenda. */
 export const thumbHTML = (p, cls = 'citem__img') =>
-  `<span class="${cls}" style="--stage:${p.stage}"><img class="${p.cutCls}" src="${p.cut}" alt="" loading="lazy" onerror="this.onerror=null;this.className='';this.src=fb(this,'',['${p.stage}'])"></span>`;
+  `<span class="${cls} ph"><img src="${p.thumb}" alt="" loading="lazy" onerror="this.onerror=null;this.src=fb(this,'',['${p.stage}'])"></span>`;
 
 const subtotal = () => state.cart.reduce((s, i) => s + (byId(i.id)?.price || 0) * i.q, 0);
 
@@ -79,7 +79,7 @@ export function renderCart() {
     body.innerHTML = `<div class="cart-empty">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg>
       <p>Tu carrito está vacío.</p>
-      <a class="btn btn--ghost" href="/#prendas" data-close>Ver las prendas</a></div>`;
+      <a class="btn btn--ghost" href="/ropa/">Ver las prendas</a></div>`;
     $('#cartFoot').style.display = 'none';
   } else {
     body.innerHTML = state.cart

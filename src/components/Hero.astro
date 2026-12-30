@@ -1,6 +1,7 @@
 ---
 // Hero-escenario: una prenda a la vez sobre su color. Se cambia con flechas, teclado,
 // arrastre o tocando la tira de colores; fondo, nombre, precio y tallas cambian con ella.
+// Solo entran fotos cortadas arriba (cuello o cintura): cuelgan del borde y se mueven igual.
 import Cut from './Cut.astro';
 import Icon from './Icon.astro';
 import { getBySlug } from '../lib/products.js';
@@ -8,8 +9,8 @@ import { money } from '../lib/format.js';
 import { inkFor, stageVars } from './_stage.js';
 
 const SLUGS = [
-  'vestido-cantuta', 'casaca-inti', 'pantalon-litoral', 'conjunto-solar',
-  'vestido-garua', 'bomber-sillar', 'vestido-jacaranda', 'bolso-puna',
+  'vestido-retama', 'falda-lunares', 'cargo-lila', 'vestido-achiote',
+  'pantalon-selva', 'jean-cielo', 'vestido-molle',
 ];
 const slides = SLUGS.map(getBySlug).filter(Boolean);
 const first = slides[0];
@@ -66,8 +67,8 @@ const split = (name) => {
               file={p.cut}
               alt={i === 0 ? p.name : ''}
               eager={i === 0}
-              widths={[360, 520, 720, 900]}
-              sizes="(max-width:900px) 66vw, 38vw"
+              widths={[360, 520, 720, 960]}
+              sizes="(max-width:899px) 88vw, 46vw"
               draggable="false"
               data-fly
             />
@@ -92,7 +93,7 @@ const split = (name) => {
           tabindex={i === 0 ? 0 : -1}
           style={`--stage:${p.stage}`}
         >
-          <Cut file={p.cut} widths={[96]} sizes="48px" />
+          <Cut file={p.cut} widths={[120]} sizes="48px" />
         </button>
       ))}
     </div>

@@ -1,4 +1,4 @@
-// Ficha de producto: vistas de la galería, talla obligatoria, agregar y barra fija en móvil.
+// Ficha de producto: ampliar fotos, talla obligatoria, agregar y barra fija en móvil.
 import { $ } from './data.js';
 import { addToCart } from './cart.js';
 import { openQuick } from './quickview.js';
@@ -11,19 +11,16 @@ export function initPDP() {
   const sizesBox = $('#pdpSizes');
   const err = $('#pdpSizeErr');
 
-  // Galería: recorte / foto / detalle.
-  const views = [...pdp.querySelectorAll('.pdp__view')];
-  const thumbs = [...pdp.querySelectorAll('.pdp__thumb')];
-  thumbs.forEach((t) =>
-    t.addEventListener('click', () => {
-      views.forEach((v) => (v.hidden = v.dataset.view !== t.dataset.view));
-      thumbs.forEach((x) => x.setAttribute('aria-pressed', x === t));
-    })
-  );
-  // Tocar la foto la abre en grande, con zoom.
-  pdp.querySelectorAll('[data-zoom]').forEach((b) =>
-    b.addEventListener('click', () => openQuick(id, b.dataset.view === 'detalle' ? 1 : 0))
-  );
+  // Tocar una foto la abre en grande, con zoom.
+  const shots = [...pdp.querySelectorAll('[data-zoom]')];
+  shots.forEach((b, n) => b.addEventListener('click', () => openQuick(id, n)));
+
+  // Móvil: las fotos se deslizan y el contador dice en cuál estás.
+  const strip = $('#pdpShots');
+  const count = $('#pdpCount');
+  strip.addEventListener('scroll', () => {
+    count.textContent = `${Math.round(strip.scrollLeft / strip.clientWidth) + 1} / ${shots.length}`;
+  }, { passive: true });
 
   const chosen = () => form.querySelector('input[name=size]:checked')?.value;
 
@@ -40,8 +37,7 @@ export function initPDP() {
       form.querySelector('input[name=size]').focus({ preventScroll: true });
       return;
     }
-    const cutView = pdp.querySelector('.pdp__view[data-view="recorte"]');
-    addToCart(id, size, { from: cutView.hidden ? null : cutView.querySelector('[data-fly]') });
+    addToCart(id, size, { from: pdp.querySelector('[data-fly]') });
   });
 
   const bar = $('#buyBar');

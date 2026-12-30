@@ -17,10 +17,9 @@ const year = new Date().getFullYear();
       <h2>Tienda</h2>
       <ul>
         {categories.map((c) => (
-          <li><a href={`/?cat=${encodeURIComponent(c.name)}#prendas`}>{c.name}</a></li>
+          <li><a href={`/ropa/${c.slug}/`}>{c.name}</a></li>
         ))}
-        <li><a href="/?oferta=1#prendas">Ofertas</a></li>
-        <li><a href="/arma-tu-look/">Arma tu look</a></li>
+        <li><a href="/ropa/?oferta=1">Ofertas</a></li>
       </ul>
     </nav>
 
@@ -41,6 +40,6 @@ const year = new Date().getFullYear();
       Tienda de demostración · diseñada por
       <a href="https://ichisieben.dev" rel="noopener">IchiSieben</a>
     </p>
-    <p>© {year} verú. Marca y catálogo ficticios; las fotos son de banco de imágenes.</p>
+    <p>© {year} verú. Marca y catálogo ficticios. Fotos de <a href="https://unsplash.com/@enginakyurt" rel="noopener">Engin Akyurt</a> en Unsplash.</p>
   </div>
 </footer>

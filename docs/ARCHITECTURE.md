@@ -7,10 +7,10 @@ outgrows being static.
 
 ```
 src/data/          Products as data. The single source of truth at build time.
-src/pages/         index · producto/[slug] · arma-tu-look · checkout · pedido-confirmado
+src/pages/         index · ropa/[cat] · producto/[slug] · checkout · pedido-confirmado
 src/layouts/       Base.astro — shell, meta, dialogs
-src/scripts/       hero · catalog · search · cart · checkout · look · favs
-src/assets/cut/    Background-free cutouts, one per product
+src/scripts/       hero · catalog · search · cart · checkout · favs
+src/assets/cut/    Background-free cutouts for the cover and category tiles
 ```
 
 Astro renders every page at build. The only JavaScript that ships is the modules in

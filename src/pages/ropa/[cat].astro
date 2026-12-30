@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import Catalog from '../../components/Catalog.astro';
+import { categories } from '../../lib/products.js';
+
+export const getStaticPaths = () => categories.map((cat) => ({ params: { cat: cat.slug }, props: { cat } }));
+const { cat } = Astro.props;
+---
+<Base title={`${cat.name} · verú`} description={`${cat.name} de mujer en verú, con filtro por talla, color y precio.`}>
+  <Catalog cat={cat} />
+</Base>

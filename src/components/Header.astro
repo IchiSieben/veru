@@ -1,6 +1,8 @@
 ---
 import BrandMark from './BrandMark.astro';
 import Icon from './Icon.astro';
+import { categories } from '../lib/products.js';
+const here = Astro.url.pathname;
 // Aviso de demo + barra de navegación. En la home toma el color del escenario del hero
 // (variables --hero-stage / --hero-ink) hasta que el scroll lo deja atrás.
 ---
@@ -13,10 +15,10 @@ import Icon from './Icon.astro';
     <a href="/" class="brand" aria-label="verú, ir al inicio"><BrandMark /></a>
 
     <ul class="nav__menu">
-      <li><a href="/#prendas">Prendas</a></li>
-      <li><a href="/?oferta=1#prendas">Ofertas</a></li>
-      <li><a href="/arma-tu-look/">Arma tu look</a></li>
-      <li><a href="/#ayuda" data-info="envios">Envíos y cambios</a></li>
+      {categories.map((c) => (
+        <li><a href={`/ropa/${c.slug}/`} aria-current={here === `/ropa/${c.slug}/` ? 'page' : undefined}>{c.name}</a></li>
+      ))}
+      <li><a href="/ropa/?oferta=1">Ofertas</a></li>
     </ul>
 
     <div class="nav__actions">

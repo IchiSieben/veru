@@ -2,22 +2,18 @@ import data from '../data/products.json';
 
 export const products = data.products;
 export const categories = data.categories;
-export const lookbook = data.lookbook;
-export const instagram = data.instagram;
-export const media = data.media;
-
-/** Categorías para los chips del catálogo: "Todos" + únicas en orden de aparición. */
-export const chipCategories = ['Todos', ...new Set(products.map((p) => p.cat))];
 
 export const getBySlug = (slug) => products.find((p) => p.slug === slug);
-export const getById = (id) => products.find((p) => p.id === id);
-export const byCat = (cat) => products.filter((p) => p.cat === cat);
+export const getByCut = (file) => products.find((p) => p.cut === file);
+export const catSlug = (name) => categories.find((c) => c.name === name).slug;
 
-/** Productos relacionados (misma categoría, excluyendo el actual). */
+/** La misma prenda en otros colores (incluye la propia). Vacío si solo hay uno. */
+export const variants = (p) => (p.group ? products.filter((x) => x.cat === p.cat && x.group === p.group) : []);
+
+/** Prendas relacionadas: misma categoría, sin repetir la propia ni sus otros colores. */
 export function related(slug, limit = 4) {
   const p = getBySlug(slug);
-  if (!p) return [];
-  const same = products.filter((x) => x.cat === p.cat && x.slug !== slug);
-  const rest = products.filter((x) => x.cat !== p.cat && x.slug !== slug);
-  return [...same, ...rest].slice(0, limit);
+  const own = new Set([p, ...variants(p)]);
+  const rest = products.filter((x) => !own.has(x));
+  return [...rest.filter((x) => x.cat === p.cat), ...rest.filter((x) => x.cat !== p.cat)].slice(0, limit);
 }
