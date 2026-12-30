@@ -1,7 +1,7 @@
 ---
 import BrandMark from './BrandMark.astro';
 import { categories } from '../lib/products.js';
-import { waLink } from '../config.js';
+import { SITE, waLink } from '../config.js';
 const wa = waLink('Hola, verú. Tengo una consulta.');
 const year = new Date().getFullYear();
 ---
@@ -31,7 +31,7 @@ const year = new Date().getFullYear();
         <li><a href="/#ayuda" data-info="cambios">Cambios y devoluciones</a></li>
         <li><a href="/#ayuda" data-info="tallas">Guía de tallas</a></li>
         <li><a href="/#ayuda" data-info="cuidado">Cuidado de las prendas</a></li>
-        <li><a href={wa} target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li>
+        {!SITE.demo && <li><a href={wa} target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li>}
       </ul>
     </nav>
   </div>

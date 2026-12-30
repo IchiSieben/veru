@@ -169,6 +169,15 @@ export function initCheckout() {
   renderSummary();
   setupPayments();
 
+  // Al corregir un dato, su aviso desaparece.
+  form.addEventListener('input', (e) => {
+    const f = e.target.closest('.field.invalid');
+    if (!f) return;
+    f.classList.remove('invalid');
+    e.target.removeAttribute('aria-invalid');
+    f.querySelector('.err').textContent = '';
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!state.cart.length) return;

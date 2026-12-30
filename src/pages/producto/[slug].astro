@@ -7,7 +7,7 @@ import Icon from '../../components/Icon.astro';
 import { products, related as relatedFn } from '../../lib/products.js';
 import { img } from '../../lib/images.js';
 import { money, discountPct } from '../../lib/format.js';
-import { waLink } from '../../config.js';
+import { SITE, waLink } from '../../config.js';
 import { stageVars } from '../../components/_stage.js';
 
 export async function getStaticPaths() {
@@ -145,7 +145,7 @@ const jsonLd = {
         <li>30 días para cambiar de talla o devolver.</li>
         <li>Pagas con Yape, Plin, transferencia o contra entrega.</li>
       </ul>
-      <a class="arrow-link" href={waHref} target="_blank" rel="noopener"><Icon name="wa" size={18} /> Pregunta por WhatsApp</a>
+      {!SITE.demo && <a class="arrow-link" href={waHref} target="_blank" rel="noopener"><Icon name="wa" size={18} /> Pregunta por WhatsApp</a>}
 
       <div class="acc">
         <details open>

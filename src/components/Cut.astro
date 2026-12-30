@@ -19,12 +19,15 @@ const meta = cut(file);
 let ws = widths.filter((w) => w < meta.width);
 if (ws.length < widths.length) ws.push(meta.width);
 const cls = `${await cutClass(file)} ${extra}`.trim();
+// Un recorte alto y angosto ocupa menos ancho que su marco: se pide una imagen de ese ancho real.
+const factor = /cover/.test(cls) ? 1 : Math.min(1, meta.width / meta.height / 0.72);
+const realSizes = sizes.replace(/([\d.]+)(vw|px)(?!\s*\))/g, (_, n, u) => `${Math.ceil(n * factor)}${u}`);
 ---
 <Image
   src={meta}
   alt={alt}
   widths={ws}
-  sizes={sizes}
+  sizes={realSizes}
   class={cls}
   loading={eager ? 'eager' : 'lazy'}
   decoding={eager ? 'sync' : 'async'}

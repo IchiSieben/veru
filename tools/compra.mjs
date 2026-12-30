@@ -1,0 +1,38 @@
+// Prueba de punta a punta: hero → catálogo → carrito → pago → confirmación, en móvil y computadora.
+// Uso: npm run build && npx astro preview --port 4501 & node tools/compra.mjs [url] [carpeta-capturas]
+import { chromium } from 'playwright';
+const [, , B = 'http://localhost:4501', OUT] = process.argv;
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+let fails = 0;
+const ok = (c, m) => { if (!c) fails++; console.log(c ? '  ok  ' : '  FALLA', m); };
+for (const [n, w, h] of [['movil', 390, 844], ['escritorio', 1440, 900]]) {
+  console.log(n);
+  const p = await (await b.newContext({ viewport: { width: w, height: h }, isMobile: n === 'movil', hasTouch: n === 'movil', reducedMotion: 'reduce' })).newPage();
+  const errs = []; const popups = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  p.on('popup', (x) => popups.push(x.url()));
+  const shot = (k) => OUT && p.screenshot({ path: `${OUT}/${n}_${k}.png` });
+  await p.goto(B + '/', { waitUntil: 'load' }); await p.waitForTimeout(500); await shot('hero');
+  await p.locator('#heroPicker .hpick').nth(1).click(); await p.waitForTimeout(300);
+  ok((await p.locator('#heroPicker .hpick').nth(1).getAttribute('aria-selected')) === 'true', 'cambia la prenda de la portada');
+  await p.goto(B + '/?cat=Vestidos#prendas'); await p.waitForTimeout(400);
+  ok((await p.locator('#grid .card:not([hidden])').count()) === 6, 'filtro por enlace: 6 vestidos'); await shot('catalogo');
+  await p.locator('.card[data-id="3"] [data-add]').first().click(); await p.waitForTimeout(600);
+  ok((await p.textContent('#cartBadge')).trim() === '1', 'agregar con un toque');
+  await p.click('#cartBtn'); await p.waitForTimeout(400); await shot('carrito');
+  await p.click('#cartCheckout'); await p.waitForURL('**/checkout*'); await p.waitForTimeout(400);
+  await p.click('#coSubmit');
+  ok((await p.locator('.field.invalid').count()) === 4, 'avisa los 4 datos que faltan');
+  await p.fill('#co-name', 'Prueba <b>Demo</b>'); await p.fill('#co-phone', '123'); await p.fill('#co-district', 'Miraflores<i>'); await p.fill('#co-address', 'Calle de prueba 123');
+  await p.click('#coSubmit'); ok(await p.locator('.field.invalid #co-phone').count(), 'rechaza un celular inválido');
+  await p.fill('#co-phone', '+51 987 654 321'); await shot('pago');
+  await p.click('#coSubmit'); await p.waitForURL('**/pedido-confirmado*'); await p.waitForTimeout(400);
+  const t = await p.textContent('#okBubble');
+  ok(t.includes('Vestido Cantuta') && t.includes('Total: S/215'), 'mensaje del pedido con total correcto');
+  ok((await p.locator('#okBox i').count()) === 0, 'los datos escritos no se interpretan como HTML');
+  ok(popups.length === 0, 'la demo no abre WhatsApp a nadie'); await shot('confirmado');
+  ok((await p.evaluate(() => JSON.parse(localStorage['veru.cart']).length)) === 0, 'carrito vacío al terminar');
+  ok(!errs.length, 'sin errores de consola ' + errs.join(' | '));
+}
+await b.close(); process.exit(fails ? 1 : 0);
