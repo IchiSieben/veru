@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config.js';
+import '../styles/checkout.css';
+---
+<Base title="Pedido confirmado · HUALCA" description="Tu pedido en HUALCA quedó registrado." noindex bare>
+  <section class="wrap ok" id="okRoot">
+    <header class="ok-head">
+      <span class="ok-mark" data-ok-order><Icon name="check" size={30} /></span>
+      <h1 id="okTitle">{SITE.demo ? 'Pedido de prueba listo' : 'Gracias por tu pedido'}</h1>
+      <p id="okIntro"></p>
+      <dl class="ok-facts" data-ok-order>
+        <div><dt>Código</dt><dd id="okCode">—</dd></div>
+        <div><dt>{SITE.demo ? 'Llegaría el' : 'Llega el'}</dt><dd id="okEta">—</dd></div>
+      </dl>
+    </header>
+
+    <div class="ok-cols" data-ok-order>
+      <section aria-labelledby="okMsgT">
+        <h2 id="okMsgT"><Icon name="wa" size={18} /> {SITE.demo ? 'Lo que recibiría la tienda por WhatsApp' : 'Tu mensaje de WhatsApp'}</h2>
+        <div class="ok-chat"><p class="ok-bubble" id="okBubble"></p></div>
+      </section>
+      <section aria-labelledby="okBoxT">
+        <h2 id="okBoxT">Resumen</h2>
+        <div id="okBox"></div>
+        <p class="ok-pay" id="okPay"></p>
+      </section>
+    </div>
+
+    <div class="ok-actions">
+      <a class="btn btn--solid btn--lg" href="/tienda/">Seguir comprando</a>
+      {!SITE.demo && <a class="btn btn--line btn--lg" id="okWa" data-ok-order target="_blank" rel="noopener">Reenviar por WhatsApp</a>}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,145 @@
+---
+// Capas de la tienda. Son <dialog> nativos: el navegador atrapa el foco, cierra con Escape y devuelve el foco.
+import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
+import { categories, img } from '../lib/catalogo.js';
+import { SITE, SIZE_TYPES, DISTRICTS, ZONES } from '../config.js';
+const zoneGroups = Object.entries(ZONES).map(([k, z]) => ({ ...z, list: Object.keys(DISTRICTS).filter((d) => DISTRICTS[d] === k) }));
+---
+<!-- menú (celular) -->
+<dialog class="sheet sheet--left" id="menuDrawer" aria-labelledby="menuTitle">
+  <div class="sheet__in">
+    <header class="sheet__head"><h2 id="menuTitle">Menú</h2><button class="ibtn" type="button" data-close aria-label="Cerrar"><Icon name="close" /></button></header>
+    <nav class="sheet__body mnav" aria-label="Menú">
+      {categories.map((c) => (
+        <a class="mnav__cat" href={`/tienda/${c.slug}/`}>
+          <span class="mnav__pic"><Image src={img(c.cover)} alt="" widths={[120]} sizes="56px" loading="lazy" style={`object-position:${c.pos}`} /></span>{c.name}
+        </a>
+      ))}
+      <a class="mnav__row" href="/tienda/">Toda la tienda</a>
+      <a class="mnav__row" href="/tienda/?novedades=1">Novedades</a>
+      <a class="mnav__row mnav__row--clay" href="/tienda/?oferta=1">Ofertas</a>
+      <a class="mnav__row" href="/#looks">Looks completos</a>
+      <a class="mnav__sub" href="/ayuda/#envios">Envíos y tiempos</a>
+      <a class="mnav__sub" href="/ayuda/#cambios">Cambios y devoluciones</a>
+      <a class="mnav__sub" href="/ayuda/#tallas">Guía de tallas</a>
+    </nav>
+  </div>
+</dialog>
+
+<!-- favoritos -->
+<dialog class="sheet" id="favDrawer" aria-labelledby="favTitle">
+  <div class="sheet__in">
+    <header class="sheet__head"><h2 id="favTitle">Favoritos</h2><button class="ibtn" type="button" data-close aria-label="Cerrar"><Icon name="close" /></button></header>
+    <div class="sheet__body" id="favBody"></div>
+  </div>
+</dialog>
+
+<!-- carrito -->
+<dialog class="sheet" id="cartDrawer" aria-labelledby="cartTitle">
+  <div class="sheet__in">
+    <header class="sheet__head"><h2 id="cartTitle">Tu carrito <small data-cart-count-text></small></h2><button class="ibtn" type="button" data-close aria-label="Cerrar"><Icon name="close" /></button></header>
+    <div class="shipbar" id="shipBar" hidden>
+      <p id="shipMsg" role="status" aria-live="polite"></p>
+      <div class="shipbar__track" aria-hidden="true"><div class="shipbar__fill" id="shipFill"></div></div>
+    </div>
+    <div class="sheet__body" id="cartBody"></div>
+    <footer class="sheet__foot" id="cartFoot" hidden>
+      <label class="shipsel">
+        <span><Icon name="truck" size={18} /> Enviar a</span>
+        <select data-district aria-label="Distrito de entrega">
+          <option value="">Elige tu distrito</option>
+          {zoneGroups.map((z) => <optgroup label={z.name}>{z.list.map((d) => <option>{d}</option>)}</optgroup>)}
+        </select>
+      </label>
+      <p class="shipsel__out" data-ship-out></p>
+      <div class="sumrow"><span>Subtotal</span><b id="cartSubtotal">S/0</b></div>
+      <div class="sumrow"><span>Envío</span><b id="cartShip">—</b></div>
+      <div class="sumrow sumrow--total"><span>Total</span><b id="cartTotal">S/0</b></div>
+      <a href="/checkout/" class="btn btn--solid btn--block">Finalizar compra</a>
+    </footer>
+  </div>
+</dialog>
+
+<!-- buscador -->
+<dialog class="search" id="searchDialog" aria-label="Buscar prendas">
+  <div class="search__in wrap">
+    <form class="search__form" id="searchForm" role="search" action="/tienda/" method="get">
+      <Icon name="search" />
+      <label class="sr" for="searchInput">Buscar prendas</label>
+      <input id="searchInput" name="q" type="search" placeholder="Busca polo, casaca, negro, oficina…" autocomplete="off" enterkeyhint="search" />
+      <button class="ibtn" type="button" data-close aria-label="Cerrar buscador"><Icon name="close" /></button>
+    </form>
+    <div class="search__hints" id="searchHints">
+      <span>Lo más buscado</span>
+      {['polo', 'casaca', 'negro', 'verano', 'oficina', 'short'].map((t) => <button class="chip" type="button" data-hint={t}>{t}</button>)}
+    </div>
+    <p class="search__count" id="searchCount" role="status" aria-live="polite"></p>
+    <ul class="search__results" id="searchResults"></ul>
+  </div>
+</dialog>
+
+<!-- mi talla -->
+<dialog class="sheet sheet--center" id="sizeDialog" aria-labelledby="sizeTitle">
+  <div class="sheet__in">
+    <header class="sheet__head"><h2 id="sizeTitle">Mi talla</h2><button class="ibtn" type="button" data-close aria-label="Cerrar"><Icon name="close" /></button></header>
+    <div class="sheet__body mysize">
+      <p class="mysize__lead">Guárdala una vez. Desde ahí, cada prenda se agrega con un solo toque y la tienda te avisa si tu talla está agotada.</p>
+      {(['top', 'pant', 'shoe'] as const).map((k) => (
+        <fieldset class="mysize__row">
+          <legend>{SIZE_TYPES[k].label}</legend>
+          <div class="sizes" data-mysize={k}>
+            {SIZE_TYPES[k].sizes.map((s) => <button type="button" data-size={s} aria-pressed="false">{s}</button>)}
+          </div>
+        </fieldset>
+      ))}
+      <details class="calc">
+        <summary>No sé mi talla: calcúlala <Icon name="down" size={16} /></summary>
+        <form class="calc__form" id="calcForm">
+          <label>Estatura (cm)<input name="h" type="number" inputmode="numeric" min="140" max="210" placeholder="172" required /></label>
+          <label>Peso (kg)<input name="w" type="number" inputmode="numeric" min="40" max="160" placeholder="74" required /></label>
+          <fieldset class="calc__fit">
+            <legend>¿Cómo te gusta la ropa?</legend>
+            <label><input type="radio" name="fit" value="-1" /> Al cuerpo</label>
+            <label><input type="radio" name="fit" value="0" checked /> Normal</label>
+            <label><input type="radio" name="fit" value="1" /> Holgada</label>
+          </fieldset>
+          <button class="btn btn--line btn--block" type="submit">Calcular mi talla</button>
+          <p class="calc__out" id="calcOut" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+      <div class="mysize__foot">
+        <button class="btn btn--solid btn--block" type="button" id="sizeSave">Guardar mi talla</button>
+        <button class="linkbtn" type="button" id="sizeClear">Borrar mi talla</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- hoja de compra rápida: tallas grandes, al alcance del pulgar -->
+<dialog class="sheet sheet--bottom" id="quickSheet" aria-labelledby="quickName">
+  <div class="sheet__in">
+    <div class="quick">
+      <a class="quick__pic" id="quickLink" href="/"><img id="quickImg" alt="" width="160" height="213" /></a>
+      <div class="quick__info">
+        <h2 id="quickName"></h2>
+        <p class="quick__price" id="quickPrice"></p>
+        <p class="quick__color" id="quickColor"></p>
+      </div>
+      <button class="ibtn quick__close" type="button" data-close aria-label="Cerrar"><Icon name="close" /></button>
+    </div>
+    <div class="quick__colors" id="quickColors" role="group" aria-label="Colores"></div>
+    <p class="quick__label"><span>Elige tu talla</span><button class="linkbtn" type="button" data-open="#sizeDialog">Guardar mi talla</button></p>
+    <div class="sizes sizes--lg" id="quickSizes" role="group" aria-label="Tallas"></div>
+    <a class="quick__more" id="quickMore" href="/">Ver la prenda completa <Icon name="right" size={16} /></a>
+  </div>
+</dialog>
+
+<!-- ampliar foto -->
+<dialog class="zoom" id="zoomDialog" aria-label="Foto ampliada">
+  <button class="ibtn zoom__close" type="button" data-close aria-label="Cerrar"><Icon name="close" /></button>
+  <div class="zoom__scroll" id="zoomScroll"><img id="zoomImg" alt="" /></div>
+  <p class="zoom__hint">Arrastra para recorrer la foto</p>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

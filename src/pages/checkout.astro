@@ -1,0 +1,131 @@
+---
+// Finalizar compra en una sola página: datos, entrega y pago. La lógica está en scripts/checkout.js.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, ZONES, DISTRICTS } from '../config.js';
+import '../styles/checkout.css';
+
+const zoneGroups = Object.entries(ZONES).map(([k, z]) => ({ ...z, list: Object.keys(DISTRICTS).filter((d) => DISTRICTS[d] === k) }));
+const pays = [
+  { value: 'Yape', text: 'Desde tu app, al instante.' },
+  { value: 'Plin', text: 'Desde tu app, al instante.' },
+  { value: 'Transferencia', text: `Cuenta ${SITE.bank.name} o CCI desde otro banco.` },
+  { value: 'Contra entrega', text: 'Pagas al recibir. Solo Lima y Callao.' },
+];
+---
+<Base title="Finalizar compra · HUALCA" description="Finaliza tu compra en HUALCA." noindex bare>
+  <section class="wrap co-empty" id="coEmpty" hidden>
+    <h1>Tu carrito está vacío</h1>
+    <p>Agrega una prenda y vuelve para terminar tu pedido.</p>
+    <a class="btn btn--solid" href="/tienda/">Ver la tienda</a>
+  </section>
+
+  <form class="wrap co" id="coForm" novalidate>
+    <header class="co-head">
+      <h1>Finalizar compra</h1>
+      {SITE.demo && <p class="co-demo">Tienda de demostración: puedes terminar el pedido con datos inventados. No se cobra ni se envía nada, y lo que escribas queda solo en tu navegador.</p>}
+    </header>
+
+    <!-- Resumen: plegable arriba en celular, fijo a la derecha en computadora -->
+    <aside class="co-side" aria-label="Resumen del pedido">
+      <details class="co-sum" id="coSummary">
+        <summary>
+          <span>Tu pedido <small id="coCount"></small></span>
+          <b data-co-total>S/0</b>
+          <Icon name="down" size={18} />
+        </summary>
+        <div class="co-sum__in">
+          <h2 class="co-sum__title">Tu pedido</h2>
+          <div id="coLines"></div>
+          <div class="co-totals">
+            <div><span>Subtotal</span><b id="coSubtotal">S/0</b></div>
+            <div><span>Envío</span><b id="coShip">Elige tu distrito</b></div>
+            <div class="co-totals__grand"><span data-co-total-label>Total</span><b data-co-total>S/0</b></div>
+          </div>
+        </div>
+      </details>
+      <div class="co-side__cta">
+        <button class="btn btn--solid btn--block btn--lg" type="submit">Confirmar pedido</button>
+        <p>{SITE.demo ? 'Al confirmar verás el mensaje que recibiría la tienda por WhatsApp.' : 'Al confirmar se abre WhatsApp con el detalle de tu pedido.'}</p>
+      </div>
+    </aside>
+
+    <div class="co-main">
+      <section class="co-block" aria-labelledby="coT1">
+        <h2 id="coT1"><i>1</i> Tus datos</h2>
+        <div class="co-field">
+          <label for="co-name">Nombre completo</label>
+          <input id="co-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required aria-describedby="co-name-err" />
+          <p class="co-err" id="co-name-err" role="alert"></p>
+        </div>
+        <div class="co-row">
+          <div class="co-field">
+            <label for="co-phone">Celular con WhatsApp</label>
+            <input id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="987 654 321" required aria-describedby="co-phone-err" />
+            <p class="co-err" id="co-phone-err" role="alert"></p>
+          </div>
+          <div class="co-field">
+            <label for="co-email">Correo <small>(opcional)</small></label>
+            <input id="co-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com" aria-describedby="co-email-err" />
+            <p class="co-err" id="co-email-err" role="alert"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="co-block" aria-labelledby="coT2">
+        <h2 id="coT2"><i>2</i> Entrega</h2>
+        <div class="co-field co-field--select">
+          <label for="co-district">Distrito o ciudad</label>
+          <select id="co-district" name="district" data-district autocomplete="address-level2" required aria-describedby="co-district-err">
+            <option value="">Elige tu distrito</option>
+            {zoneGroups.map((z) => <optgroup label={z.name}>{z.list.map((d) => <option>{d}</option>)}</optgroup>)}
+          </select>
+          <Icon name="down" size={18} />
+          <p class="co-err" id="co-district-err" role="alert"></p>
+        </div>
+        <div class="co-field" id="coCityField" hidden>
+          <label for="co-city">¿Qué ciudad?</label>
+          <input id="co-city" name="city" type="text" autocapitalize="words" enterkeyhint="next" placeholder="Ej. Tacna" required aria-describedby="co-city-err" />
+          <p class="co-err" id="co-city-err" role="alert"></p>
+        </div>
+        <div class="co-field">
+          <label for="co-address">Dirección</label>
+          <input id="co-address" name="address" type="text" autocomplete="street-address" enterkeyhint="next" placeholder="Calle, número, dpto." required aria-describedby="co-address-err" />
+          <p class="co-err" id="co-address-err" role="alert"></p>
+        </div>
+        <div class="co-field">
+          <label for="co-ref">Referencia <small>(opcional)</small></label>
+          <input id="co-ref" name="ref" type="text" autocomplete="off" enterkeyhint="done" placeholder="Frente al parque, portón negro…" />
+        </div>
+        <div class="co-eta"><Icon name="truck" /><p data-ship-out data-ship-long role="status">Elige tu distrito y te decimos qué día llega.</p></div>
+      </section>
+
+      <section class="co-block" aria-labelledby="coT3">
+        <h2 id="coT3"><i>3</i> Pago</h2>
+        <div class="co-pays" id="coPays" role="radiogroup" aria-labelledby="coT3">
+          {pays.map((p, i) => (
+            <label class="co-pay">
+              <input type="radio" name="pay" value={p.value} checked={i === 0} aria-describedby={p.value === 'Contra entrega' ? 'coPayNote' : undefined} />
+              <span><b>{p.value}</b><small>{p.text}</small></span>
+            </label>
+          ))}
+        </div>
+        <p class="co-paynote" id="coPayNote" role="status"></p>
+        {!SITE.demo && (
+          <>
+            <p class="co-paydetail" data-pay="Yape" hidden>Yapea al <b>{SITE.yape.number}</b> ({SITE.yape.name}) y envíanos la captura por WhatsApp.</p>
+            <p class="co-paydetail" data-pay="Plin" hidden>Plinea al <b>{SITE.plin.number}</b> ({SITE.plin.name}) y envíanos la captura por WhatsApp.</p>
+            <p class="co-paydetail" data-pay="Transferencia" hidden>{SITE.bank.name} · Cuenta <b>{SITE.bank.account}</b> · CCI <b>{SITE.bank.cci}</b> · Titular {SITE.bank.holder}. Envíanos la constancia por WhatsApp.</p>
+            <p class="co-paydetail" data-pay="Contra entrega" hidden>Pagas en efectivo o con Yape cuando recibes tu pedido.</p>
+          </>
+        )}
+      </section>
+    </div>
+
+    <!-- Barra fija (solo celular) -->
+    <div class="co-bar">
+      <p><span data-co-total-label>Total</span><b data-co-total>S/0</b></p>
+      <button class="btn btn--solid" type="submit">Confirmar pedido</button>
+    </div>
+  </form>
+</Base>

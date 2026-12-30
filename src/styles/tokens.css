@@ -1,0 +1,33 @@
+/* Identidad de HUALCA: papel cálido, tinta café, acento arcilla. Serif para titulares, grotesca para lo demás. */
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  --paper: #f5f0e7;
+  --paper-2: #ebe3d5;
+  --paper-3: #dfd4c1;
+  --card: #fbf8f2;
+  --ink: #1f1a16;
+  --ink-2: #5d534a;
+  --ink-3: #8b8076;
+  --line: #d6cab8;
+  --clay: #a9482a;
+  --clay-dark: #8a3a21;
+  --olive: #565c43;
+  --ok: #3d6a48;
+  --err: #a3341f;
+
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --wrap: 1440px;
+  --pad: clamp(16px, 3.2vw, 44px);
+  --head-h: 64px;
+  --tab-h: 0px;
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --t: 0.28s;
+}
+@media (max-width: 899px) {
+  :root { --head-h: 56px; --tab-h: calc(58px + env(safe-area-inset-bottom, 0px)); }
+}

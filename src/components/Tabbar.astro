@@ -1,0 +1,12 @@
+---
+// Barra inferior en celular: lo principal queda al alcance del pulgar, como en una app.
+import Icon from './Icon.astro';
+const here = Astro.url.pathname;
+---
+<nav class="tabbar" aria-label="Accesos rápidos">
+  <a href="/" aria-current={here === '/' ? 'page' : undefined}><Icon name="home" /><span>Inicio</span></a>
+  <a href="/tienda/" aria-current={here.startsWith('/tienda') ? 'page' : undefined}><Icon name="grid" /><span>Tienda</span></a>
+  <button type="button" data-open="#sizeDialog"><Icon name="ruler" /><span data-mysize-label>Mi talla</span></button>
+  <button type="button" data-open="#favDrawer"><Icon name="heart" /><span>Favoritos</span><i class="dot" data-fav-count></i></button>
+  <button type="button" data-open="#cartDrawer" id="cartTab"><Icon name="bag" /><span>Carrito</span><i class="dot" data-cart-count></i></button>
+</nav>

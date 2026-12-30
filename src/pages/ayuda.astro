@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, ZONES, DISTRICTS, SIZE_TYPES } from '../config.js';
+import '../styles/checkout.css';
+
+const zones = Object.entries(ZONES).map(([k, z]) => ({ ...z, list: Object.keys(DISTRICTS).filter((d) => DISTRICTS[d] === k) }));
+const sections = [
+  { id: 'envios', name: 'Envíos y tiempos' },
+  { id: 'cambios', name: 'Cambios y devoluciones' },
+  { id: 'tallas', name: 'Guía de tallas' },
+  { id: 'pagos', name: 'Formas de pago' },
+];
+// Medidas en centímetros, en el mismo orden que las tallas de config.js.
+const tables = [
+  { title: 'Prendas de arriba', sizes: SIZE_TYPES.top.sizes, cols: [['Pecho', ['96', '102', '108', '114']], ['Largo', ['68', '70', '72', '74']]] },
+  { title: 'Pantalones', sizes: SIZE_TYPES.pant.sizes, cols: [['Cintura', ['74', '79', '84', '89', '94']]] },
+  { title: 'Calzado', sizes: SIZE_TYPES.shoe.sizes, cols: [['Largo de pie', ['25.0', '25.7', '26.3', '27.0', '27.7', '28.3']]] },
+] as { title: string; sizes: string[]; cols: [string, string[]][] }[];
+---
+<Base title="Ayuda · HUALCA" description="Envíos, cambios, guía de tallas y formas de pago de HUALCA.">
+  <div class="wrap help">
+    <header class="help-head">
+      <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><i>/</i><span>Ayuda</span></nav>
+      <h1>Ayuda</h1>
+    </header>
+
+    <nav class="help-nav" aria-label="Temas de ayuda">
+      {sections.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}
+    </nav>
+
+    <div class="help-body">
+      <section class="help-sec" id="envios" aria-labelledby="hEnvios">
+        <h2 id="hEnvios">Envíos y tiempos</h2>
+        <p>El envío es gratis si tu compra llega a S/{SITE.freeShippingFrom}. Si no, pagas según tu distrito.</p>
+        <div class="help-ship">
+          <label for="helpDistrict">¿Cuándo llega a tu distrito?</label>
+          <div class="co-field co-field--select">
+            <select id="helpDistrict" data-district>
+              <option value="">Elige tu distrito</option>
+              {zones.map((z) => <optgroup label={z.name}>{z.list.map((d) => <option>{d}</option>)}</optgroup>)}
+            </select>
+            <Icon name="down" size={18} />
+          </div>
+          <p data-ship-out data-ship-long role="status"></p>
+        </div>
+        <table class="help-table">
+          <caption class="sr">Costo y tiempo de envío por zona</caption>
+          <thead><tr><th scope="col">Zona</th><th scope="col">Costo</th><th scope="col">Llega en</th></tr></thead>
+          <tbody>
+            {zones.map((z) => (
+              <tr>
+                <th scope="row">{z.name}<small>{z.list.join(', ')}</small></th>
+                <td>S/{z.price}</td>
+                <td>{z.days} {z.days === 1 ? 'día hábil' : 'días hábiles'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="help-note">Los días hábiles van de lunes a sábado. Los pedidos hechos después de las 4 p. m. cuentan desde el día siguiente.</p>
+      </section>
+
+      <section class="help-sec" id="cambios" aria-labelledby="hCambios">
+        <h2 id="hCambios">Cambios y devoluciones</h2>
+        <p>Tienes {SITE.exchangeDays} días desde que recibes tu pedido para cambiar la talla, el color o la prenda. El cambio es gratis.</p>
+        <ol class="help-steps">
+          <li><b>Escríbenos por WhatsApp</b> con tu código de pedido y dinos qué quieres cambiar.</li>
+          <li><b>Guarda la prenda sin uso</b>, con sus etiquetas y en su bolsa.</li>
+          <li><b>Coordinamos el recojo</b> y te entregamos la prenda nueva.</li>
+        </ol>
+        <p>Si prefieres devolverla, sigue los mismos pasos en el mismo plazo: te devolvemos el dinero por el medio con el que pagaste.</p>
+      </section>
+
+      <section class="help-sec" id="tallas" aria-labelledby="hTallas">
+        <h2 id="hTallas">Guía de tallas</h2>
+        <p>Todas las medidas están en centímetros. Si estás entre dos tallas, elige la mayor para un calce más suelto.</p>
+        <div class="help-sizes">
+          {tables.map((t) => (
+            <table class="help-table help-table--num">
+              <caption>{t.title}</caption>
+              <thead><tr><th scope="col">Talla</th>{t.cols.map(([name]) => <th scope="col">{name}</th>)}</tr></thead>
+              <tbody>
+                {t.sizes.map((s, i) => <tr><th scope="row">{s}</th>{t.cols.map(([, v]) => <td>{v[i]}</td>)}</tr>)}
+              </tbody>
+            </table>
+          ))}
+        </div>
+        <dl class="help-how">
+          <div><dt>Pecho</dt><dd>Rodea la parte más ancha, por debajo de las axilas.</dd></div>
+          <div><dt>Cintura</dt><dd>Mide donde usas el pantalón, sin apretar la cinta.</dd></div>
+          <div><dt>Pie</dt><dd>De pie sobre una hoja, mide del talón al dedo más largo.</dd></div>
+        </dl>
+        <button class="btn btn--line" type="button" data-open="#sizeDialog">Calcular mi talla</button>
+      </section>
+
+      <section class="help-sec" id="pagos" aria-labelledby="hPagos">
+        <h2 id="hPagos">Formas de pago</h2>
+        <dl class="help-pays">
+          <div><dt>Yape y Plin</dt><dd>Pagas desde tu app y nos envías la captura por WhatsApp.</dd></div>
+          <div><dt>Transferencia</dt><dd>A nuestra cuenta {SITE.bank.name}, o por CCI desde otro banco.</dd></div>
+          <div><dt>Contra entrega</dt><dd>Pagas en efectivo o con Yape al recibir. Solo en Lima y Callao.</dd></div>
+        </dl>
+        {SITE.demo && <p class="co-demo">Esta es una tienda de demostración: no se cobra ni se envía nada.</p>}
+      </section>
+    </div>
+  </div>
+</Base>

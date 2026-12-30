@@ -1,0 +1,52 @@
+---
+// Tarjeta de prenda. Una sola tarjeta por modelo: los puntos de color cambian foto, precio y tallas sin salir de la lista.
+// Con mouse, las tallas aparecen sobre la foto (un clic agrega). En celular, el botón "+" abre una hoja con las tallas;
+// si ya guardaste tu talla, ese botón la agrega de un toque.
+import Icon from './Icon.astro';
+import { getImage } from 'astro:assets';
+import { img, money, pct, urlOf, sizesOf, variants, fullName } from '../lib/catalogo.js';
+
+interface Props { product: any; heading?: string; eager?: boolean; sizes?: string; }
+const { product: p, heading: H = 'h3', eager = false, sizes = '(max-width:699px) 50vw, (max-width:1199px) 33vw, 25vw' } = Astro.props;
+const widths = [240, 360, 480, 640, 900];
+const main = await getImage({ src: img(p.img[0]), widths, sizes });
+const alt = p.img[1] ? await getImage({ src: img(p.img[1]), widths, sizes }) : null;
+const vs = variants(p);
+const all = sizesOf(p);
+---
+<article class="card" data-card data-id={p.id} data-variants={vs.map((v) => v.id).join(',')}>
+  <div class="card__media">
+    <a class="card__link" href={urlOf(p)} tabindex="-1" aria-hidden="true">
+      <img class="card__img" src={main.src} srcset={main.srcSet.attribute} sizes={sizes} alt="" width="600" height="800" loading={eager ? 'eager' : 'lazy'} decoding="async" style={`object-position:${p.pos}`} />
+      {alt && <img class="card__img card__img--alt" alt="" data-src={alt.src} data-srcset={alt.srcSet.attribute} sizes={sizes} width="600" height="800" decoding="async" />}
+    </a>
+    <span class="card__badge" data-badge>
+      {p.badge === 'sale' && <span class="tag tag--sale">−{pct(p)}%</span>}
+      {p.badge === 'new' && <span class="tag">Nuevo</span>}
+      {p.badge === 'top' && <span class="tag tag--line">Más vendido</span>}
+    </span>
+    <button class="card__fav" type="button" data-fav={p.id} aria-pressed="false" aria-label={`Guardar ${fullName(p)} en favoritos`}><Icon name="heart" size={20} /></button>
+    <button class="card__plus" type="button" data-quick aria-label={`Agregar ${fullName(p)} al carrito`}><Icon name="plus" size={18} /><span data-quick-label></span></button>
+    <div class="card__sizes" role="group" aria-label="Agregar al carrito por talla" data-sizes>
+      {all.map((s) => (
+        <button type="button" data-add data-size={s} disabled={p.out.includes(s)} aria-label={p.out.includes(s) ? `Talla ${s} agotada` : `Agregar talla ${s}`}>{s === 'Única' ? 'Agregar al carrito' : s}</button>
+      ))}
+    </div>
+  </div>
+  <div class="card__info">
+    <H class="card__name"><a href={urlOf(p)} data-name>{p.name}</a></H>
+    <p class="card__price" data-price>
+      {p.old ? <><span class="price--sale">{money(p.price)}</span> <s><span class="sr">Antes </span>{money(p.old)}</s></> : <span>{money(p.price)}</span>}
+    </p>
+    {vs.length > 1 ? (
+      <div class="card__colors" role="group" aria-label="Colores">
+        {vs.map((v) => (
+          <button class="sw" type="button" data-variant={v.id} aria-pressed={v.id === p.id ? 'true' : 'false'} aria-label={v.color.name} title={v.color.name} style={`--c:${v.color.hex}`}></button>
+        ))}
+        <span class="card__color" data-color>{p.color.name}</span>
+      </div>
+    ) : (
+      <p class="card__color" data-color>{p.color.name}</p>
+    )}
+  </div>
+</article>

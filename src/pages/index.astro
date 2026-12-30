@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import Look from '../components/Look.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
+import { categories, products, looks, img, variants } from '../lib/catalogo.js';
+import { SITE, ZONES, DISTRICTS } from '../config.js';
+
+// Una tarjeta por modelo (los colores van dentro de la tarjeta).
+const heads = products.filter((p) => variants(p)[0] === p);
+const top = heads.filter((p) => p.badge === 'top' || p.badge === 'new').slice(0, 8);
+const hero = looks[0];
+const zoneGroups = Object.entries(ZONES).map(([k, z]) => ({ ...z, list: Object.keys(DISTRICTS).filter((d) => DISTRICTS[d] === k) }));
+---
+<Base>
+  <!-- Portada: la foto ya es la tienda. Cada número es una prenda que se puede agregar desde aquí. -->
+  <section class="hero" id="hero">
+    <div class="hero__text">
+      <p class="eyebrow">Invierno 2026 · Hecho en Lima</p>
+      <h1>Ropa que <em>combina</em> sola.</h1>
+      <p class="hero__lead">Pocas prendas de algodón pima, pensadas para usarse juntas. Toca la foto y arma tu compra desde aquí.</p>
+      <div class="hero__cta">
+        <a class="btn btn--solid" href="/tienda/">Ver la tienda</a>
+        <a class="btn btn--line" href="#looks">Ver los looks</a>
+      </div>
+      <ul class="hero__facts">
+        <li><Icon name="truck" size={18} /> Lima en 24 horas</li>
+        <li><Icon name="swap" size={18} /> Cambios gratis {SITE.exchangeDays} días</li>
+        <li><Icon name="ruler" size={18} /> <button class="linkbtn" type="button" data-open="#sizeDialog">Guarda tu talla</button></li>
+      </ul>
+    </div>
+    <div class="hero__look">
+      <Look look={hero} eager compact heading="h2" />
+    </div>
+  </section>
+
+  <!-- Categorías -->
+  <section class="wrap sec" aria-labelledby="catsTitle">
+    <header class="sec__head">
+      <h2 id="catsTitle">Compra por categoría</h2>
+      <a class="arrow" href="/tienda/">Ver todo <Icon name="right" size={16} /></a>
+    </header>
+    <div class="cats">
+      {categories.map((c) => (
+        <a class="cat" href={`/tienda/${c.slug}/`}>
+          <Image src={img(c.cover)} alt="" widths={[240, 400, 600]} sizes="(max-width:699px) 45vw, 16vw" loading="lazy" style={`object-position:${c.pos}`} />
+          <span class="cat__name">{c.name}</span>
+          <span class="cat__n">{products.filter((p) => p.cat === c.slug).length} prendas</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Looks -->
+  <section class="sec looks" id="looks" aria-labelledby="looksTitle">
+    <header class="sec__head wrap">
+      <div>
+        <h2 id="looksTitle">Looks completos</h2>
+        <p class="sec__sub">Las prendas tal como se ven puestas. Elige el look, marca tus tallas y llévalo entero.</p>
+      </div>
+      <div class="looks__nav">
+        <button class="ibtn ibtn--line" type="button" data-looks-prev aria-label="Look anterior"><Icon name="left" /></button>
+        <button class="ibtn ibtn--line" type="button" data-looks-next aria-label="Look siguiente"><Icon name="right" /></button>
+      </div>
+    </header>
+    <div class="looks__tabs wrap" role="tablist" aria-label="Looks">
+      {looks.slice(1).map((l, i) => (
+        <button class="ltab" type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-look-tab={l.id}>
+          <Image src={img(l.img)} alt="" widths={[120]} sizes="56px" loading="lazy" />
+          <span>{l.title}</span>
+        </button>
+      ))}
+    </div>
+    <div class="looks__track" id="looksTrack">
+      {looks.slice(1).map((l) => <div class="looks__slide wrap"><Look look={l} /></div>)}
+    </div>
+  </section>
+
+  <!-- Más vendidos -->
+  <section class="wrap sec" aria-labelledby="topTitle">
+    <header class="sec__head">
+      <h2 id="topTitle">Lo que más se lleva</h2>
+      <a class="arrow" href="/tienda/">Ver las {heads.length} prendas <Icon name="right" size={16} /></a>
+    </header>
+    <div class="rail">
+      {top.map((p) => <ProductCard product={p} sizes="(max-width:699px) 62vw, (max-width:1199px) 33vw, 23vw" />)}
+    </div>
+  </section>
+
+  <!-- Envío: se calcula aquí mismo, sin ir al carrito -->
+  <section class="sec service">
+    <div class="wrap service__grid">
+      <div class="service__main">
+        <p class="eyebrow">Sin sorpresas al final</p>
+        <h2>¿Cuándo te llega?</h2>
+        <p>Elige tu distrito y te decimos el día y el costo antes de comprar. La tienda lo recuerda en el carrito.</p>
+        <label class="shipsel shipsel--lg">
+          <span><Icon name="truck" size={20} /> Enviar a</span>
+          <select data-district aria-label="Distrito de entrega">
+            <option value="">Elige tu distrito</option>
+            {zoneGroups.map((z) => <optgroup label={z.name}>{z.list.map((d) => <option>{d}</option>)}</optgroup>)}
+          </select>
+        </label>
+        <p class="shipsel__out shipsel__out--lg" data-ship-out data-ship-long></p>
+      </div>
+      <ul class="service__list">
+        <li><Icon name="truck" /><div><b>Envío gratis desde S/{SITE.freeShippingFrom}</b><span>En Lima moderna llega al día siguiente.</span></div></li>
+        <li><Icon name="swap" /><div><b>Cambios gratis por {SITE.exchangeDays} días</b><span>Si no te queda, recogemos y te llevamos la otra talla.</span></div></li>
+        <li><Icon name="wa" /><div><b>Pedido por WhatsApp</b><span>Pagas con Yape, Plin, transferencia o contra entrega.</span></div></li>
+        <li><Icon name="phone" /><div><b>Se instala como app</b><span>Sin tienda de aplicaciones: se agrega a la pantalla de inicio. <button class="linkbtn" type="button" data-install>Cómo instalarla</button></span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec recent" id="recent" hidden aria-labelledby="recentTitle">
+    <header class="sec__head"><h2 id="recentTitle">Seguiste viendo</h2></header>
+    <div class="rail rail--mini" id="recentRail"></div>
+  </section>
+</Base>

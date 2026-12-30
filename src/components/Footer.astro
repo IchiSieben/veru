@@ -1,0 +1,33 @@
+---
+import { categories } from '../lib/catalogo.js';
+import { SITE } from '../config.js';
+---
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <p class="logo logo--lg">HUALCA</p>
+      <p>Ropa de hombre hecha en Lima con algodón pima peruano. Pocas prendas, bien hechas, que combinan entre sí.</p>
+      <button class="btn btn--line btn--sm" type="button" id="installBtn" hidden>Instalar como app</button>
+    </div>
+    <nav aria-label="Tienda">
+      <h2>Tienda</h2>
+      {categories.map((c) => <a href={`/tienda/${c.slug}/`}>{c.name}</a>)}
+      <a href="/tienda/?oferta=1">Ofertas</a>
+    </nav>
+    <nav aria-label="Ayuda">
+      <h2>Ayuda</h2>
+      <a href="/ayuda/#envios">Envíos y tiempos</a>
+      <a href="/ayuda/#cambios">Cambios y devoluciones</a>
+      <a href="/ayuda/#tallas">Guía de tallas</a>
+      <a href="/ayuda/#pagos">Formas de pago</a>
+    </nav>
+    <div>
+      <h2>Sobre esta tienda</h2>
+      <p>HUALCA es una marca inventada. Esta web es una muestra de las tiendas que diseña <a href="https://ichisieben.dev" rel="noopener">IchiSieben</a>: puedes recorrerla y comprar de prueba, no se cobra nada.</p>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <span>© 2026 {SITE.brand} · Tienda de demostración</span>
+    <span>Fotos: Sage Atlas, Luiz Rogério Nunes y @prateek_sxn en Unsplash</span>
+  </div>
+</footer>

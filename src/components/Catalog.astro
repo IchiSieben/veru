@@ -1,0 +1,61 @@
+---
+// Lista de prendas con filtros a la vista. Todo se filtra en el navegador (sin recargar) y queda en la URL para compartir.
+import ProductCard from './ProductCard.astro';
+import Icon from './Icon.astro';
+import { categories, products, variants } from '../lib/catalogo.js';
+import { SIZE_TYPES } from '../config.js';
+
+interface Props { cat?: any; }
+const { cat } = Astro.props;
+const list = products.filter((p) => !cat || p.cat === cat.slug);
+const heads = list.filter((p) => variants(p).filter((v) => !cat || v.cat === cat.slug)[0] === p);
+const types = [...new Set(list.map((p) => p.sizeType))].filter((t) => t !== 'one');
+const families = ['Claros', 'Arena', 'Marrón', 'Verde', 'Azul', 'Gris', 'Negro'];
+const famHex = { Claros: '#F1ECE0', Arena: '#CDB893', Marrón: '#6A4331', Verde: '#565C43', Azul: '#3B4A66', Gris: '#6F7480', Negro: '#1B1A19' };
+---
+<section class="wrap plp" data-catalog>
+  <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>/</span>{cat ? <><a href="/tienda/">Tienda</a><span>/</span><b>{cat.name}</b></> : <b>Tienda</b>}</nav>
+  <header class="plp__head">
+    <h1>{cat ? cat.name : 'Toda la tienda'}</h1>
+    <p class="plp__count" role="status" aria-live="polite"><span data-count>{heads.length}</span> <span data-count-word>prendas</span></p>
+  </header>
+
+  <nav class="plp__cats" aria-label="Categorías">
+    <a class="chip" href="/tienda/" aria-current={!cat ? 'page' : undefined}>Todo</a>
+    {categories.map((c) => <a class="chip" href={`/tienda/${c.slug}/`} aria-current={cat?.slug === c.slug ? 'page' : undefined}>{c.name}</a>)}
+  </nav>
+
+  <div class="fbar" id="fbar">
+    <button class="chip chip--tog fbar__mine" type="button" data-f-mine aria-pressed="false"><Icon name="ruler" size={16} /> <span data-mine-label>Solo mi talla</span></button>
+    {types.map((t) => (
+      <div class="fbar__group" role="group" aria-label={`Talla: ${SIZE_TYPES[t].label}`}>
+        <span class="fbar__label">{types.length > 1 ? SIZE_TYPES[t].label.split(',')[0].split(' y ')[0] : 'Talla'}</span>
+        {SIZE_TYPES[t].sizes.map((s) => <button class="chip chip--sq chip--tog" type="button" data-f-size={`${t}:${s}`} aria-pressed="false">{s}</button>)}
+      </div>
+    ))}
+    <div class="fbar__group" role="group" aria-label="Color">
+      <span class="fbar__label">Color</span>
+      {families.map((f) => <button class="sw sw--lg" type="button" data-f-color={f} aria-pressed="false" aria-label={f} title={f} style={`--c:${famHex[f]}`}></button>)}
+    </div>
+    <button class="chip chip--tog" type="button" data-f-flag="oferta" aria-pressed="false">Ofertas</button>
+    <button class="chip chip--tog" type="button" data-f-flag="novedades" aria-pressed="false">Novedades</button>
+    <label class="fbar__sort">
+      <span class="sr">Ordenar</span>
+      <select data-f-sort>
+        <option value="">Recomendadas</option>
+        <option value="asc">Precio: menor a mayor</option>
+        <option value="desc">Precio: mayor a menor</option>
+      </select>
+    </label>
+  </div>
+  <p class="plp__active" data-active hidden></p>
+
+  <div class="grid" data-grid>
+    {heads.map((p, i) => <ProductCard product={p} heading="h2" eager={i < 4} />)}
+  </div>
+  <div class="plp__empty" data-empty hidden>
+    <h2>Ninguna prenda coincide</h2>
+    <p>Prueba quitando un filtro.</p>
+    <button class="btn btn--line" type="button" data-f-clear>Quitar filtros</button>
+  </div>
+</section>

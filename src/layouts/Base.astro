@@ -1,0 +1,87 @@
+---
+import { getImage } from 'astro:assets';
+import { products, img, catOf, urlOf, sizesOf, fullName, variants } from '../lib/catalogo.js';
+import { SITE, ZONES, DISTRICTS, SIZE_TYPES, COLOR_FAMILY } from '../config.js';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/shop.css';
+import '../styles/pages.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Tabbar from '../components/Tabbar.astro';
+import Dialogs from '../components/Dialogs.astro';
+
+interface Props { title?: string; description?: string; image?: string; ogType?: string; noindex?: boolean; bare?: boolean; }
+const {
+  title = 'HUALCA · Ropa de hombre hecha en Lima',
+  description = 'HUALCA es una tienda de ropa de hombre: polos de algodón pima, camisas, casacas, pantalones y calzado. Tienda de demostración diseñada por IchiSieben.',
+  image, ogType = 'website', noindex = false, bare = false,
+} = Astro.props;
+
+// Datos para el navegador, con las fotos ya optimizadas.
+const clientProducts = await Promise.all(
+  products.map(async (p) => {
+    const [thumb, card, card2] = await Promise.all([
+      getImage({ src: img(p.img[0]), width: 160 }),
+      getImage({ src: img(p.img[0]), width: 640 }),
+      p.img[1] ? getImage({ src: img(p.img[1]), width: 640 }) : null,
+    ]);
+    return {
+      id: p.id, name: p.name, full: fullName(p), cat: p.cat, catName: catOf(p).name, price: p.price, old: p.old || null,
+      badge: p.badge || '', color: p.color, fam: COLOR_FAMILY[p.color.name] || '', variants: variants(p).map((v) => v.id), sizeType: p.sizeType, sizes: sizesOf(p),
+      out: p.out, thumb: thumb.src, card: card.src, card2: card2?.src || null, pos: p.pos, url: urlOf(p), tags: p.tags,
+    };
+  })
+);
+const dataJSON = JSON.stringify({ products: clientProducts, zones: ZONES, districts: DISTRICTS, sizeTypes: SIZE_TYPES, free: SITE.freeShippingFrom });
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image || '/compartir.jpg', Astro.site).href;
+const orgLd = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: SITE.brand, url: Astro.site?.href, description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
+};
+---
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow'} />
+  <meta name="theme-color" content="#f5f0e7" />
+  <link rel="canonical" href={canonical} />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icono-180.png" />
+  <meta name="apple-mobile-web-app-title" content="HUALCA" />
+
+  <meta property="og:site_name" content={SITE.brand} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:locale" content="es_PE" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+  <slot name="head" />
+</head>
+<body class:list={{ 'is-bare': bare }}>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <Header bare={bare} />
+  <main id="main"><slot /></main>
+  <Footer />
+  {!bare && <Tabbar />}
+  <Dialogs />
+  <script type="application/json" id="hualca-data" set:html={dataJSON}></script>
+  <script>
+    import '../scripts/main.js';
+  </script>
+</body>
+</html>

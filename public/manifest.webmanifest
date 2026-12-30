@@ -1,0 +1,20 @@
+{
+  "name": "HUALCA · Ropa de hombre",
+  "short_name": "HUALCA",
+  "description": "Tienda de ropa de hombre (demostración).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f0e7",
+  "theme_color": "#f5f0e7",
+  "lang": "es-PE",
+  "icons": [
+    { "src": "/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Tienda", "url": "/tienda/" },
+    { "name": "Ofertas", "url": "/tienda/?oferta=1" }
+  ]
+}

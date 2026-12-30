@@ -1,0 +1,156 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Look from '../../components/Look.astro';
+import Icon from '../../components/Icon.astro';
+import { Image, getImage } from 'astro:assets';
+import { products, img, money, pct, catOf, sizesOf, variants, related, looksOf, fullName, urlOf } from '../../lib/catalogo.js';
+import { SITE, ZONES, DISTRICTS, SIZE_TYPES } from '../../config.js';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const cat = catOf(p);
+const vs = variants(p);
+const all = sizesOf(p);
+const look = looksOf(p)[0];
+const rel = related(p, 4).filter((x) => variants(x)[0] === x || !variants(x).includes(p));
+const relHeads = [...new Set(rel.map((x) => variants(x)[0]))].slice(0, 4);
+const zooms = await Promise.all(p.img.map((f) => getImage({ src: img(f), width: 1800 })));
+const og = await getImage({ src: img(p.img[0]), width: 1200, format: 'jpg' });
+const zoneGroups = Object.entries(ZONES).map(([k, z]) => ({ ...z, list: Object.keys(DISTRICTS).filter((d) => DISTRICTS[d] === k) }));
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Product', name: fullName(p), description: p.desc, color: p.color.name,
+  brand: { '@type': 'Brand', name: SITE.brand }, image: new URL(og.src, Astro.site).href,
+  offers: { '@type': 'Offer', priceCurrency: 'PEN', price: p.price, availability: 'https://schema.org/InStock', url: new URL(urlOf(p), Astro.site).href },
+};
+const guide = {
+  top: { cols: ['Talla', 'Pecho (cm)', 'Largo (cm)'], rows: [['S', '96', '68'], ['M', '102', '70'], ['L', '108', '72'], ['XL', '114', '74']] },
+  pant: { cols: ['Talla', 'Cintura (cm)', 'Largo (cm)'], rows: [['28', '74', '100'], ['30', '79', '102'], ['32', '84', '104'], ['34', '89', '106'], ['36', '94', '107']] },
+  shoe: { cols: ['Talla', 'Largo del pie (cm)'], rows: [['39', '25.0'], ['40', '25.7'], ['41', '26.3'], ['42', '27.0'], ['43', '27.7'], ['44', '28.3']] },
+}[p.sizeType];
+---
+<Base title={`${fullName(p)} · HUALCA`} description={p.desc} image={og.src} ogType="product">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>/</span><a href={`/tienda/${cat.slug}/`}>{cat.name}</a><span>/</span><b>{fullName(p)}</b></nav>
+  </div>
+
+  <article class="pdp wrap" data-pdp={p.id}>
+    <!-- Fotos: en celular se deslizan; en computadora se ven todas a la vez. Clic para ampliar. -->
+    <div class="pdp__gallery">
+      <div class="gal" id="gal" data-count={p.img.length}>
+        {p.img.map((f, i) => (
+          <button class="gal__item" type="button" data-zoom={zooms[i].src} aria-label={`Ampliar foto ${i + 1} de ${p.img.length}`}>
+            <Image src={img(f)} alt={i === 0 ? `${fullName(p)} puesto` : ''} widths={[480, 720, 1080, 1440]} sizes="(max-width:899px) 100vw, 33vw" loading={i === 0 ? 'eager' : 'lazy'} />
+            <span class="gal__zoom"><Icon name="zoom" size={18} /></span>
+          </button>
+        ))}
+      </div>
+      {p.img.length > 1 && <p class="gal__count" id="galCount" aria-hidden="true">1 / {p.img.length}</p>}
+    </div>
+
+    <div class="pdp__info">
+      <div class="pdp__top">
+        <p class="eyebrow">{cat.name}{p.badge === 'top' && ' · Más vendido'}{p.badge === 'new' && ' · Nuevo'}</p>
+        <button class="ibtn pdp__fav" type="button" data-fav={p.id} aria-pressed="false" aria-label="Guardar en favoritos"><Icon name="heart" /></button>
+      </div>
+      <h1>{p.name}</h1>
+      <p class="pdp__price">
+        {p.old ? <><span class="price--sale">{money(p.price)}</span> <s><span class="sr">Antes </span>{money(p.old)}</s> <span class="tag tag--sale">−{pct(p)}%</span></> : money(p.price)}
+      </p>
+
+      <div class="pdp__block">
+        <p class="pdp__label"><span>Color: <b>{p.color.name}</b></span></p>
+        {vs.length > 1 && (
+          <div class="pdp__colors">
+            {vs.map((v) => (
+              <a class="cthumb" href={urlOf(v)} aria-current={v.id === p.id ? 'true' : undefined} aria-label={v.color.name} title={v.color.name}>
+                <Image src={img(v.img[0])} alt="" widths={[120]} sizes="56px" style={`object-position:${v.pos}`} />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="pdp__block">
+        <p class="pdp__label">
+          <span>Talla: <b data-size-picked>elige una</b></span>
+          {guide && <button class="linkbtn" type="button" data-open="#guideDialog">Guía de tallas</button>}
+        </p>
+        <div class="sizes sizes--lg" id="pdpSizes" role="group" aria-label="Tallas">
+          {all.map((s) => <button type="button" data-size={s} disabled={p.out.includes(s)} aria-pressed="false">{s}{p.out.includes(s) && <span class="sr"> agotada</span>}</button>)}
+        </div>
+        <p class="pdp__sizehint" id="sizeHint"></p>
+        <p class="pdp__fit">{p.fit}</p>
+      </div>
+
+      <button class="btn btn--solid btn--block btn--lg" type="button" id="pdpAdd">Agregar al carrito · {money(p.price)}</button>
+      <p class="pdp__err" id="pdpErr" role="alert"></p>
+
+      <div class="pdp__ship">
+        <label class="shipsel">
+          <span><Icon name="truck" size={18} /> Enviar a</span>
+          <select data-district aria-label="Distrito de entrega">
+            <option value="">Elige tu distrito</option>
+            {zoneGroups.map((z) => <optgroup label={z.name}>{z.list.map((d) => <option>{d}</option>)}</optgroup>)}
+          </select>
+        </label>
+        <p class="shipsel__out" data-ship-out data-ship-long data-ship-price={p.price}>Elige tu distrito y te decimos qué día llega.</p>
+        <p class="pdp__perk"><Icon name="swap" size={18} /> Cambio de talla gratis por {SITE.exchangeDays} días</p>
+      </div>
+
+      <div class="acc">
+        <details open><summary>Descripción <Icon name="down" size={16} /></summary><p>{p.desc}</p></details>
+        <details><summary>Material y cuidado <Icon name="down" size={16} /></summary><p>{p.material}</p></details>
+        <details><summary>Envíos y cambios <Icon name="down" size={16} /></summary>
+          <p>Lima centro y moderna: 1 día hábil, S/{ZONES.a.price}. Resto de Lima y Callao: 2 días, S/{ZONES.b.price}. Provincias por agencia: 4 días, S/{ZONES.c.price}. Gratis desde S/{SITE.freeShippingFrom}.</p>
+          <p>Si la talla no te queda, la cambiamos gratis durante {SITE.exchangeDays} días. <a href="/ayuda/#cambios">Cómo funciona</a></p>
+        </details>
+      </div>
+    </div>
+  </article>
+
+  {look && (
+    <section class="wrap sec" aria-labelledby="lookTitle">
+      <header class="sec__head"><div><h2 id="lookTitle">Así se usa</h2><p class="sec__sub">Las prendas de esta foto. Marca tus tallas y llévalas juntas.</p></div></header>
+      <Look look={look} />
+    </section>
+  )}
+
+  <section class="wrap sec" aria-labelledby="relTitle">
+    <header class="sec__head"><h2 id="relTitle">También te puede gustar</h2></header>
+    <div class="rail">
+      {relHeads.map((x) => <ProductCard product={x} sizes="(max-width:699px) 62vw, (max-width:1199px) 33vw, 23vw" />)}
+    </div>
+  </section>
+
+  <section class="wrap sec recent" id="recent" hidden aria-labelledby="recentTitle">
+    <header class="sec__head"><h2 id="recentTitle">Viste hace poco</h2></header>
+    <div class="rail rail--mini" id="recentRail"></div>
+  </section>
+
+  <!-- Barra fija en celular: el botón de compra nunca se pierde al bajar -->
+  <div class="buybar" id="buybar" hidden>
+    <div><b>{p.name}</b><span data-buybar-size>{money(p.price)}</span></div>
+    <button class="btn btn--solid" type="button" id="buybarAdd">Agregar</button>
+  </div>
+
+  {guide && (
+    <dialog class="sheet sheet--center" id="guideDialog" aria-labelledby="guideTitle">
+      <div class="sheet__in">
+        <header class="sheet__head"><h2 id="guideTitle">Guía de tallas</h2><button class="ibtn" type="button" data-close aria-label="Cerrar"><Icon name="close" /></button></header>
+        <div class="sheet__body">
+          <p class="mysize__lead">{SIZE_TYPES[p.sizeType].label}. Medidas de la prenda en centímetros.</p>
+          <table class="guide">
+            <thead><tr>{guide.cols.map((c) => <th>{c}</th>)}</tr></thead>
+            <tbody>{guide.rows.map((r) => <tr>{r.map((c, i) => (i === 0 ? <th>{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+          </table>
+          <p class="guide__tip">Mide una prenda tuya que te quede bien, estirada sobre la cama, y compara. ¿Dudas entre dos tallas? Elige la mayor: el cambio es gratis.</p>
+          <button class="btn btn--line btn--block" type="button" data-open="#sizeDialog">Calcular mi talla con estatura y peso</button>
+        </div>
+      </div>
+    </dialog>
+  )}
+</Base>

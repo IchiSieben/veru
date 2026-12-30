@@ -1,0 +1,55 @@
+---
+// Franja de avisos + cabecera. En computadora el menú abre un panel con fotos de cada categoría.
+import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
+import { categories, img } from '../lib/catalogo.js';
+import { SITE } from '../config.js';
+const { bare = false } = Astro.props;
+const here = Astro.url.pathname;
+---
+<div class="ticker" id="ticker">
+  <p class="ticker__msg is-on">Tienda de demostración: nada se cobra ni se envía · <a href="https://ichisieben.dev" rel="noopener">hecha por IchiSieben</a></p>
+  <p class="ticker__msg" aria-hidden="true">Envío gratis desde S/{SITE.freeShippingFrom} · Lima en 24 horas</p>
+  <p class="ticker__msg" aria-hidden="true">Cambios de talla gratis por {SITE.exchangeDays} días</p>
+</div>
+<header class="head" id="head">
+  <div class="head__in wrap">
+    {!bare && <button class="ibtn head__burger" type="button" data-open="#menuDrawer" aria-label="Menú" aria-haspopup="dialog"><Icon name="menu" /></button>}
+    {!bare && (
+      <nav class="head__nav" aria-label="Categorías">
+        <div class="mega">
+          <a class="head__link" href="/tienda/" aria-current={here.startsWith('/tienda') ? 'page' : undefined}>Tienda</a>
+          <div class="mega__panel">
+            <div class="mega__grid wrap">
+              {categories.map((c) => (
+                <a class="mega__item" href={`/tienda/${c.slug}/`}>
+                  <span class="mega__pic"><Image src={img(c.cover)} alt="" widths={[200, 400]} sizes="180px" loading="lazy" style={`object-position:${c.pos}`} /></span>
+                  <span>{c.name}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+        <a class="head__link" href="/tienda/?novedades=1">Novedades</a>
+        <a class="head__link" href="/#looks">Looks</a>
+        <a class="head__link head__link--clay" href="/tienda/?oferta=1">Ofertas</a>
+      </nav>
+    )}
+    {bare && <a class="head__back" href="/tienda/"><Icon name="left" size={18} /> <span>Seguir comprando</span></a>}
+
+    <a class="logo" href="/" aria-label="HUALCA, ir al inicio">HUALCA</a>
+
+    <div class="head__act">
+      {!bare && (
+        <>
+          <button class="sizechip" type="button" data-open="#sizeDialog" aria-haspopup="dialog">
+            <Icon name="ruler" size={18} /><span data-mysize-label>Mi talla</span>
+          </button>
+          <button class="ibtn" type="button" data-open="#searchDialog" aria-label="Buscar" aria-haspopup="dialog"><Icon name="search" /></button>
+          <button class="ibtn head__fav" type="button" data-open="#favDrawer" aria-label="Favoritos" aria-haspopup="dialog"><Icon name="heart" /><i class="dot" data-fav-count></i></button>
+          <button class="ibtn" id="cartBtn" type="button" data-open="#cartDrawer" aria-label="Carrito" aria-haspopup="dialog"><Icon name="bag" /><i class="dot" data-cart-count></i></button>
+        </>
+      )}
+    </div>
+  </div>
+</header>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /pedido-confirmado
+
+Sitemap: https://hualca.ichisieben.dev/sitemap-index.xml

@@ -1,0 +1,43 @@
+---
+// Un look: foto real con un punto sobre cada prenda. Tocar un punto muestra la prenda y sus tallas;
+// el panel de al lado permite llevar el look completo eligiendo talla una sola vez por prenda.
+import { Image } from 'astro:assets';
+import { img, byId, money, urlOf, sizesOf, fullName } from '../lib/catalogo.js';
+interface Props { look: any; eager?: boolean; compact?: boolean; heading?: string; }
+const { look, eager = false, compact = false, heading: H = 'h3' } = Astro.props;
+const items = look.items.map((i) => ({ ...i, p: byId(i.id) }));
+const meta = img(look.img);
+const total = items.reduce((s, i) => s + i.p.price, 0);
+---
+<article class:list={['look', { 'look--compact': compact }]} data-look={look.id}>
+  <div class="look__photo">
+    <div class="look__stage" style={`aspect-ratio:${meta.width}/${meta.height}`}>
+    <Image src={img(look.img)} alt={`Look ${look.title}`} widths={[480, 720, 1080, 1440]} sizes="(max-width:899px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} />
+    {items.map((i, n) => (
+      <button class="spot" type="button" data-spot={i.p.id} style={`left:${i.x}%;top:${i.y}%`} aria-label={`Ver ${fullName(i.p)}, ${money(i.p.price)}`}>
+        <span class="spot__n">{n + 1}</span>
+      </button>
+    ))}
+    </div>
+    <p class="look__hint">Toca un número para ver la prenda</p>
+  </div>
+  <div class="look__panel">
+    <p class="eyebrow">Look completo</p>
+    <H class="look__title">{look.title}</H>
+    <ul class="look__list">
+      {items.map((i, n) => (
+        <li class="lrow" data-lrow={i.p.id}>
+          <span class="lrow__n">{n + 1}</span>
+          <a class="lrow__name" href={urlOf(i.p)}>{fullName(i.p)}<small>{money(i.p.price)}</small></a>
+          <div class="lrow__sizes" role="group" aria-label={`Talla de ${fullName(i.p)}`}>
+            {sizesOf(i.p).map((s) => (
+              <button type="button" data-lsize={s} disabled={i.p.out.includes(s)} aria-pressed="false">{s}</button>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <button class="btn btn--solid btn--block" type="button" data-look-add data-total={total}>Agregar el look · {money(total)}</button>
+    <p class="look__note" data-look-note role="status" aria-live="polite"></p>
+  </div>
+</article>

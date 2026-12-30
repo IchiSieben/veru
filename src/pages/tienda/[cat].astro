@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Catalog from '../../components/Catalog.astro';
+import { categories } from '../../lib/catalogo.js';
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { cat: c.slug }, props: { cat: c } }));
+}
+const { cat } = Astro.props;
+---
+<Base title={`${cat.name} · HUALCA`} description={`${cat.name} de hombre en HUALCA. Envío a todo el Perú y cambios gratis.`}>
+  <Catalog cat={cat} />
+</Base>
