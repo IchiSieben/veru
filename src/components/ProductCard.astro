@@ -14,7 +14,7 @@ const pct = discountPct(p.price, p.old);
 const sizes = '(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw';
 // La foto real se carga recién cuando se pide (data-srcset), para no bajar 22 fotos de más.
 const photo = await getImage({ src: img(p.img[0]), widths: [300, 400, 500, 700], sizes });
-const url = `/producto/${p.slug}`;
+const url = `/producto/${p.slug}/`;
 ---
 <article
   class="card"

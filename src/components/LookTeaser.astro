@@ -17,7 +17,7 @@ const looks = LOOKS.map((ids) => {
   const ps = ids.map(getById);
   const q = new URLSearchParams();
   ps.forEach((p) => q.set({ top: 'arriba', bottom: 'abajo', layer: 'capa', accessory: 'extra', dress: 'vestido' }[p.zone], p.slug));
-  return { ids, ps, total: ps.reduce((s, p) => s + p.price, 0), href: `/arma-tu-look?${q}`, stage: ps[0].stage };
+  return { ids, ps, total: ps.reduce((s, p) => s + p.price, 0), href: `/arma-tu-look/?${q}`, stage: ps[0].stage };
 });
 ---
 <section class="teaser" id="lookTeaser" aria-labelledby="teaserTitle">
@@ -34,7 +34,7 @@ const looks = LOOKS.map((ids) => {
     {looks.map((l, i) => (
       <div class={`teaser__list${i === 0 ? ' is-on' : ''}`} data-look={i} hidden={i !== 0}>
         <ul>
-          {l.ps.map((p) => (<li><a href={`/producto/${p.slug}`}>{p.name}</a><span>{money(p.price)}</span></li>))}
+          {l.ps.map((p) => (<li><a href={`/producto/${p.slug}/`}>{p.name}</a><span>{money(p.price)}</span></li>))}
           <li class="teaser__total"><span>Look completo</span><span>{money(l.total)}</span></li>
         </ul>
         <a class="btn btn--solid" href={l.href}>Armar el mío con este</a>

@@ -7,10 +7,8 @@ checkout — built as static files. No backend, no database, no per-sale cost.
 
 ## Status
 
-Work in progress (per the [ichisieben.dev](https://ichisieben.dev) project card): the store
-itself builds and runs end to end; what remains is deploying it to its own domain/subdomain
-(`astro.config.mjs` still points at the placeholder `veru.pe`) and swapping the product
-photography for licensed material.
+Live at **https://veru.ichisieben.dev** in demo mode (`SITE.demo` in `src/config.js`): the
+whole purchase works, but nothing is charged and no real number is messaged.
 
 ## Stack
 
@@ -26,12 +24,11 @@ modules.
 
 ## What is in it
 
-- 17 products with their own routes (`/producto/<slug>`), indexable and shareable
-- Category filtering, favourites, and a "build your look" outfit composer
-- Cart persisted in `localStorage`, surviving refresh and browser restart
-- Checkout collecting delivery details, ending in a WhatsApp order message
-- Countdown, newsletter capture and lookbook, all client-side
-- Opening tutorial on first visit (shared component, dismissal remembered)
+- Interactive cover: switch garments by swipe, arrows, keyboard or colour strip
+- 22 products, each on its own colour, with real routes (`/producto/<slug>/`)
+- Live search, filters shareable by URL (`/?cat=Vestidos`), one-tap add by size
+- "Build your look" composer with a shareable link
+- Cart and favourites in `localStorage`; checkout ends in the WhatsApp order message
 
 ## How to run it
 
@@ -40,7 +37,7 @@ Verified on this machine (Node via npm, Astro 4.16.18):
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # -> dist/ (20 pages, ~30 s)
+npm run build    # -> dist/ (27 pages, ~30 s)
 npm run preview
 ```
 
@@ -48,12 +45,11 @@ npm run preview
 
 ## Deploying
 
-`astro.config.mjs` sets `site: 'https://veru.pe'` for absolute sitemap and OG URLs — change
-that to the real domain before publishing.
+`npm run build`, then upload `dist/` (including `.htaccess`) to the subdomain's `public_html`,
+for example with the Hostinger CLI: `hostinger up dist --domain veru.ichisieben.dev`.
 
-The store uses real routes (`/producto/…`), so it needs its own root: a subdomain such as
-`tienda.<dominio>`, not a subfolder. Serving it from a subfolder requires setting `base` in
-`astro.config.mjs` *and* routing every internal link through `import.meta.env.BASE_URL`.
+To turn it into a real shop: fill in WhatsApp, Yape, Plin and bank data in `src/config.js`, set
+`demo: false`, and change `site` in `astro.config.mjs` and the URL in `public/robots.txt`.
 
 Trade-offs and the seams where a real backend plugs in are documented in
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
@@ -84,10 +80,28 @@ costo por venta.
 
 ## Estado
 
-En construcción (según la ficha del proyecto en [ichisieben.dev](https://ichisieben.dev)): la
-tienda ya compila y corre de punta a punta; falta desplegarla en su dominio/subdominio propio
-(`astro.config.mjs` todavía apunta al valor de referencia `veru.pe`) y reemplazar las fotos de
-producto por material con licencia.
+En vivo en **https://veru.ichisieben.dev** en modo demostración (`SITE.demo` en `src/config.js`):
+la compra funciona completa, pero no se cobra nada ni se escribe a ningún número real.
+
+## Continuar en otra computadora
+
+```bash
+git clone https://github.com/IchiSieben/veru && cd veru
+npm install
+npm run dev        # http://localhost:4321
+```
+
+| Quiero cambiar… | Está en… |
+|---|---|
+| Prendas, precios, textos y color de fondo | `src/data/products.json` |
+| WhatsApp, Yape, Plin, envío, modo demo | `src/config.js` |
+| Portada, tarjetas, menú, pie | `src/components/` |
+| Colores generales y tipografías | `src/styles/tokens.css` |
+| Quitarle el fondo a una foto nueva | `python tools/recortar.py foto.jpg nombre` |
+
+Antes de publicar, prueba la compra completa: `npm run build`, `npx astro preview --port 4501` y,
+en otra terminal, `node tools/compra.mjs` (la primera vez: `npx playwright install chromium`).
+Los demás archivos de `tools/` son del diseño anterior.
 
 ## Stack
 
@@ -103,12 +117,11 @@ planos.
 
 ## Qué incluye
 
-- 17 productos con ruta propia (`/producto/<slug>`), indexables y compartibles
-- Filtro por categoría, favoritos y un armador de looks ("build your look")
-- Carrito persistido en `localStorage`, sobrevive recarga y reinicio del navegador
-- Checkout que recoge datos de entrega y termina en un mensaje de pedido por WhatsApp
-- Countdown, captura de newsletter y lookbook, todo del lado del cliente
-- Tutorial de apertura en la primera visita (componente compartido, el descarte se recuerda)
+- Portada interactiva: cambia de prenda deslizando, con flechas, teclado o la tira de colores
+- 22 prendas, cada una sobre su color y con ruta propia (`/producto/<slug>/`)
+- Buscador en vivo, filtros que se comparten por enlace (`/?cat=Vestidos`) y compra por talla en un toque
+- "Arma tu look" con enlace para compartir
+- Carrito y favoritos en `localStorage`; el pago termina en el mensaje de pedido por WhatsApp
 
 ## Cómo correrlo
 
@@ -117,7 +130,7 @@ Verificado en esta máquina (Node vía npm, Astro 4.16.18):
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # -> dist/ (20 páginas, ~30 s)
+npm run build    # -> dist/ (27 páginas, ~30 s)
 npm run preview
 ```
 
@@ -125,12 +138,11 @@ npm run preview
 
 ## Despliegue
 
-`astro.config.mjs` fija `site: 'https://veru.pe'` para URLs absolutas de sitemap y OG — cambiar
-eso al dominio real antes de publicar.
+`npm run build` y subir `dist/` (con su `.htaccess`) al `public_html` del subdominio, por ejemplo
+con la CLI de Hostinger: `hostinger up dist --domain veru.ichisieben.dev`.
 
-La tienda usa rutas reales (`/producto/…`), así que necesita raíz propia: un subdominio como
-`tienda.<dominio>`, no una subcarpeta. Servirla desde una subcarpeta exige configurar `base` en
-`astro.config.mjs` **y** enrutar cada enlace interno a través de `import.meta.env.BASE_URL`.
+Para volverla una tienda real: completar WhatsApp, Yape, Plin y banco en `src/config.js`, poner
+`demo: false`, y cambiar `site` en `astro.config.mjs` y la dirección en `public/robots.txt`.
 
 Los trade-offs y los puntos donde engancha un backend real están documentados en
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).

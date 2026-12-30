@@ -21,13 +21,13 @@ for (const [n, w, h] of [['movil', 390, 844], ['escritorio', 1440, 900]]) {
   await p.locator('.card[data-id="3"] [data-add]').first().click(); await p.waitForTimeout(600);
   ok((await p.textContent('#cartBadge')).trim() === '1', 'agregar con un toque');
   await p.click('#cartBtn'); await p.waitForTimeout(400); await shot('carrito');
-  await p.click('#cartCheckout'); await p.waitForURL('**/checkout*'); await p.waitForTimeout(400);
+  await p.click('#cartCheckout'); await p.waitForURL(/\/checkout/); await p.waitForTimeout(400);
   await p.click('#coSubmit');
   ok((await p.locator('.field.invalid').count()) === 4, 'avisa los 4 datos que faltan');
   await p.fill('#co-name', 'Prueba <b>Demo</b>'); await p.fill('#co-phone', '123'); await p.fill('#co-district', 'Miraflores<i>'); await p.fill('#co-address', 'Calle de prueba 123');
   await p.click('#coSubmit'); ok(await p.locator('.field.invalid #co-phone').count(), 'rechaza un celular inválido');
   await p.fill('#co-phone', '+51 987 654 321'); await shot('pago');
-  await p.click('#coSubmit'); await p.waitForURL('**/pedido-confirmado*'); await p.waitForTimeout(400);
+  await p.click('#coSubmit'); await p.waitForURL(/\/pedido-confirmado/); await p.waitForTimeout(400);
   const t = await p.textContent('#okBubble');
   ok(t.includes('Vestido Cantuta') && t.includes('Total: S/215'), 'mensaje del pedido con total correcto');
   ok((await p.locator('#okBox i').count()) === 0, 'los datos escritos no se interpretan como HTML');

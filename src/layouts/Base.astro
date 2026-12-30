@@ -53,7 +53,7 @@ const clientProducts = await Promise.all(
       sizesAttr: GRID_SIZES,
       thumb: thumb.src, zoom: zoom.src, zoomAlt: zoomAlt.src,
       cut: cutImg.src, lookCut: lookImg.src, stage: p.stage, colorName: p.colorName,
-      ink: inkFor(p.stage), cutCls, lookCls, url: `/producto/${p.slug}`,
+      ink: inkFor(p.stage), cutCls, lookCls, url: `/producto/${p.slug}/`,
     };
   })
 );

@@ -20,7 +20,7 @@ import { SITE } from '../config.js';
         <a class="mnav__sub" href={`/?cat=${encodeURIComponent(c.name)}#prendas`} data-close>{c.name}</a>
       ))}
       <a href="/?oferta=1#prendas" data-close>Ofertas</a>
-      <a href="/arma-tu-look">Arma tu look</a>
+      <a href="/arma-tu-look/">Arma tu look</a>
       <a href="/#ayuda" data-info="envios">Envíos y cambios</a>
       <a href="/#ayuda" data-info="tallas">Guía de tallas</a>
     </nav>
@@ -52,7 +52,7 @@ import { SITE } from '../config.js';
     <div class="drawer__body" id="cartBody"></div>
     <div class="drawer__foot" id="cartFoot" style="display:none">
       <div class="subtotal"><span>Subtotal</span><b id="subtotal">S/0</b></div>
-      <a href="/checkout" class="btn btn--solid btn--block" id="cartCheckout">Finalizar compra</a>
+      <a href="/checkout/" class="btn btn--solid btn--block" id="cartCheckout">Finalizar compra</a>
     </div>
   </div>
 </dialog>

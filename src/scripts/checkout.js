@@ -222,6 +222,6 @@ export function initCheckout() {
     if (!SITE.demo) window.open(waLink(buildMessage(order)), '_blank');
     clearCart();
     updateBadges();
-    window.location.href = '/pedido-confirmado';
+    window.location.href = '/pedido-confirmado/';
   });
 }
