@@ -15,6 +15,15 @@ export function initPDP() {
   const shots = [...pdp.querySelectorAll('[data-zoom]')];
   shots.forEach((b, n) => b.addEventListener('click', () => openQuick(id, n)));
 
+  // Con mouse, la foto se acerca hacia donde apunta el cursor.
+  shots.forEach((b) =>
+    b.addEventListener('pointermove', (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--zx', ((e.clientX - r.left) / r.width) * 100 + '%');
+      b.style.setProperty('--zy', ((e.clientY - r.top) / r.height) * 100 + '%');
+    })
+  );
+
   // Móvil: las fotos se deslizan y el contador dice en cuál estás.
   const strip = $('#pdpShots');
   const count = $('#pdpCount');

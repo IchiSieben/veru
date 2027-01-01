@@ -1,5 +1,6 @@
 // Hero-escenario: cambia de prenda con flechas, teclado, tira de colores o arrastrando.
 import { $ } from './data.js';
+import { reduced } from './ui.js';
 
 export function initHero() {
   const hero = $('#hero');
@@ -11,9 +12,18 @@ export function initHero() {
   const root = document.documentElement;
   let i = 0;
   let outTimer;
+  // Cambio automático: lo marca la barra de la miniatura activa y se detiene en cuanto la persona elige.
+  const autoBtn = $('#heroAuto');
+  let auto = false;
+  const setAuto = (on) => {
+    auto = on;
+    hero.classList.toggle('is-auto', on);
+    autoBtn?.setAttribute('aria-pressed', !on);
+  };
 
-  function go(n, dir) {
+  function go(n, dir, byAuto) {
     n = (n + slides.length) % slides.length;
+    if (!byAuto && auto) setAuto(false);
     if (n === i) return;
     const next = slides[n];
     const prev = slides[i];
@@ -60,6 +70,30 @@ export function initHero() {
     preload(-1);
   });
 
+  if (autoBtn && !reduced()) {
+    autoBtn.hidden = false;
+    setAuto(true);
+    // La barra de progreso es el reloj: cuando termina, pasa a la siguiente prenda.
+    picker.addEventListener('animationend', (e) => e.animationName === 'hp' && auto && go(i + 1, 1, true));
+    autoBtn.addEventListener('click', () => setAuto(!auto));
+    hero.addEventListener('click', (e) => e.target.closest('[data-add]') && setAuto(false));
+    if ('IntersectionObserver' in window)
+      new IntersectionObserver(([en]) => hero.classList.toggle('is-away', !en.isIntersecting), { threshold: 0.4 }).observe(hero);
+  }
+
+  // Con mouse, la figura y el nombre se mueven apenas, en sentidos opuestos.
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced()) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', () => {
+      hero.style.setProperty('--px', 0);
+      hero.style.setProperty('--py', 0);
+    });
+  }
+
   $('#heroPrev').addEventListener('click', () => go(i - 1, -1));
   $('#heroNext').addEventListener('click', () => go(i + 1, 1));
   tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
@@ -78,6 +112,7 @@ export function initHero() {
   stage.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || e.target.closest('a, button')) return;
     tracking = true;
+    if (auto) setAuto(false);
     dragging = false;
     startX = e.clientX;
     startY = e.clientY;

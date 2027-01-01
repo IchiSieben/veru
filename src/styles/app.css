@@ -326,3 +326,17 @@ dialog.closing::backdrop { animation: fade 0.18s reverse both; }
   .toast, .toast[popover] { left: auto; right: var(--pad); bottom: auto; top: calc(var(--header-h) + 12px); transform: translate(0, -16px); }
   .toast.show { transform: none; }
 }
+
+/* Tarjeta en pantallas táctiles: las dos fotos se deslizan con el dedo. */
+.card__dots { display: none; }
+@media (hover: none) {
+  .grid:not(.grid--row) .card__media { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .grid:not(.grid--row) .card__media::-webkit-scrollbar { display: none; }
+  .grid:not(.grid--row) .card__media img { position: static; flex: 0 0 100%; scroll-snap-align: start; opacity: 1; }
+  .grid:not(.grid--row) .card__dots { position: absolute; z-index: 2; left: 10px; bottom: 12px; display: flex; gap: 4px; pointer-events: none; }
+  .card__dots i { width: 14px; height: 2px; background: rgb(20 19 18 / 0.25); transition: background-color 0.2s; }
+  .card:not([data-shot='1']) .card__dots i:first-child, .card[data-shot='1'] .card__dots i:last-child { background: var(--ink); }
+  .grid--dense .card__dots { display: none; }
+}
+[data-fav][aria-pressed='true'] .ic { animation: pop 0.35s var(--ease-out); }
+@keyframes pop { 40% { transform: scale(1.35); } }

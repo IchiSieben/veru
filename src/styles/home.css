@@ -138,3 +138,24 @@
 .help .info { padding-top: 24px; border-top: 2px solid var(--ink); }
 @media (min-width: 800px) { .help .info { grid-template-columns: 1fr 1fr; gap: 48px 64px; } }
 @media (min-width: 1300px) { .help .info { grid-template-columns: repeat(4, 1fr); gap: 40px; } }
+
+/* ============ Más vida ============ */
+/* Portada: cambio automático con barra de progreso en la miniatura activa. Se pausa sobre la compra y fuera de pantalla. */
+.hpick::after { content: ''; position: absolute; z-index: 1; inset: auto 0 0 0; height: 3px; background: var(--hero-ink); transform: scaleX(0); transform-origin: left; }
+.hero.is-auto .hpick[aria-selected='true']::after { animation: hp 5s linear both; }
+.hero.is-away .hpick::after, .hero:has(.hslide__buy:hover, .hero__nav:hover, :focus-visible) .hpick::after { animation-play-state: paused; }
+@keyframes hp { to { transform: scaleX(1); } }
+.hero__auto { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; color: inherit; }
+.hero__auto[aria-pressed='false'] .a-play, .hero__auto[aria-pressed='true'] .a-pause { display: none; }
+.hero__auto .a-play .ic { fill: currentColor; }
+@media (min-width: 900px) {
+  .hslide__fig { translate: calc(var(--px, 0) * -22px) calc(var(--py, 0) * -10px); transition: translate 0.6s var(--ease-out); }
+  .hslide__word { translate: calc(var(--px, 0) * 14px) 0; transition: translate 0.6s var(--ease-out); }
+}
+/* Las prendas suben al entrar en pantalla (solo donde el navegador lo hace sin JavaScript). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .grid:not(.grid--row) .card { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 22%; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(26px); } }
+  }
+}

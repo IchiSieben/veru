@@ -142,3 +142,9 @@
 .ok__pay:not(:empty) { padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--ink); }
 .ok__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .ok .wa-preview { width: 100%; }
+
+/* Ficha con mouse: la foto se acerca hacia el cursor. */
+@media (hover: hover) and (pointer: fine) {
+  .pdp__shot img { transition: transform 0.4s var(--ease-out); transform-origin: var(--zx, 50%) var(--zy, 50%); }
+  .pdp__shot:hover img { transform: scale(1.7); }
+}

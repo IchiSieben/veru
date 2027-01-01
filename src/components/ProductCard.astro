@@ -31,6 +31,7 @@ const others = variants(p);
       <img src={main.src} srcset={main.srcSet.attribute} sizes={sizes} alt="" width="600" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" data-fly />
       <img class="card__photo" alt="" data-src={alt.src} data-srcset={alt.srcSet.attribute} sizes={sizes} width="600" height="900" decoding="async" />
     </a>
+    <span class="card__dots" aria-hidden="true"><i></i><i></i></span>
     {p.badge === 'sale' && <span class="tag">−{pct}%</span>}
     {p.badge === 'new' && <span class="tag tag--new">Nuevo</span>}
     <button class="card__btn card__fav" type="button" data-fav={p.id} aria-pressed="false" aria-label={`Guardar ${p.name} en favoritos`}>

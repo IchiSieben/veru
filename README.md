@@ -120,6 +120,7 @@ planos.
 
 - Portada interactiva: cambia de prenda deslizando, con flechas, teclado o la tira de colores
 - 52 prendas en 7 categorías, de una misma sesión de estudio, con ruta propia (`/ropa/<categoría>/`, `/producto/<slug>/`)
+- Portada que avanza sola (con pausa), fotos que se deslizan en el celular y acercamiento con el mouse en la ficha
 - Talla y color siempre a la vista, filtros que se comparten por enlace (`/ropa/vestidos/?talla=S`) y buscador en vivo
 - Se agrega al carrito desde la grilla: un clic con mouse, dos toques en el celular
 - Carrito y favoritos en `localStorage`; el pago termina en el mensaje de pedido por WhatsApp

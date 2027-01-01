@@ -143,6 +143,23 @@ export function initUI() {
     if (card) loadPhoto(card);
   });
 
+  // En pantallas táctiles la segunda foto se desliza con el dedo: se baja al acercarse y los puntos siguen al dedo.
+  if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((en) => en.isIntersecting && (loadPhoto(en.target), io.unobserve(en.target))),
+      { rootMargin: '400px' }
+    );
+    document.querySelectorAll('.card').forEach((c) => io.observe(c));
+    document.addEventListener(
+      'scroll',
+      (e) => {
+        const m = e.target;
+        if (m.classList?.contains('card__media')) m.closest('.card').dataset.shot = Math.round(m.scrollLeft / m.clientWidth);
+      },
+      { capture: true, passive: true }
+    );
+  }
+
   // De la tarjeta a la ficha: la foto "viaja" (transición entre páginas, si el navegador la soporta).
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="/producto/"]');
