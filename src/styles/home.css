@@ -50,13 +50,13 @@
 }
 @media (min-width: 900px) {
   .hero { min-height: clamp(600px, calc(100svh - var(--header-h) - 34px), 920px); }
-  .hero__tag { font-size: 1.125rem; top: 12px; }
+  .hero__tag { font-size: 1.125rem; top: 12px; left: max(0px, calc((100% - var(--maxw)) / 2)); }
   .hslide { align-content: stretch; }
   .hslide__fig { height: 100%; left: auto; right: max(3vw, calc((100vw - var(--maxw)) / 2)); transform: none; }
   .hslide__text { z-index: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 64px 0 100px; }
-  .hslide__name { padding-inline: var(--gutter) 0; }
-  .hslide__word { font-size: min(20rem, 20vw, calc(66vw / (var(--n) * 0.58))); }
-  .hslide__buy { background: none; padding: 0; margin-left: var(--gutter); width: 420px; gap: 14px; }
+  .hslide__name { padding-inline: var(--pad) 0; }
+  .hslide__word { font-size: min(20rem, 20vw, calc(54vw / (var(--n) * 0.58))); }
+  .hslide__buy { background: none; padding: 0; margin-left: var(--pad); width: 420px; gap: 14px; }
   .hslide__price { font-size: 2.75rem; }
   .hslide__desc { display: block; }
   .hero__nav { position: absolute; z-index: 3; left: 0; right: 0; bottom: 16px; padding-block: 0; pointer-events: none; }

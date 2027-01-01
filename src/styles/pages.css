@@ -11,7 +11,7 @@
 .pdp__shots::-webkit-scrollbar { display: none; }
 .pdp__shot { flex: 0 0 100%; scroll-snap-align: start; display: block; aspect-ratio: 2 / 3; max-height: 74svh; overflow: hidden; cursor: zoom-in; }
 .pdp__shot img { object-position: center 30%; }
-.pdp__shot:first-child img { view-transition-name: prenda; }
+.pdp__shot:first-child { view-transition-name: prenda; }
 .pdp__shot:focus-visible { outline-offset: -5px; }
 .pdp__count { position: absolute; right: 12px; bottom: 12px; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 

@@ -165,7 +165,7 @@ export function initUI() {
     const a = e.target.closest('a[href^="/producto/"]');
     if (!a) return;
     const box = a.closest('.card, .hslide');
-    const cutImg = box?.querySelector('[data-fly]');
+    const cutImg = box?.querySelector('.card__stage') || box?.querySelector('[data-fly]');
     if (!cutImg) return;
     document.querySelectorAll('[style*="view-transition-name"]').forEach((x) => (x.style.viewTransitionName = ''));
     cutImg.style.viewTransitionName = 'prenda';
