@@ -38,19 +38,19 @@ export function renderFavs() {
     .map((id) => {
       const p = byId(id);
       const sizes = p.sizes
-        .map((s) => `<button type="button" class="pill pill--sm" data-add="${id}" data-size="${s}" aria-label="Agregar ${p.name} talla ${s} al carrito">${s === 'Única' ? 'Agregar' : '+ ' + s}</button>`)
+        .map((s) => `<button type="button" class="pill pill--sm" data-add="${id}" data-size="${s}" aria-label="Agregar ${p.name} talla ${s} al carrito">${s === 'Única' ? 'Agregar' : s}</button>`)
         .join('');
       return `<div class="citem">
       ${thumbHTML(p)}
       <div>
         <a class="citem__name" href="${p.url}">${p.name}</a>
         <div class="citem__meta">${p.cat} · ${p.colorName}</div>
-        <div class="chips" style="gap:6px">${sizes}</div>
       </div>
       <div class="citem__side">
         <div class="citem__price">${money(p.price)}</div>
         <button type="button" class="citem__rm" data-frm="${id}" aria-label="Quitar ${p.name} de favoritos">Quitar</button>
       </div>
+      <div class="citem__sizes">${sizes}</div>
     </div>`;
     })
     .join('');

@@ -1,12 +1,12 @@
 /* ============ Portada ============ */
-/* La figura cuelga del borde superior y llega hasta abajo: mismo marco 2:3 para todas. */
+/* La figura cuelga del borde superior, con el mismo marco 2:3 para todas. En celular y tablet termina donde empieza el nombre; en computadora llega hasta abajo. */
 .hero { position: relative; background: var(--hero-stage); color: var(--hero-ink); transition: background-color 0.55s var(--ease), color 0.3s; overflow: hidden; display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) - 34px); }
 .hero__tag { position: absolute; z-index: 3; left: 0; top: 8px; font-family: var(--sans); font-weight: 500; font-size: 0.9375rem; letter-spacing: 0; line-height: 1.25; pointer-events: none; }
 .hero__stage { flex: 1; display: grid; touch-action: pan-y; cursor: grab; }
 .hero__stage.is-drag { cursor: grabbing; }
 .hslide { grid-area: 1 / 1; position: relative; display: grid; align-content: end; color: var(--ink-s); visibility: hidden; min-width: 0; --step: clamp(48px, 7vw, 110px); }
 .hslide.is-on, .hslide.is-out { visibility: visible; }
-.hslide__fig { position: absolute; z-index: 1; top: 0; left: 50%; height: calc(100% - 150px); aspect-ratio: 2 / 3; transform: translateX(-46%); }
+.hslide__fig { position: absolute; z-index: 1; top: 0; left: 50%; height: calc(100% - 150px - min(19vw, 6.5rem)); aspect-ratio: 2 / 3; transform: translateX(-46%); }
 .hslide:not(.is-on, .is-out) .hslide__fig { display: none; }
 .hslide__fig .cut { transform: translateX(var(--drag, 0px)); transition: transform 0.35s var(--ease-out); }
 .hero__stage.is-drag .cut { transition: none; }
@@ -21,7 +21,7 @@
 .hslide__text { position: relative; z-index: 2; }
 .hslide__name { padding-inline: var(--pad); }
 .hslide__kind { display: block; font-weight: 600; font-size: clamp(1.25rem, 2.4vw, 2rem); letter-spacing: -0.02em; }
-.hslide__word { display: block; overflow: hidden; padding-block: 0.08em 0.2em; margin-bottom: -0.1em; font-size: min(26vw, calc((100vw - 2 * var(--pad)) / (var(--n) * 0.58))); letter-spacing: -0.055em; line-height: 0.82; white-space: nowrap; }
+.hslide__word { display: block; overflow: hidden; padding-block: 0.08em 0.2em; margin-bottom: -0.1em; font-size: min(26vw, 9rem, calc((100vw - 2 * var(--pad)) / (var(--n) * 0.58))); letter-spacing: -0.055em; line-height: 0.82; white-space: nowrap; }
 .hslide__word > span { display: block; }
 .hero.is-live .hslide.is-on .hslide__word > span { animation: word-in 0.6s var(--ease-out) both; }
 @keyframes word-in { from { transform: translateY(105%); } }
@@ -100,12 +100,13 @@
 .filters { position: sticky; top: var(--header-h); z-index: 20; background: var(--paper); border-block: 1px solid var(--line); margin-top: 8px; }
 .filters__row { display: flex; align-items: center; flex-wrap: wrap; gap: 0 28px; min-height: 56px; }
 .facet--sizes, .facet--colors { display: flex; align-items: center; }
-.fsize, .fcolor { position: relative; display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; cursor: pointer; }
+.fsize, .fcolor { position: relative; display: inline-grid; place-items: center; min-height: 44px; cursor: pointer; }
+.fsize { min-width: 44px; }
+.fcolor { min-width: 34px; }
 .fsize input, .fcolor input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
 .fsize span { padding: 4px 9px; border: 1px solid transparent; font-weight: 500; white-space: nowrap; }
 .fsize input:checked + span { background: var(--ink); color: var(--paper); }
 .fcolor i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgb(20 19 18 / 0.3); outline: 2px solid transparent; outline-offset: 2px; }
-.fcolor { min-width: 34px; }
 .fcolor input:checked + i { outline-color: var(--ink); }
 .fsize input:focus-visible + span, .fcolor input:focus-visible + i { outline: 3px solid var(--ink); outline-offset: 2px; }
 @media (hover: hover) { .fsize:hover span { border-color: var(--ink); } }
@@ -115,11 +116,11 @@
 .viewsw button { display: grid; place-items: center; width: 44px; height: 44px; color: #8a867f; }
 .viewsw button[aria-pressed='true'] { color: var(--ink); }
 .viewsw button[aria-pressed='true'] .ic { fill: currentColor; }
-.filters__more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 40px; padding-block: 8px 14px; border-top: 1px solid var(--line); }
+.filters__more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px clamp(20px, 2.4vw, 40px); padding-block: 8px 14px; border-top: 1px solid var(--line); }
 .filters__more .facet { display: flex; align-items: center; flex-wrap: wrap; }
 .filters__more legend { float: left; margin-right: 10px; color: var(--mute); }
 .facet--price { gap: 14px; }
-.facet--price input { width: 200px; height: 44px; accent-color: var(--ink); }
+.facet--price input { width: clamp(120px, calc(15vw - 34px), 200px); height: 44px; accent-color: var(--ink); }
 #activeChips { padding-block: 12px; }
 #activeChips:empty { padding-block: 0; height: 16px; }
 .chipx { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 14px; background: var(--tile); font-size: 0.9375rem; }
@@ -158,10 +159,4 @@
     .grid:not(.grid--row) .card { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 22%; }
     @keyframes reveal { from { opacity: 0; transform: translateY(26px); } }
   }
-}
-
-/* Celular y tablet: la figura termina donde empieza el nombre, para que no le tape los pies. */
-@media (max-width: 899px) {
-  .hslide__word { font-size: min(26vw, 9rem, calc((100vw - 2 * var(--pad)) / (var(--n) * 0.58))); }
-  .hslide__fig { height: calc(100% - 150px - min(19vw, 6.5rem)); }
 }

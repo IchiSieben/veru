@@ -29,10 +29,10 @@
 .pdp__form { display: grid; gap: 16px; }
 .pdp__sizes legend { display: flex; justify-content: space-between; align-items: center; width: 100%; font-weight: 600; margin-bottom: 6px; }
 .pdp__sizes legend a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-underline-offset: 4px; }
-.sizes { display: flex; flex-wrap: wrap; gap: 8px; }
-.sizeopt { position: relative; flex: 1 1 64px; max-width: 120px; }
+.sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 8px; }
+.sizeopt { position: relative; min-width: 0; max-width: 120px; }
 .sizeopt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.sizeopt span { display: grid; place-items: center; min-height: 52px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 600; transition: background-color 0.15s, color 0.15s, transform 0.2s var(--ease); }
+.sizeopt span { display: grid; place-items: center; min-height: 52px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 600; white-space: nowrap; transition: background-color 0.15s, color 0.15s, transform 0.2s var(--ease); }
 .sizeopt input:checked + span { background: var(--ink); color: var(--paper); }
 .sizeopt input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
 .sizeopt input:active + span { transform: scale(0.95); }
@@ -40,6 +40,7 @@
 .pdp__sizes.is-shake .sizes { animation: shake 0.4s; }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .pdp__actions { display: flex; gap: 10px; }
+.pdp__actions .btn { padding-inline: 0.75em; white-space: nowrap; }
 .pdp__facts { display: grid; gap: 6px; padding: 16px 0; border-block: 1px solid var(--line); color: var(--mute); }
 .pdp__facts li { padding-left: 18px; position: relative; }
 .pdp__facts li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
@@ -81,7 +82,8 @@
 .co__section h2, .co__summary h2 { font-size: 1.5rem; }
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 600; font-size: 0.9375rem; }
-.field input, .field textarea, .field select { width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper); font-size: 1rem; }
+.field input, .field select { min-height: 52px; }
+.field input, .field textarea, .field select { width: 100%; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper); font-size: 1rem; }
 .field textarea { min-height: 96px; resize: vertical; }
 .field input::placeholder, .field textarea::placeholder { color: #77736d; }
 .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -113,13 +115,15 @@
 .co-totals .grand { padding-top: 12px; border-top: 2px solid var(--ink); font-size: 1.125rem; }
 .co-totals .grand b { font-family: var(--display); font-size: 2rem; letter-spacing: -0.03em; }
 .co__submit { width: 100%; padding-inline: 1em; text-align: center; }
-.co__note, .demo-note { font-size: 0.875rem; color: var(--mute); }
-.demo-note { padding: 12px 14px; border: 1.5px dashed var(--ink); border-radius: 12px; color: var(--ink); background: var(--paper); }
+.co__note, .demo-note { font-size: 0.875rem; }
+.co__note { color: var(--mute); }
+.demo-note { padding: 12px 14px; border: 1.5px dashed var(--ink); border-radius: 12px; background: var(--paper); }
 .demo-note a { text-underline-offset: 3px; }
 .co-empty { padding-block: 48px 80px; display: grid; gap: 12px; font-size: 1.25rem; }
 .co-empty a { font-weight: 600; text-underline-offset: 4px; }
 @media (min-width: 980px) {
   .co { grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: 56px; align-items: start; }
+  .co__head h1 { font-size: clamp(2.5rem, 4.6vw, 5rem); }
   .co__summary { position: sticky; top: calc(var(--header-h) + 16px); padding: 28px; }
 }
 
@@ -148,9 +152,3 @@
   .pdp__shot img { transition: transform 0.4s var(--ease-out); transform-origin: var(--zx, 50%) var(--zy, 50%); }
   .pdp__shot:hover img { transform: scale(1.7); }
 }
-
-/* Ficha y pago en pantallas medianas: nada se parte en dos líneas. */
-#pdpAdd { white-space: nowrap; padding-inline: 0.75em; }
-.pdp__sizes .sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); }
-.pdp__sizes .sizes > * { min-width: 0; }
-@media (min-width: 980px) { .co__head h1 { font-size: clamp(2.5rem, 4.6vw, 5rem); } }
