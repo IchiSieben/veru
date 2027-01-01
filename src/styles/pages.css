@@ -148,3 +148,9 @@
   .pdp__shot img { transition: transform 0.4s var(--ease-out); transform-origin: var(--zx, 50%) var(--zy, 50%); }
   .pdp__shot:hover img { transform: scale(1.7); }
 }
+
+/* Ficha y pago en pantallas medianas: nada se parte en dos líneas. */
+#pdpAdd { white-space: nowrap; padding-inline: 0.75em; }
+.pdp__sizes .sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); }
+.pdp__sizes .sizes > * { min-width: 0; }
+@media (min-width: 980px) { .co__head h1 { font-size: clamp(2.5rem, 4.6vw, 5rem); } }

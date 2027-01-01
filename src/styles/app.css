@@ -340,3 +340,10 @@ dialog.closing::backdrop { animation: fade 0.18s reverse both; }
 }
 [data-fav][aria-pressed='true'] .ic { animation: pop 0.35s var(--ease-out); }
 @keyframes pop { 40% { transform: scale(1.35); } }
+
+/* Vista rápida: más amplia en pantallas grandes y sin pegarse a los bordes. */
+@media (min-width: 760px) {
+  .quick { width: min(1120px, 94vw); max-height: 94dvh; }
+  .quick__info { padding: clamp(24px, 3vw, 48px); gap: 16px; }
+  .quick__thumbs button { width: 60px; height: 76px; }
+}

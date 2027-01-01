@@ -159,3 +159,9 @@
     @keyframes reveal { from { opacity: 0; transform: translateY(26px); } }
   }
 }
+
+/* Celular y tablet: la figura termina donde empieza el nombre, para que no le tape los pies. */
+@media (max-width: 899px) {
+  .hslide__word { font-size: min(26vw, 9rem, calc((100vw - 2 * var(--pad)) / (var(--n) * 0.58))); }
+  .hslide__fig { height: calc(100% - 150px - min(19vw, 6.5rem)); }
+}
