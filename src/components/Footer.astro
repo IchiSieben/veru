@@ -36,11 +36,11 @@ const year = new Date().getFullYear();
     <nav class="fcol" aria-label="Síguenos y escríbenos">
       <h2>Hablemos</h2>
       <ul>
-        {(SITE.demo || SITE.whatsapp) && <li><button type="button" data-wa="general">WhatsApp</button></li>}
+        {(SITE.demo || SITE.whatsapp) && <li><button type="button" data-wa="general"><span class="logo-red" data-logo="whatsapp"></span>WhatsApp</button></li>}
         {social.map(([k, name]) => (
           <li>{SITE.demo
-            ? <button type="button" data-red={k}>{name}</button>
-            : <a href={SITE.social[k]} data-red={k} target="_blank" rel="noopener">{name}</a>}</li>
+            ? <button type="button" data-red={k}><span class="logo-red" data-logo={k}></span>{name}</button>
+            : <a href={SITE.social[k]} data-red={k} target="_blank" rel="noopener"><span class="logo-red" data-logo={k}></span>{name}</a>}</li>
         ))}
       </ul>
     </nav>

@@ -8,19 +8,28 @@
     tiktok: 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z'
   }, N = { whatsapp: 'WhatsApp', instagram: 'Instagram', tiktok: 'TikTok' };
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function icono(r) { return '<svg class="d-ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="' + D[r] + '"/></svg>'; }
+  /* Logos oficiales: la forma no se toca. En un color van solo en negro o en blanco (--d-logo en el CSS, negro si falta).
+     tono 'color': el verde de WhatsApp, el degradado de Instagram y el TikTok de tres tintas; solo sobre fondo blanco o negro. */
+  var TK = ['M189.72 104.421c18.678 13.345 41.56 21.197 66.273 21.197v-47.53a67 67 0 0 1-13.918-1.456v37.413c-24.711 0-47.59-7.851-66.272-21.195v96.996c0 48.523-39.356 87.855-87.9 87.855c-18.113 0-34.949-5.473-48.934-14.86c15.962 16.313 38.222 26.432 62.848 26.432c48.548 0 87.905-39.332 87.905-87.857v-96.995zm17.17-47.952c-9.546-10.423-15.814-23.893-17.17-38.785v-6.113h-13.189c3.32 18.927 14.644 35.097 30.358 44.898M69.673 225.607a40 40 0 0 1-8.203-24.33c0-22.192 18.001-40.186 40.21-40.186a40.3 40.3 0 0 1 12.197 1.883v-48.593c-4.61-.631-9.262-.9-13.912-.801v37.822a40.3 40.3 0 0 0-12.203-1.882c-22.208 0-40.208 17.992-40.208 40.187c0 15.694 8.997 29.281 22.119 35.9','M175.803 92.849c18.683 13.344 41.56 21.195 66.272 21.195V76.631c-13.794-2.937-26.005-10.141-35.186-20.162c-15.715-9.802-27.038-25.972-30.358-44.898h-34.643v189.843c-.079 22.132-18.049 40.052-40.21 40.052c-13.058 0-24.66-6.221-32.007-15.86c-13.12-6.618-22.118-20.206-22.118-35.898c0-22.193 18-40.187 40.208-40.187c4.255 0 8.356.662 12.203 1.882v-37.822c-47.692.985-86.047 39.933-86.047 87.834c0 23.912 9.551 45.589 25.053 61.428c13.985 9.385 30.82 14.86 48.934 14.86c48.545 0 87.9-39.335 87.9-87.857z','M242.075 76.63V66.516a66.3 66.3 0 0 1-35.186-10.047a66.47 66.47 0 0 0 35.186 20.163M176.53 11.57a68 68 0 0 1-.728-5.457V0h-47.834v189.845c-.076 22.13-18.046 40.05-40.208 40.05a40.06 40.06 0 0 1-18.09-4.287c7.347 9.637 18.949 15.857 32.007 15.857c22.16 0 40.132-17.918 40.21-40.05V11.571zM99.966 113.58v-10.769a89 89 0 0 0-12.061-.818C39.355 101.993 0 141.327 0 189.845c0 30.419 15.467 57.227 38.971 72.996c-15.502-15.838-25.053-37.516-25.053-61.427c0-47.9 38.354-86.848 86.048-87.833'], nIco = 0;
+  function icono(r, tono) {
+    var d = '<path class="d-t" d="' + D[r] + '"/>', c = tono === 'color', k = 'd-ig' + (c ? ++nIco : '');
+    if (c && r === 'whatsapp') d = '<path fill="#25D366" d="' + D[r] + '"/>';
+    if (c && r === 'tiktok') d = '<g transform="translate(1.4 0) scale(.0828)"><path fill="#FE2C55" d="' + TK[0] + '"/><path class="d-t" d="' + TK[1] + '"/><path fill="#25F4EE" d="' + TK[2] + '"/></g>';
+    if (c && r === 'instagram') d = '<defs><radialGradient id="' + k + 'a" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(.09375) matrix(0 -253.715 235.975 0 68 275.717)"><stop offset=".1" stop-color="#fd5"/><stop offset=".5" stop-color="#ff543e"/><stop offset="1" stop-color="#c837ab"/></radialGradient><radialGradient id="' + k + 'b" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(.09375) rotate(78.68 -32.69 -16.937) scale(113.412 467.488)"><stop offset=".128" stop-color="#3771c8"/><stop offset="1" stop-color="#60f" stop-opacity="0"/></radialGradient></defs><path fill="url(#' + k + 'a)" d="' + D[r] + '"/><path fill="url(#' + k + 'b)" d="' + D[r] + '"/>';
+    return '<svg class="d-ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' + d + '</svg>';
+  }
   function hay(r) { return C.demo || !!(r === 'whatsapp' ? C.whatsapp : (C.redes || {})[r]); }
 
-  /* Botón de pedido. o: { clase, icono (sí por defecto), ref (qué producto), nota (texto chico debajo del principal),
+  /* Botón de pedido. o: { clase, icono (sí por defecto), tono ('color' u omitido), ref (qué producto), nota (texto chico debajo del principal),
      numero (solo mercados: el de cada vendedor; si falta, se usa el de la tienda) } */
   function wa(texto, tipo, o) {
     o = o || {}; if (!hay('whatsapp')) return '';
-    return '<button type="button" class="d-wa ' + (o.clase || '') + '" data-wa="' + esc(tipo || 'general') + '"' + (o.ref ? ' data-ref="' + esc(o.ref) + '"' : '') + (o.numero ? ' data-num="' + esc(o.numero) + '"' : '') + '>' + (o.icono === false ? '' : icono('whatsapp')) + '<span>' + esc(texto) + (o.nota ? '<small>' + esc(o.nota) + '</small>' : '') + '</span></button>';
+    return '<button type="button" class="d-wa ' + (o.clase || '') + '" data-wa="' + esc(tipo || 'general') + '"' + (o.ref ? ' data-ref="' + esc(o.ref) + '"' : '') + (o.numero ? ' data-num="' + esc(o.numero) + '"' : '') + '>' + (o.icono === false ? '' : icono('whatsapp', o.tono)) + '<span>' + esc(texto) + (o.nota ? '<small>' + esc(o.nota) + '</small>' : '') + '</span></button>';
   }
-  /* Enlaces a redes. modo: 'nombres', 'iconos' o 'ambos' */
-  function redes(modo, lista) {
+  /* Enlaces a redes. modo: 'ambos' (logo y nombre) o 'iconos'. tono: 'color' u omitido */
+  function redes(modo, lista, tono) {
     return (lista || ['instagram', 'tiktok', 'whatsapp']).filter(hay).map(function (r) {
-      var dentro = (modo === 'nombres' ? '' : icono(r)) + (modo === 'iconos' ? '' : '<span>' + N[r] + '</span>'), rot = modo === 'iconos' ? ' aria-label="' + N[r] + '"' : '';
+      var dentro = icono(r, tono) + (modo === 'iconos' ? '' : '<span>' + N[r] + '</span>'), rot = modo === 'iconos' ? ' aria-label="' + N[r] + '"' : '';
       if (r === 'whatsapp') return '<button type="button" class="d-red" data-wa="general"' + rot + '>' + dentro + '</button>';
       return C.demo ? '<button type="button" class="d-red" data-red="' + r + '"' + rot + '>' + dentro + '</button>' : '<a class="d-red" href="' + esc(C.redes[r]) + '" target="_blank" rel="noopener" data-red="' + r + '"' + rot + '>' + dentro + '</a>';
     }).join('');
@@ -62,9 +71,10 @@
     /* c: { nombre, demo, whatsapp, redes: { instagram, tiktok }, mensaje: function (tipo, ref, boton) { return 'texto' } } */
     iniciar: function (c) {
       C = c;
-      /* En el HTML fijo: <div data-redes="nombres"></div> y <span data-directo="general" data-texto="Escríbenos"></span> */
-      document.querySelectorAll('[data-redes]').forEach(function (n) { n.innerHTML = redes(n.dataset.redes); });
-      document.querySelectorAll('[data-directo]').forEach(function (n) { n.innerHTML = wa(n.dataset.texto, n.dataset.directo, { clase: n.dataset.clase, icono: n.dataset.icono !== 'no', nota: n.dataset.nota }); });
+      /* En el HTML fijo: <div data-redes="ambos" data-tono="color"></div>, <span data-logo="whatsapp"></span> y <span data-directo="general" data-texto="Escríbenos"></span> */
+      document.querySelectorAll('[data-redes]').forEach(function (n) { n.innerHTML = redes(n.dataset.redes, null, n.dataset.tono); });
+      document.querySelectorAll('[data-logo]').forEach(function (n) { n.innerHTML = icono(n.dataset.logo, n.dataset.tono); });
+      document.querySelectorAll('[data-directo]').forEach(function (n) { n.innerHTML = wa(n.dataset.texto, n.dataset.directo, { clase: n.dataset.clase, icono: n.dataset.icono !== 'no', nota: n.dataset.nota, tono: n.dataset.tono }); });
     },
     wa: wa, redes: redes, icono: icono, escribe: escribe
   };
