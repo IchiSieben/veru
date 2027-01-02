@@ -22,6 +22,22 @@ function refresh() {
   updateBadges();
 }
 
+// Estantes de la portada: solo filas completas, sin prendas sueltas al final.
+// Con cuatro columnas o más basta una fila; con menos, dos.
+function initShelves() {
+  const shelves = [...document.querySelectorAll('[data-fill]')];
+  if (!shelves.length) return;
+  const fill = () => shelves.forEach((g) => {
+    const cards = [...g.children];
+    if (window.innerWidth < 700) return cards.forEach((c) => (c.hidden = false));
+    const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length;
+    const n = cols >= 4 ? cols : cols * 2;
+    cards.forEach((c, i) => (c.hidden = i >= n));
+  });
+  fill();
+  window.addEventListener('resize', fill);
+}
+
 function boot() {
   load(); // carrito y favoritos desde localStorage
   initUI();
@@ -32,6 +48,7 @@ function boot() {
   initSearch();
   initQuickview();
   initPDP();
+  initShelves();
   initCheckout();
   initConfirm();
   refresh();

@@ -50,7 +50,8 @@
 
   --header-h: 60px;
   --pad: clamp(16px, 4vw, 56px);
-  --maxw: 1680px;
+  --maxw: 2560px;      /* la tienda usa todo el ancho; lo que es texto se limita en su propia hoja */
+  --read: 1680px;
   /* Margen lateral que coincide con .wrap aun en pantallas más anchas que --maxw. */
   --gutter: max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);

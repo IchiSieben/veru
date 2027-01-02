@@ -13,13 +13,13 @@ const ofertas = products.filter((p) => p.badge === 'sale').slice(0, 8);
 <Base>
   <Hero />
 
-  <section class="shelf" aria-labelledby="catTitle">
+  <section class="shelf shelf--cats" aria-labelledby="catTitle">
     <h2 class="wrap" id="catTitle">Compra por categoría</h2>
     <ul class="cattiles">
       {categories.map((c) => (
         <li>
           <a class="cattile" href={`/ropa/${c.slug}/`} style={stageVars(getByCut(c.cut).stage)}>
-            <Cut file={c.cut} widths={[240, 360, 500]} sizes="(max-width:899px) 42vw, 15vw" />
+            <Cut file={c.cut} widths={[240, 360, 500]} sizes="(max-width:899px) 42vw, 10vw" />
             <span>{c.name}</span>
           </a>
         </li>
@@ -32,7 +32,7 @@ const ofertas = products.filter((p) => p.badge === 'sale').slice(0, 8);
       <h2 id="newTitle">Lo nuevo</h2>
       <a class="arrow-link" href="/ropa/?orden=nuevo">Ver toda la ropa <span aria-hidden="true">→</span></a>
     </div>
-    <div class="grid">{nuevo.map((p, i) => <ProductCard product={p} index={i} />)}</div>
+    <div class="grid" data-fill>{nuevo.map((p, i) => <ProductCard product={p} index={i} />)}</div>
   </section>
 
   <section class="shelf" aria-labelledby="saleTitle">
@@ -40,7 +40,7 @@ const ofertas = products.filter((p) => p.badge === 'sale').slice(0, 8);
       <h2 id="saleTitle">En oferta</h2>
       <a class="arrow-link" href="/ropa/?oferta=1">Ver todas las ofertas <span aria-hidden="true">→</span></a>
     </div>
-    <div class="grid grid--row">{ofertas.map((p, i) => <ProductCard product={p} index={i} />)}</div>
+    <div class="grid grid--row" data-fill>{ofertas.map((p, i) => <ProductCard product={p} index={i} />)}</div>
   </section>
 
   <section class="help wrap" id="ayuda" aria-labelledby="ayudaTitle">

@@ -82,6 +82,8 @@ dialog :focus-visible, .header :focus-visible { outline-color: currentColor; }
 .badge.show { display: block; }
 .header.is-stuck .badge.show { background: var(--ink); color: var(--paper); }
 @media (min-width: 900px) { :root { --header-h: 68px; } }
+@media (min-width: 900px) and (max-height: 820px) { :root { --header-h: 56px; } }
+@media (max-width: 899px) and (max-height: 500px) { :root { --header-h: 52px; } }
 @media (min-width: 1080px) { .nav__menu { display: flex; } .nav__burger { display: none; } }
 
 /* ============ Fotos ============ */
@@ -91,10 +93,16 @@ dialog :focus-visible, .header :focus-visible { outline-color: currentColor; }
 .cut { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; -webkit-user-drag: none; user-select: none; }
 
 /* ============ Grilla y tarjeta ============ */
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 2px; }
+/* En celular, dos columnas. Desde 700px manda el alto de la ventana: --fit es el ancho de foto
+   con el que una fila entera (foto 2:3, nombre y precio) cabe sin bajar; de ahí salen las columnas.
+   --top es lo que hay encima de la grilla al abrir la página. */
+.grid { --top: 0px; --rows: 1; --fit: calc(((100svh - var(--top)) / var(--rows) - 66px) / 1.5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 2px; }
 .grid--dense { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (min-width: 700px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 4px; } .grid--dense { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid--dense { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (min-width: 700px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(clamp(max(150px, 9.2%), var(--fit) * 0.84, var(--most, 32%)), 1fr)); gap: 32px 4px; }
+  .grid--dense { --rows: 2; --most: 19%; }
+}
+@media (min-width: 1100px) { .grid { --most: 24%; } .grid--dense { --most: 13%; } }
 
 .card { position: relative; min-width: 0; }
 .card__stage { position: relative; aspect-ratio: 2 / 3; overflow: hidden; isolation: isolate; }
@@ -289,7 +297,7 @@ dialog.closing::backdrop { animation: fade 0.18s reverse both; }
 .sizes-table tbody th { font-family: var(--display); font-weight: 800; font-size: 1.125rem; }
 
 /* ============ Pie ============ */
-.footer { margin-top: clamp(56px, 8vw, 120px); background: var(--ink); color: var(--paper); padding-block: clamp(40px, 6vw, 80px) 28px; }
+.footer { --maxw: var(--read); margin-top: clamp(56px, 8vw, 120px); background: var(--ink); color: var(--paper); padding-block: clamp(40px, 6vw, 80px) 28px; }
 .footer__grid { display: grid; gap: 36px; }
 .footer .wordmark { font-size: clamp(4rem, 14vw, 9rem); display: block; line-height: 0.8; margin-bottom: 20px; }
 .footer__brand p { max-width: 34ch; color: #d2cfc8; }
@@ -315,7 +323,7 @@ dialog.closing::backdrop { animation: fade 0.18s reverse both; }
   @view-transition { navigation: none; }
 }
 
-@media (max-width: 899px) { body.has-bar .footer { padding-bottom: 96px; } }
+@media (max-width: 639px), (max-width: 899px) and (min-height: 501px) { body.has-bar .footer { padding-bottom: 96px; } }
 
 /* En pantallas anchas el aviso sale arriba a la derecha, junto al carrito. */
 @media (min-width: 900px) {

@@ -109,3 +109,12 @@ missed one.
 There is nothing to extend here yet: orders exist only as WhatsApp messages. Adding a gateway
 forces a datastore, since the webhook needs a row to mark paid. That is the point where this
 stops being a static site — and it should not happen before the sales volume justifies it.
+
+## Layout by window height
+
+On desktop the window height decides the layout, not only the width, so one full row is visible without scrolling.
+
+- `.grid` derives its column width from `--fit` (height left under `--top`). Set `--top` to what sits above the grid on that page.
+- The cover plus the category strip (`--strip`) fill exactly one window.
+- On product pages each photo fits the window (`--w`), and the buy column takes the rest.
+- `node tools/golpe.mjs` reports how many full garments and which buttons are visible at each window size.

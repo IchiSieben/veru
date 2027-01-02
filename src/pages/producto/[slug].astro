@@ -14,11 +14,11 @@ export async function getStaticPaths() {
 
 const { product: p } = Astro.props;
 const pct = discountPct(p.price, p.old);
-const related = relatedFn(p.slug, 4);
+const related = relatedFn(p.slug, 8);
 const oneSize = p.sizes.length === 1;
 
 // Todas las fotos de la prenda, una junto a otra; tocarlas las amplía.
-const SIZES = '(max-width:899px) 100vw, 32vw';
+const SIZES = '(max-width:899px) 100vw, min(40vw, 66vh)';
 const shots = await Promise.all(
   p.img.map((f) => getImage({ src: img(f), widths: [400, 600, 800, 1200], sizes: SIZES }))
 );
@@ -59,7 +59,7 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
 
-  <article class="pdp" data-id={p.id}>
+  <article class="pdp" data-id={p.id} style={`--n:${shots.length}`}>
     <!-- Fotos: en móvil se deslizan; en computadora se ven todas -->
     <div class="pdp__gallery">
       <div class="pdp__shots" id="pdpShots" tabindex="-1">
@@ -158,7 +158,7 @@ const jsonLd = {
   {related.length > 0 && (
     <section class="related" aria-labelledby="relTitle">
       <h2 class="wrap" id="relTitle">Más en {p.cat.toLowerCase()}</h2>
-      <div class="grid">
+      <div data-fill class="grid">
         {related.map((rp, i) => <ProductCard product={rp} index={i} />)}
       </div>
     </section>

@@ -29,7 +29,7 @@
 .pdp__form { display: grid; gap: 16px; }
 .pdp__sizes legend { display: flex; justify-content: space-between; align-items: center; width: 100%; font-weight: 600; margin-bottom: 6px; }
 .pdp__sizes legend a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-underline-offset: 4px; }
-.sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 8px; }
+.sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 8px; }
 .sizeopt { position: relative; min-width: 0; max-width: 120px; }
 .sizeopt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .sizeopt span { display: grid; place-items: center; min-height: 52px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 600; white-space: nowrap; transition: background-color 0.15s, color 0.15s, transform 0.2s var(--ease); }
@@ -52,13 +52,24 @@
 .acc details[open] summary::after { transform: rotate(45deg); }
 .acc details p { padding-bottom: 16px; color: var(--mute); max-width: 52ch; }
 
-@media (min-width: 900px) {
-  .pdp { grid-template-columns: minmax(0, 1fr) minmax(360px, 32vw); align-items: start; }
-  .pdp__shots { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+@media (min-width: 900px), (min-width: 640px) and (max-height: 500px) {
+  /* Cada foto entra completa en la ventana: su ancho sale del alto disponible y el texto ocupa el resto. */
+  .pdp { --shots: var(--n); --w: calc((100svh - var(--header-h)) / 1.5); grid-template-columns: minmax(0, calc(var(--w) * var(--shots))) minmax(clamp(340px, 24vw, 460px), 1fr); align-items: start; }
+  .pdp__shots { display: grid; grid-template-columns: repeat(var(--shots), minmax(0, 1fr)); gap: 4px; }
   .pdp__shot { max-height: none; }
-  .pdp__shot:nth-child(3):last-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
   .pdp__count { display: none; }
-  .pdp__info { position: sticky; top: var(--header-h); padding: 16px clamp(24px, 3vw, 56px) 48px; gap: 18px; }
+  .pdp__info { position: sticky; top: var(--header-h); padding: 16px clamp(24px, 3vw, 56px) 48px; gap: clamp(10px, 2svh, 18px); max-width: 720px; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .pdp__info { padding-top: 4px; }
+  .pdp__name { font-size: 2.25rem; }
+  .pdp__form { gap: 12px; }
+  .pdp__desc { font-size: 1rem; }
+  .pdp__info { gap: 10px; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .pdp { --shots: 2; }
+  .pdp__shot:nth-child(3):last-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
 }
 
 /* Barra fija de compra en móvil */
@@ -68,13 +79,15 @@
 .buybar__txt b { font-family: var(--display); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .buybar__txt span { font-size: 0.9375rem; }
 .buybar .btn { min-height: 48px; }
-@media (min-width: 900px) { .buybar { display: none; } }
+@media (min-width: 900px), (min-width: 640px) and (max-height: 500px) { .buybar { display: none; } }
 
 .related { margin-top: clamp(48px, 7vw, 96px); }
 .related h2 { margin-bottom: 20px; }
 
 /* ============ Checkout ============ */
-.co { display: grid; gap: 32px; padding-block: 8px 48px; }
+/* Las migas se alinean con el formulario, que es más angosto que la tienda. */
+.wrap:has(> .crumbs--read) { --maxw: var(--read); }
+.co { --maxw: var(--read); display: grid; gap: 32px; padding-block: 8px 48px; }
 .co__head h1 { font-size: clamp(2.5rem, 9vw, 5rem); letter-spacing: -0.05em; line-height: 0.9; margin-bottom: 12px; }
 .co__head p { color: var(--mute); max-width: 52ch; }
 .co__main { display: grid; gap: 32px; min-width: 0; }
