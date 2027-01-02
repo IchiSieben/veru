@@ -161,6 +161,21 @@ dialog::backdrop { background: rgb(20 19 18 / 0.5); animation: fade 0.25s both; 
 dialog.closing::backdrop { animation: fade 0.18s reverse both; }
 @keyframes fade { from { opacity: 0; } }
 
+/* Logos de WhatsApp, Instagram y TikTok: solo negro o blanco, sin teñirlos */
+.logo-red { display: inline-flex; width: 24px; height: 24px; flex: none; }
+.logo-red .d-ico { width: 100%; height: 100%; }
+.d-t { fill: var(--d-logo, #000); }
+.footer .logo-red { width: 30px; height: 30px; margin-right: 15px; }
+
+/* Mensaje de WhatsApp de muestra (src/scripts/directo.js) */
+.directo { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 28px; overflow: auto; overscroll-behavior: contain; }
+.directo h2 { font-size: 1.75rem; margin-bottom: 16px; text-wrap: balance; }
+.directo textarea { display: block; width: 100%; min-height: 120px; max-height: 42dvh; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 20px; background: var(--paper); line-height: 1.45; resize: none; }
+.directo .d-nota { margin: 14px 0 20px; color: var(--mute); font-size: 0.9rem; }
+.directo .d-acc { display: flex; flex-wrap: wrap; gap: 8px; }
+.directo .d-acc button { min-height: 48px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 600; }
+.directo .d-copia { flex: 1; background: var(--ink); color: var(--paper); }
+
 .drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(440px, 100vw); height: 100dvh; animation: slide-in 0.4s var(--ease-out) both; --from: 100%; }
 .drawer--left { inset: 0 auto 0 0; --from: -100%; }
 .drawer--wide { width: min(560px, 100vw); }
@@ -297,18 +312,18 @@ dialog.closing::backdrop { animation: fade 0.18s reverse both; }
 .sizes-table tbody th { font-family: var(--display); font-weight: 800; font-size: 1.125rem; }
 
 /* ============ Pie ============ */
-.footer { --maxw: var(--read); margin-top: clamp(56px, 8vw, 120px); background: var(--ink); color: var(--paper); padding-block: clamp(40px, 6vw, 80px) 28px; }
+.footer { --maxw: var(--read); --d-logo: #fff; margin-top: clamp(56px, 8vw, 120px); background: var(--ink); color: var(--paper); padding-block: clamp(40px, 6vw, 80px) 28px; }
 .footer__grid { display: grid; gap: 36px; }
 .footer .wordmark { font-size: clamp(4rem, 14vw, 9rem); display: block; line-height: 0.8; margin-bottom: 20px; }
 .footer__brand p { max-width: 34ch; color: #d2cfc8; }
 .footer__pay { margin-top: 8px; }
 .fcol h2 { font-size: 1.125rem; letter-spacing: -0.01em; margin-bottom: 8px; }
-.fcol a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: none; color: #e6e3dd; }
-@media (hover: hover) { .fcol a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+.fcol a, .fcol button { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: none; color: #e6e3dd; }
+@media (hover: hover) { .fcol a:hover, .fcol button:hover { text-decoration: underline; text-underline-offset: 4px; } }
 .footer__bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid #3a3835; display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: 0.9rem; color: #d2cfc8; }
 .footer__demo { color: var(--paper); font-weight: 600; }
 .footer__demo a { text-underline-offset: 4px; }
-@media (min-width: 800px) { .footer__grid { grid-template-columns: 2fr 1fr 1fr; } }
+@media (min-width: 800px) { .footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
 
 /* ============ Transiciones entre páginas (progresivo) ============ */
 @view-transition { navigation: auto; }

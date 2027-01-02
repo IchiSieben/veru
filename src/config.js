@@ -7,6 +7,8 @@ export const SITE = {
   // Número de WhatsApp del negocio en formato internacional sin "+" (Perú = 51).
   // Vacío a propósito: un número de ejemplo podría pertenecer a otra persona.
   whatsapp: '',
+  // Direcciones completas de los perfiles. En demo los botones explican qué abrirían.
+  social: { instagram: '', tiktok: '' },
   yape: { number: '', name: 'VERÚ Moda' },
   plin: { number: '', name: 'VERÚ Moda' },
   bank: {

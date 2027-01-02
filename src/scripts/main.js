@@ -7,6 +7,7 @@ import { initCatalog } from './catalog.js';
 import { initSearch } from './search.js';
 import { initQuickview } from './quickview.js';
 import { initPDP } from './pdp.js';
+import { initContacto } from './contacto.js';
 import { initCheckout } from './checkout.js';
 import { initConfirm } from './confirm.js';
 import { initCart, renderCart } from './cart.js';
@@ -48,6 +49,7 @@ function boot() {
   initSearch();
   initQuickview();
   initPDP();
+  initContacto();
   initShelves();
   initCheckout();
   initConfirm();

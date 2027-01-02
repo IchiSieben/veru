@@ -41,6 +41,7 @@
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .pdp__actions { display: flex; gap: 10px; }
 .pdp__actions .btn { padding-inline: 0.75em; white-space: nowrap; }
+.pdp__wa { justify-self: start; }
 .pdp__facts { display: grid; gap: 6px; padding: 16px 0; border-block: 1px solid var(--line); color: var(--mute); }
 .pdp__facts li { padding-left: 18px; position: relative; }
 .pdp__facts li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
