@@ -55,6 +55,8 @@
 @media (min-width: 900px), (min-width: 640px) and (max-height: 500px) {
   /* Cada foto entra completa en la ventana: su ancho sale del alto disponible y el texto ocupa el resto. */
   .pdp { --shots: var(--n); --w: calc((100svh - var(--header-h)) / 1.5); grid-template-columns: minmax(0, calc(var(--w) * var(--shots))) minmax(clamp(340px, 24vw, 460px), 1fr); align-items: start; }
+  /* Las fotos acompañan al texto al bajar, sin dejar un hueco a su lado. */
+  .pdp__gallery { position: sticky; top: var(--header-h); }
   .pdp__shots { display: grid; grid-template-columns: repeat(var(--shots), minmax(0, 1fr)); gap: 4px; }
   .pdp__shot { max-height: none; }
   .pdp__count { display: none; }
@@ -69,6 +71,7 @@
 }
 @media (min-width: 900px) and (max-width: 1199px) {
   .pdp { --shots: 2; }
+  .pdp:has(.pdp__shot:nth-child(3)) .pdp__gallery { position: static; }
   .pdp__shot:nth-child(3):last-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
 }
 
