@@ -28,6 +28,8 @@ modules.
 - 52 products in 7 categories, one studio photo session, with their own routes (`/ropa/<category>/`, `/producto/<slug>/`)
 - Size and colour filters always in view, shareable by URL (`/ropa/vestidos/?talla=S`), live search
 - Add to cart from the grid: one click with a mouse, two taps on a phone
+- Order directly from a person on WhatsApp, without the cart, plus Instagram and TikTok links
+  (`src/scripts/contacto.js`; accounts go in `SITE.social`). Demo mode shows the message instead of sending it
 - Cart and favourites in `localStorage`; checkout ends in the WhatsApp order message
 
 ## How to run it
@@ -94,7 +96,7 @@ npm run dev        # http://localhost:4321
 | Quiero cambiar… | Está en… |
 |---|---|
 | Prendas, precios, textos y color de fondo | `src/data/products.json` |
-| WhatsApp, Yape, Plin, envío, modo demo | `src/config.js` |
+| WhatsApp, redes, Yape, Plin, envío, modo demo | `src/config.js` |
 | Portada, tarjetas, menú, pie | `src/components/` |
 | Colores generales y tipografías | `src/styles/tokens.css` |
 | Fotos (verticales 2:3, fondo blanco) | `src/assets/img/` |
@@ -123,6 +125,8 @@ planos.
 - Portada que avanza sola (con pausa), fotos que se deslizan en el celular y acercamiento con el mouse en la ficha
 - Talla y color siempre a la vista, filtros que se comparten por enlace (`/ropa/vestidos/?talla=S`) y buscador en vivo
 - Se agrega al carrito desde la grilla: un clic con mouse, dos toques en el celular
+- Pedido directo por WhatsApp a una persona, sin carrito, y enlaces a Instagram y TikTok
+  (`src/scripts/contacto.js`; las cuentas van en `SITE.social`). En demo se ve el mensaje, no se envía
 - Carrito y favoritos en `localStorage`; el pago termina en el mensaje de pedido por WhatsApp
 
 ## Cómo correrlo

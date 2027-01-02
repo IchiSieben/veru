@@ -1,8 +1,8 @@
 ---
 import BrandMark from './BrandMark.astro';
 import { categories } from '../lib/products.js';
-import { SITE, waLink } from '../config.js';
-const wa = waLink('Hola, verú. Tengo una consulta.');
+import { SITE } from '../config.js';
+const social = [['instagram', 'Instagram'], ['tiktok', 'TikTok']].filter(([k]) => SITE.demo || SITE.social[k]);
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
@@ -30,7 +30,18 @@ const year = new Date().getFullYear();
         <li><a href="/#ayuda" data-info="cambios">Cambios y devoluciones</a></li>
         <li><a href="/#ayuda" data-info="tallas">Guía de tallas</a></li>
         <li><a href="/#ayuda" data-info="cuidado">Cuidado de las prendas</a></li>
-        {!SITE.demo && <li><a href={wa} target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li>}
+      </ul>
+    </nav>
+
+    <nav class="fcol" aria-label="Síguenos y escríbenos">
+      <h2>Hablemos</h2>
+      <ul>
+        {(SITE.demo || SITE.whatsapp) && <li><button type="button" data-wa="general">WhatsApp</button></li>}
+        {social.map(([k, name]) => (
+          <li>{SITE.demo
+            ? <button type="button" data-red={k}>{name}</button>
+            : <a href={SITE.social[k]} data-red={k} target="_blank" rel="noopener">{name}</a>}</li>
+        ))}
       </ul>
     </nav>
   </div>

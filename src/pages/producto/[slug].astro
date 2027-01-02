@@ -6,7 +6,7 @@ import Icon from '../../components/Icon.astro';
 import { products, related as relatedFn, variants, catSlug } from '../../lib/products.js';
 import { img } from '../../lib/images.js';
 import { money, discountPct } from '../../lib/format.js';
-import { SITE, waLink } from '../../config.js';
+import { SITE } from '../../config.js';
 
 export async function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -38,7 +38,6 @@ const description = p.desc;
 const ogUrl = new URL(ogImg.src, Astro.site).href;
 const canonical = new URL(`/producto/${p.slug}/`, Astro.site).href;
 const catHref = `/ropa/${catSlug(p.cat)}/`;
-const waHref = waLink(`Hola, verú. Me interesa "${p.name}" (${money(p.price)}). ¿Lo tienen en mi talla?`);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -120,6 +119,9 @@ const jsonLd = {
             <Icon name="heart" />
           </button>
         </div>
+        {(SITE.demo || SITE.whatsapp) && (
+          <button class="arrow-link pdp__wa" type="button" data-wa="prenda" data-ref={`${p.name} (${money(p.price)})`}><Icon name="wa" size={20} /> O pídelo por WhatsApp</button>
+        )}
       </form>
 
       <ul class="pdp__facts">
@@ -127,7 +129,6 @@ const jsonLd = {
         <li>30 días para cambiar de talla o devolver.</li>
         <li>Pagas con Yape, Plin, transferencia o contra entrega.</li>
       </ul>
-      {!SITE.demo && <a class="arrow-link" href={waHref} target="_blank" rel="noopener"><Icon name="wa" size={18} /> Pregunta por WhatsApp</a>}
 
       <div class="acc">
         <details open>
